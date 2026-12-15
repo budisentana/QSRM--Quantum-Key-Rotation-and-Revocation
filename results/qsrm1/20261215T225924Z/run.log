@@ -1,0 +1,61 @@
+2026/12/16 06:59:24 index=hash size=0                                            set_memory                   336 [224, 5544] B
+2026/12/16 06:59:24 index=bloom size=0                                           set_memory                   416 [224, 416] B
+2026/12/16 06:59:24 index=hash size=1000                                         set_memory                   8.313e+04 [8.294e+04, 8.324e+04] B
+2026/12/16 06:59:24 index=bloom size=1000                                        set_memory                   8.526e+04 [8.524e+04, 8.537e+04] B
+2026/12/16 06:59:24 index=hash size=10000                                        set_memory                   7.397e+05 [7.397e+05, 7.397e+05] B
+2026/12/16 06:59:24 index=bloom size=10000                                       set_memory                   7.561e+05 [7.561e+05, 7.561e+05] B
+2026/12/16 06:59:24 index=hash size=100000                                       set_memory                   6.412e+06 [6.412e+06, 6.412e+06] B
+2026/12/16 06:59:24 index=bloom size=100000                                      set_memory                   6.543e+06 [6.543e+06, 6.543e+06] B
+2026/12/16 06:59:39 index=hash size=0 subject=token                              check_time                   116.5 [116.3, 117] ns
+2026/12/16 06:59:39 index=hash size=0 subject=qsam                               check_time                   116.6 [116.4, 117.1] ns
+2026/12/16 06:59:39 index=bloom size=0 subject=token                             check_time                   137.7 [137.5, 138.3] ns
+2026/12/16 06:59:39 index=bloom size=0 subject=qsam                              check_time                   137.7 [137.5, 138.3] ns
+2026/12/16 06:59:39 index=hash size=1000 subject=token                           check_time                   148.4 [148.3, 149.1] ns
+2026/12/16 06:59:39 index=hash size=1000 subject=qsam                            check_time                   147.4 [147.2, 147.8] ns
+2026/12/16 06:59:39 index=bloom size=1000 subject=token                          check_time                   148.6 [148.5, 149.8] ns
+2026/12/16 06:59:39 index=bloom size=1000 subject=qsam                           check_time                   148.2 [147.7, 149.1] ns
+2026/12/16 06:59:39 index=hash size=10000 subject=token                          check_time                   156.7 [156, 157.3] ns
+2026/12/16 06:59:39 index=hash size=10000 subject=qsam                           check_time                   149.8 [149.6, 150.9] ns
+2026/12/16 06:59:39 index=bloom size=10000 subject=token                         check_time                   153.5 [152.9, 154.4] ns
+2026/12/16 06:59:39 index=bloom size=10000 subject=qsam                          check_time                   154.9 [154.1, 155.1] ns
+2026/12/16 06:59:39 index=hash size=100000 subject=token                         check_time                   181.3 [180.5, 181.7] ns
+2026/12/16 06:59:40 index=hash size=100000 subject=qsam                          check_time                   164.8 [164.2, 166.1] ns
+2026/12/16 06:59:40 index=bloom size=100000 subject=token                        check_time                   162.2 [162, 163.2] ns
+2026/12/16 06:59:40 index=bloom size=100000 subject=qsam                         check_time                   164.2 [163.8, 165.2] ns
+2026/12/16 07:01:21 check=off subject=token                                      rpc_p50                      256.3 [254.4, 258.2] us
+2026/12/16 07:01:21 check=off subject=token                                      rpc_p99                      380.2 [359.6, 397.9] us
+2026/12/16 07:01:21 check=off subject=qsam                                       rpc_p50                      90.07 [88.46, 91.63] us
+2026/12/16 07:01:21 check=off subject=qsam                                       rpc_p99                      162.7 [151.7, 171.6] us
+2026/12/16 07:01:21 check=on index=hash size=0 subject=token                     rpc_p50                      257.8 [256.1, 260.2] us
+2026/12/16 07:01:21 check=on index=hash size=0 subject=token                     rpc_p99                      390.4 [375.4, 416.3] us
+2026/12/16 07:01:21 check=on index=hash size=0 subject=qsam                      rpc_p50                      91.54 [89.26, 93.11] us
+2026/12/16 07:01:21 check=on index=hash size=0 subject=qsam                      rpc_p99                      162.4 [150.5, 175] us
+2026/12/16 07:01:21 check=on index=bloom size=0 subject=token                    rpc_p50                      257.6 [256.2, 259.4] us
+2026/12/16 07:01:21 check=on index=bloom size=0 subject=token                    rpc_p99                      382.9 [366.7, 417.6] us
+2026/12/16 07:01:21 check=on index=bloom size=0 subject=qsam                     rpc_p50                      91.2 [89, 93.03] us
+2026/12/16 07:01:21 check=on index=bloom size=0 subject=qsam                     rpc_p99                      157.5 [151.9, 173.4] us
+2026/12/16 07:01:21 check=on index=hash size=1000 subject=token                  rpc_p50                      257 [256.3, 261.1] us
+2026/12/16 07:01:21 check=on index=hash size=1000 subject=token                  rpc_p99                      402.2 [364.6, 410.9] us
+2026/12/16 07:01:21 check=on index=hash size=1000 subject=qsam                   rpc_p50                      90.89 [89.46, 93.56] us
+2026/12/16 07:01:21 check=on index=hash size=1000 subject=qsam                   rpc_p99                      161.5 [158.2, 174.3] us
+2026/12/16 07:01:21 check=on index=bloom size=1000 subject=token                 rpc_p50                      256.2 [255.2, 259.6] us
+2026/12/16 07:01:21 check=on index=bloom size=1000 subject=token                 rpc_p99                      379.2 [344.7, 432.5] us
+2026/12/16 07:01:21 check=on index=bloom size=1000 subject=qsam                  rpc_p50                      92.8 [90.63, 94.18] us
+2026/12/16 07:01:21 check=on index=bloom size=1000 subject=qsam                  rpc_p99                      158.3 [145.4, 164.2] us
+2026/12/16 07:01:21 check=on index=hash size=10000 subject=token                 rpc_p50                      257.3 [252.8, 259.6] us
+2026/12/16 07:01:21 check=on index=hash size=10000 subject=token                 rpc_p99                      390.3 [372.6, 423.1] us
+2026/12/16 07:01:21 check=on index=hash size=10000 subject=qsam                  rpc_p50                      91.22 [88.96, 93.09] us
+2026/12/16 07:01:21 check=on index=hash size=10000 subject=qsam                  rpc_p99                      155 [141.2, 160.5] us
+2026/12/16 07:01:21 check=on index=bloom size=10000 subject=token                rpc_p50                      257.6 [255.2, 259.3] us
+2026/12/16 07:01:21 check=on index=bloom size=10000 subject=token                rpc_p99                      372.3 [356.8, 401] us
+2026/12/16 07:01:21 check=on index=bloom size=10000 subject=qsam                 rpc_p50                      92.16 [90.98, 94.24] us
+2026/12/16 07:01:21 check=on index=bloom size=10000 subject=qsam                 rpc_p99                      161.2 [156.2, 167.8] us
+2026/12/16 07:01:21 check=on index=hash size=100000 subject=token                rpc_p50                      256.9 [255.3, 259.4] us
+2026/12/16 07:01:21 check=on index=hash size=100000 subject=token                rpc_p99                      408.2 [378.4, 422.4] us
+2026/12/16 07:01:21 check=on index=hash size=100000 subject=qsam                 rpc_p50                      92.13 [89.85, 94.05] us
+2026/12/16 07:01:21 check=on index=hash size=100000 subject=qsam                 rpc_p99                      159.9 [152.7, 166.1] us
+2026/12/16 07:01:21 check=on index=bloom size=100000 subject=token               rpc_p50                      257.3 [254.9, 260.5] us
+2026/12/16 07:01:21 check=on index=bloom size=100000 subject=token               rpc_p99                      423.6 [355.3, 440.6] us
+2026/12/16 07:01:21 check=on index=bloom size=100000 subject=qsam                rpc_p50                      91.57 [90.01, 93.95] us
+2026/12/16 07:01:21 check=on index=bloom size=100000 subject=qsam                rpc_p99                      171.3 [161.7, 183] us
+2026/12/16 07:01:21 done

@@ -1,0 +1,61 @@
+cell,metric,unit,n,median,ci95_lo,ci95_hi,p99,min,max
+index=hash size=0,set_memory,B,5,336,224,5544,5335.68,224,5544
+index=bloom size=0,set_memory,B,5,416,224,416,416,224,416
+index=hash size=1000,set_memory,B,5,83128,82936,83240,83235.52,82936,83240
+index=bloom size=1000,set_memory,B,5,85256,85240,85368,85364.16,85240,85368
+index=hash size=10000,set_memory,B,5,739696,739696,739696,739696,739696,739696
+index=bloom size=10000,set_memory,B,5,756144,756144,756144,756144,756144,756144
+index=hash size=100000,set_memory,B,5,6412128,6412128,6412128,6412128,6412128,6412128
+index=bloom size=100000,set_memory,B,5,6543264,6543264,6543264,6543264,6543264,6543264
+index=hash size=0 subject=token,check_time,ns,30,116.4861,116.325,116.9813,120.2178,115.7404,120.3733
+index=hash size=0 subject=qsam,check_time,ns,30,116.6449,116.3833,117.0875,118.6575,115.6228,118.7181
+index=bloom size=0 subject=token,check_time,ns,30,137.7027,137.5244,138.3014,139.9717,137.0417,140.0049
+index=bloom size=0 subject=qsam,check_time,ns,30,137.7426,137.4614,138.2759,140.4291,136.9739,140.5007
+index=hash size=1000 subject=token,check_time,ns,30,148.4184,148.2882,149.1013,150.9276,147.6723,151.2814
+index=hash size=1000 subject=qsam,check_time,ns,30,147.428,147.2237,147.7689,149.1818,146.9321,149.3278
+index=bloom size=1000 subject=token,check_time,ns,30,148.6381,148.52,149.7512,151.556,147.9244,151.5592
+index=bloom size=1000 subject=qsam,check_time,ns,30,148.189,147.6653,149.0986,151.2955,146.8413,151.298
+index=hash size=10000 subject=token,check_time,ns,30,156.682,155.9651,157.3442,160.5709,155.2705,160.6002
+index=hash size=10000 subject=qsam,check_time,ns,30,149.7754,149.6462,150.899,154.3022,148.829,155.3334
+index=bloom size=10000 subject=token,check_time,ns,30,153.5478,152.918,154.4037,156.7421,151.8673,157.4932
+index=bloom size=10000 subject=qsam,check_time,ns,30,154.9242,154.0779,155.1199,156.903,152.896,156.9635
+index=hash size=100000 subject=token,check_time,ns,30,181.277,180.4768,181.7108,191.1117,179.2037,192.8535
+index=hash size=100000 subject=qsam,check_time,ns,30,164.7945,164.2284,166.1336,169.7045,163.9229,170.7448
+index=bloom size=100000 subject=token,check_time,ns,30,162.1983,161.9531,163.1625,165.6426,161.5935,165.8987
+index=bloom size=100000 subject=qsam,check_time,ns,30,164.2257,163.8108,165.2275,166.8736,163.3163,167.0791
+check=off subject=token,rpc_p50,us,30,256.3117,254.4325,258.1567,262.4074,246.3265,262.4545
+check=off subject=token,rpc_p99,us,30,380.1504,359.6438,397.901,459.1076,315.7362,459.4527
+check=off subject=qsam,rpc_p50,us,30,90.068,88.46247,91.6285,96.48852,85.077,96.9995
+check=off subject=qsam,rpc_p99,us,30,162.6978,151.6901,171.5646,217.9693,130.7388,221.4626
+check=on index=hash size=0 subject=token,rpc_p50,us,30,257.8085,256.1037,260.2363,266.8782,249.63,267.8385
+check=on index=hash size=0 subject=token,rpc_p99,us,30,390.4304,375.4446,416.335,472.8075,334.2128,481.1019
+check=on index=hash size=0 subject=qsam,rpc_p50,us,30,91.5405,89.25875,93.1085,102.6181,84.225,103.6085
+check=on index=hash size=0 subject=qsam,rpc_p99,us,30,162.41,150.486,175.0201,224.2967,128.2283,224.4133
+check=on index=bloom size=0 subject=token,rpc_p50,us,30,257.6227,256.1983,259.374,266.0267,249.8695,266.7165
+check=on index=bloom size=0 subject=token,rpc_p99,us,30,382.9414,366.7283,417.5557,460.174,327.6771,461.3953
+check=on index=bloom size=0 subject=qsam,rpc_p50,us,30,91.19775,89.00075,93.0325,111.3171,83.4705,111.3175
+check=on index=bloom size=0 subject=qsam,rpc_p99,us,30,157.4741,151.8706,173.3799,256.3121,127.5328,256.5233
+check=on index=hash size=1000 subject=token,rpc_p50,us,30,256.9672,256.2555,261.0938,276.4117,253.0895,280.7675
+check=on index=hash size=1000 subject=token,rpc_p99,us,30,402.1749,364.6299,410.8843,481.1807,318.5876,481.8346
+check=on index=hash size=1000 subject=qsam,rpc_p50,us,30,90.89,89.45656,93.56075,98.00302,86.67,98.901
+check=on index=hash size=1000 subject=qsam,rpc_p99,us,30,161.5472,158.1771,174.3229,203.8886,128.5827,205.7398
+check=on index=bloom size=1000 subject=token,rpc_p50,us,30,256.1827,255.152,259.6425,318.5078,252.102,337.5615
+check=on index=bloom size=1000 subject=token,rpc_p99,us,30,379.2104,344.6563,432.5227,1031.785,311.3041,1259.369
+check=on index=bloom size=1000 subject=qsam,rpc_p50,us,30,92.8,90.631,94.18175,102.2028,86.4655,102.457
+check=on index=bloom size=1000 subject=qsam,rpc_p99,us,30,158.3368,145.3973,164.2135,237.4366,129.5064,245.7801
+check=on index=hash size=10000 subject=token,rpc_p50,us,30,257.345,252.7517,259.608,268.5417,249.6045,269.284
+check=on index=hash size=10000 subject=token,rpc_p99,us,30,390.3419,372.5893,423.1405,484.022,318.2814,486.6271
+check=on index=hash size=10000 subject=qsam,rpc_p50,us,30,91.225,88.96125,93.0855,98.37493,82.352,98.8485
+check=on index=hash size=10000 subject=qsam,rpc_p99,us,30,154.9607,141.2469,160.5494,194.9766,127.989,199.473
+check=on index=bloom size=10000 subject=token,rpc_p50,us,30,257.6413,255.1815,259.3247,279.7324,248.7615,284.8935
+check=on index=bloom size=10000 subject=token,rpc_p99,us,30,372.2977,356.7839,400.9703,472.2055,319.8595,476.6006
+check=on index=bloom size=10000 subject=qsam,rpc_p50,us,30,92.16075,90.98175,94.23925,126.694,84.8025,135.4735
+check=on index=bloom size=10000 subject=qsam,rpc_p99,us,30,161.2203,156.2446,167.7684,271.2671,129.6455,279.9014
+check=on index=hash size=100000 subject=token,rpc_p50,us,30,256.9022,255.336,259.4415,264.5706,250.8335,265.3405
+check=on index=hash size=100000 subject=token,rpc_p99,us,30,408.2418,378.4317,422.44,476.023,322.1731,480.3574
+check=on index=hash size=100000 subject=qsam,rpc_p50,us,30,92.13225,89.8545,94.047,104.3867,85.8735,105.246
+check=on index=hash size=100000 subject=qsam,rpc_p99,us,30,159.9458,152.7426,166.1444,278.4737,123.6061,297.1318
+check=on index=bloom size=100000 subject=token,rpc_p50,us,30,257.3105,254.8835,260.4915,303.072,251.752,312.2425
+check=on index=bloom size=100000 subject=token,rpc_p99,us,30,423.6384,355.2645,440.6299,504.6912,324.7241,512.4798
+check=on index=bloom size=100000 subject=qsam,rpc_p50,us,30,91.56825,90.008,93.9525,119.276,84.3525,125.9985
+check=on index=bloom size=100000 subject=qsam,rpc_p99,us,30,171.2706,161.7295,183.0151,229.685,126.4302,233.359
