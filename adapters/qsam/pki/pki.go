@@ -12,7 +12,9 @@ import (
 	"crypto/tls"
 	"crypto/x509"
 	"crypto/x509/pkix"
+	"encoding/pem"
 	"math/big"
+	"os"
 	"time"
 )
 
@@ -78,4 +80,16 @@ func (p *PKI) Client() *tls.Config {
 	c := p.base()
 	c.RootCAs, c.ServerName = p.roots, ServerName
 	return c
+}
+
+// WritePEM writes the server certificate and key for a separate process.
+func (p *PKI) WritePEM(certFile, keyFile string) error {
+	kb, err := x509.MarshalPKCS8PrivateKey(p.cert.PrivateKey)
+	if err != nil {
+		return err
+	}
+	if err := os.WriteFile(certFile, pem.EncodeToMemory(&pem.Block{Type: "CERTIFICATE", Bytes: p.cert.Certificate[0]}), 0o644); err != nil {
+		return err
+	}
+	return os.WriteFile(keyFile, pem.EncodeToMemory(&pem.Block{Type: "PRIVATE KEY", Bytes: kb}), 0o600)
 }
