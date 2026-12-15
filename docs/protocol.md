@@ -1,8 +1,8 @@
 # QSRM Protocol Specification
 
 **QSRM: Quantum-Safe Rotation and Revocation for Microservices**
-Version: 0.2 (draft for review). Status: Phase 1, not frozen.
-Changes since 0.1 are listed in Section 15.
+Version: 0.3 (draft for review). Status: Phase 1, not frozen.
+Changes are listed in Section 15.
 
 QSRM makes key rotation and credential revocation take effect on gRPC
 channels that are already open. A control plane publishes signed
@@ -46,8 +46,9 @@ QSRM needs no change to TLS, grpc-go, QTIM or QSAM.
   is at most `skew` (default 2 s) behind the control plane's. The bound
   on Δ for a partitioned service (Section 6.5) depends on it: a service
   whose clock is `k` behind notices a stale view `k` late. A clock that
-  runs ahead costs availability, not security. QSRM7 varies the clock
-  offset, also beyond the assumption.
+  runs ahead costs availability, not security. A service that can see
+  that its own clock breaks the assumption fails closed (Section 6.6).
+  QSRM7 varies the clock offset, also beyond the assumption.
 - **Out of scope.** Proactive share refresh for threshold keys (Mithril
   has none). Compromise of the control plane itself. Denial of service
   against the control plane beyond the partition cases in QSRM7.
@@ -163,11 +164,12 @@ If check 2 fails because epochs are missing, the service calls
 `Revocation.Range` for the gap, or `Revocation.Snapshot` if the gap is
 larger than `G_max` (default 256 epochs). It never skips an epoch.
 
-If only check 3 fails, the service keeps the epoch and applies it as
-soon as check 3 holds. Until then its view does not advance. An epoch
-from the future shows that the service's clock is more than `skew`
-behind, so the clock assumption of Section 1 is broken (open
-question 6).
+If only check 3 fails, the epoch is authentic and the next one, but lies
+in the future of the service's clock. That shows that the clock is more
+than `skew` behind, so the assumption of Section 1 is broken: the service
+enters a **clock fault** (Section 6.6). It keeps the epoch and applies it
+once check 3 holds. Check 3 is evaluated last, so a forged or replayed
+epoch cannot cause a clock fault.
 
 ## 5. Key sets
 
@@ -210,7 +212,8 @@ Each service's QSRM interceptor keeps:
 
 ### 6.2 Per-RPC check
 
-On every incoming RPC, after the normal token or QSAM check succeeds:
+On every incoming RPC, after the normal token or QSAM check succeeds (and
+before step 1, the clock fault of Section 6.6, if there is one):
 
 1. **Freshness.** If `last_issued` is unset or `now − last_issued > S`
    (staleness bound, default 5 s), the service's view is too old, or
@@ -255,7 +258,8 @@ A rejected RPC returns `UNAUTHENTICATED`. To let honest clients recover
 quickly, the trailer `qsrm-reason` carries one of `revoked`, `stale` or
 `unknown-key`. A client that sees `revoked` fetches a new token or
 re-enrols; one that sees `stale` retries after a short backoff. The same
-trailer ends a cancelled stream.
+trailer ends a cancelled stream. A clock fault is reported to clients as
+`stale`; that the service's clock is wrong goes to its operator only.
 
 This reveals more than QSAM's single failure code. Whether to keep it
 is open question 3 (Section 14).
@@ -281,15 +285,56 @@ not accepted by any service after `T + Δ`.
   ```
 
   This holds whatever happens to the network, for RPCs and for open
-  streams, at the cost of availability. It does **not** hold if the
-  service's clock is more than `skew` behind. Under `fail-open`, Δ is
+  streams, at the cost of availability. Under `fail-open`, Δ is
   unbounded during the partition.
+- **Clock more than `skew` behind.** The first epoch that arrives starts
+  a clock fault, and the epoch that carries the revocation is itself such
+  an epoch. So a connected service keeps the bound of push or pull above.
+  One case remains: if the clock falls behind and *no* epoch arrives
+  afterwards, the service cannot know, and only `Δ ≤ S + k` holds.
 - **Clock ahead.** A service whose clock is `k` ahead rejects valid RPCs
   in normal operation unless `S` exceeds `T_hb + d_prop + k`, plus up to
   1 s because `issued_at` has whole seconds.
 
 QSRM4 measures Δ against these bounds; QSRM7 measures the
 availability cost of `S`.
+
+### 6.6 Clock fault
+
+A clock fault starts when an epoch fails only check 3 of Section 4.5,
+`issued_at > now + skew`.
+
+1. **Alarm.** The service raises an alarm once per fault: a log record at
+   error level with the epoch number and how far the clock is behind at
+   least, and metrics: the number of faults, the number of RPCs rejected
+   because of them, and whether a fault is present.
+2. **Reject.** With `clock-fault mode = fail-closed` (default) it rejects
+   every RPC and cancels every open stream, with reason `stale`. With
+   `fail-open` it goes on with the checks of Section 6.2 and only the
+   alarm remains. This mode is independent of the failure mode for stale
+   views: a service that is `fail-open` during partitions still fails
+   closed on a clock fault unless configured otherwise.
+3. **End.** The epoch is a lower bound on the control plane's time. The
+   service carries it forward with its monotonic clock:
+
+   ```
+   cp_time ≥ issued_at + (mono_now − mono_at_arrival)
+   ```
+
+   The fault lasts while `now + skew` is below this bound, so it ends only
+   when the clock is corrected. From then on the checks of Section 6.2
+   decide alone. The view can still be stale for a moment, until the
+   waiting epochs are applied. The end of the fault is logged when the
+   next epoch is accepted.
+
+That the waiting epoch becomes acceptable must not end the fault. A clock
+that is `k` behind accepts each epoch `k − skew` late; in a partition the
+last one would make the view look fresh for another `S`.
+
+Because `issued_at` has whole seconds, a clock up to 1 s more than `skew`
+behind (plus the delivery delay) may go unnoticed. A clock at most `skew`
+behind never causes a fault. A control plane whose clock jumps ahead puts
+all services into a clock fault at once; its clock must be monitored.
 
 ## 7. Revocation strategies compared
 
@@ -415,6 +460,7 @@ of scope.
 | `T_hb` | 1 s | QSRM5, QSRM7 |
 | `S` (staleness bound) | 5 s | QSRM7 (2 s, 5 s, 30 s) |
 | Failure mode | fail-closed | QSRM7 (vs fail-open) |
+| Clock-fault mode | fail-closed | QSRM7 (vs fail-open) |
 | `skew` (largest assumed clock lag of a service) | 2 s | fixed; QSRM7 varies the real clock offset (−10 s to +10 s) |
 | `G_max` | 256 epochs | fixed |
 | Pull period `p` (V2) | 5 s | QSRM4 (1 s, 5 s, 30 s) |
@@ -445,7 +491,7 @@ containers (needs the user's sudo for Docker setup only).
 | QSRM4 | How long until a revoked credential is rejected on an open channel? | V1–V5; QTIM token and QSAM session; unary and long-lived server stream; netem RTT 0, 10, 50 ms | Δ from `Admin.Revoke` to first rejected RPC or cancelled stream (median, p99, max), compared with the bounds in Section 6.5 |
 | QSRM5 | How does revocation scale? | Revocation rate 1 to 1,000 per s; `B_max` and `T_batch` swept; M = 10 and 50 | Epochs per s, signatures per s, control-plane CPU and bandwidth, added Δ from batching |
 | QSRM6 | What does rotating a credential on a long-lived stream cost? | R3 vs R4; unary load and one long server stream per channel; classical vs hybrid TLS | Rotation time, failed or retried RPCs, stream interruptions |
-| QSRM7 | What happens when things fail? | Partition a service from the control plane for 1 to 60 s; control plane restart; service clock 0 to 10 s behind or ahead; fail-closed vs fail-open; `S` swept | Wrongly accepted RPCs (revoked but accepted), wrongly rejected RPCs (valid but rejected), recovery time after the partition heals |
+| QSRM7 | What happens when things fail? | Partition a service from the control plane for 1 to 60 s; control plane restart; service clock 0 to 10 s behind or ahead; service clock set back by 3 s and 10 s while running, then corrected, with clock-fault mode fail-closed vs fail-open; fail-closed vs fail-open; `S` swept | Wrongly accepted RPCs (revoked but accepted), wrongly rejected RPCs (valid but rejected), recovery time after the partition heals or the clock is corrected, time until the clock alarm |
 
 ## 12. Implementation notes
 
@@ -474,7 +520,9 @@ containers (needs the user's sudo for Docker setup only).
   a revoked `jti`, credential and key are each rejected, and a bound
   stream is cancelled; a constantly delayed epoch stream makes the view
   stale; a stale view closes open streams; a clock up to `skew` behind
-  keeps the bound; R2 runs in the order of Section 8.
+  keeps the bound and raises no alarm; an epoch from the future raises
+  one alarm, stops RPCs and streams, and the service recovers only when
+  its clock is corrected; R2 runs in the order of Section 8.
 
 ## 13. Security notes
 
@@ -484,8 +532,10 @@ containers (needs the user's sudo for Docker setup only).
 - **Delay.** Freshness counts from the signed `issued_at`, so holding
   epochs back is no better for the attacker than dropping them.
 - **Time source.** An attacker who can set a service's clock back by
-  more than `skew` extends Δ by the same amount. The clocks of services
-  are part of the trusted base.
+  more than `skew` causes a clock fault with the next epoch, so only an
+  outage. If the attacker also withholds every epoch from then on, Δ
+  grows by the amount the clock was set back. The clocks of services
+  therefore remain part of the trusted base.
 - **Replay.** An old epoch is rejected by the epoch number and chain.
   A replayed snapshot older than the service's state is ignored.
 - **Fail-open.** Gives availability during a partition but no bound on
@@ -513,12 +563,18 @@ containers (needs the user's sudo for Docker setup only).
    storm? QSRM2 will show whether the storm matters.
 5. Is a Bloom filter worth it at the set sizes we expect, given that
    entries expire with the token lifetime?
-6. Should a service that receives an epoch from the future (its clock is
-   more than `skew` behind) fail closed and raise an alarm, instead of
-   waiting as in Section 4.5? It would turn a silent loss of the bound
-   into a visible outage.
+6. *Closed in 0.3.* Should a service that receives an epoch from the
+   future fail closed and raise an alarm? Yes, by default; see
+   Section 6.6.
 
 ## 15. Changes
+
+**0.3**
+
+- New: clock fault. An epoch with `issued_at > now + skew` raises an alarm
+  and, by default, makes the service fail closed until its clock is
+  corrected (1, 4.5, 6.2, 6.4, 6.5, 6.6, 10, 11, 12, 13). Closes open
+  question 6.
 
 **0.2**
 

@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"log/slog"
 	"math"
 	"strings"
 	"sync"
@@ -215,6 +216,138 @@ func TestSlowClock(t *testing.T) {
 		c.ns.Store((T + S) * 1e9)
 		c.advance(time.Millisecond) // T + S + behind on the control plane's clock
 		wantReason(t, s.Check(bg, tokA), Stale)
+	}
+}
+
+// clockRig is a State whose wall clock can be set apart from true time.
+type clockRig struct {
+	*State
+	f      *feed
+	true   int64 // the control plane's clock, seconds
+	offset int64 // of the service's wall clock
+	wall   *clock
+	mono   time.Duration
+	alarms []ClockAlarm
+	log    strings.Builder
+}
+
+func newClockRig(t *testing.T, mod func(*Config)) *clockRig {
+	r := &clockRig{f: newFeed(t), true: 1000, wall: newClock(1000)}
+	r.State = newState(t, r.f, r.wall, func(c *Config) {
+		c.OnClockAlarm = func(a ClockAlarm) { r.alarms = append(r.alarms, a) }
+		c.Logger = slog.New(slog.NewTextHandler(&r.log, nil))
+		if mod != nil {
+			mod(c)
+		}
+	})
+	r.State.mono = func() time.Duration { return r.mono }
+	return r
+}
+
+func (r *clockRig) set() { r.wall.ns.Store((r.true + r.offset) * 1e9) }
+
+func (r *clockRig) pass(sec int64) {
+	r.true += sec
+	r.mono += time.Duration(sec) * time.Second
+	r.set()
+}
+
+// Section 6.6: the clock falls 10 s behind. The next epoch raises the alarm,
+// and nothing is accepted until the clock is corrected.
+func TestClockFaultFailsClosed(t *testing.T) {
+	for _, failOpen := range []bool{false, true} { // the staleness mode does not matter
+		r := newClockRig(t, func(c *Config) { c.FailOpen = failOpen })
+		apply(t, r.State, r.f.next(r.true))
+		ended := make(chan error, 1)
+		if _, err := r.Open(bg, tokA, func(err error) { ended <- err }); err != nil {
+			t.Fatal(err)
+		}
+		r.offset = -10
+		r.pass(1)
+		wantReason(t, r.Check(bg, tokA), "") // nothing shows it yet
+		late := r.f.next(r.true, ent(epoch.TypeToken, "jti-a", 9999))
+		for range 3 { // the syncer tries again and again
+			if err := r.Apply(late); !errors.Is(err, epoch.ErrFuture) {
+				t.Fatal(err)
+			}
+		}
+		wantReason(t, r.Check(bg, tokB), Stale)
+		select {
+		case err := <-ended:
+			wantReason(t, err, Stale)
+		default:
+			t.Fatal("stream survived the clock fault")
+		}
+		if n := r.Counters(); n.ClockFaults != 1 || n.ClockRejected != 1 || !n.ClockFault {
+			t.Fatalf("%+v", n)
+		}
+		if len(r.alarms) != 1 || !r.alarms[0].Active || r.alarms[0].Epoch != 2 || r.alarms[0].Behind != 10*time.Second ||
+			strings.Count(r.log.String(), "clock alarm") != 1 {
+			t.Fatalf("alarms %+v, log %q", r.alarms, r.log.String())
+		}
+
+		// 8 s later this clock accepts the epoch. It is no sign that the clock
+		// is right: in a partition it would look fresh for another S.
+		r.pass(8)
+		apply(t, r.State, late)
+		wantReason(t, r.Check(bg, tokB), Stale)
+		if len(r.alarms) != 1 {
+			t.Fatalf("alarm ended: %+v", r.alarms)
+		}
+
+		// Corrected: accepted at once if the view is fresh, and the alarm ends
+		// with the next epoch.
+		r.offset = 0
+		r.set()
+		apply(t, r.State, r.f.next(r.true))
+		wantReason(t, r.Check(bg, tokB), "")
+		wantReason(t, r.Check(bg, tokA), Revoked)
+		if n := r.Counters(); n.ClockFault || len(r.alarms) != 2 || r.alarms[1].Active {
+			t.Fatalf("%+v, alarms %+v", n, r.alarms)
+		}
+	}
+}
+
+func TestClockFaultFailOpenStillAlarms(t *testing.T) {
+	r := newClockRig(t, func(c *Config) { c.ClockFailOpen = true })
+	apply(t, r.State, r.f.next(r.true))
+	if _, err := r.Open(bg, tokA, func(err error) { t.Errorf("stream ended: %v", err) }); err != nil {
+		t.Fatal(err)
+	}
+	r.offset = -10
+	r.pass(1)
+	if err := r.Apply(r.f.next(r.true)); !errors.Is(err, epoch.ErrFuture) {
+		t.Fatal(err)
+	}
+	wantReason(t, r.Check(bg, tokA), "")
+	if n := r.Counters(); n.ClockFaults != 1 || n.ClockRejected != 0 || !n.ClockFault || len(r.alarms) != 1 {
+		t.Fatalf("%+v, alarms %+v", n, r.alarms)
+	}
+}
+
+// A clock at most skew behind, and an epoch that is not authentic or not the
+// next one, never raise the alarm.
+func TestNoFalseClockAlarm(t *testing.T) {
+	r := newClockRig(t, nil)
+	r.offset = -DefaultSkew.Nanoseconds() / 1e9
+	r.set()
+	for range 20 {
+		apply(t, r.State, r.f.next(r.true))
+		wantReason(t, r.Check(bg, tokA), "")
+		r.pass(1)
+	}
+	pos := r.f.ch
+	forged := *r.f.next(r.true + 100)
+	forged.Entries = []epoch.Entry{ent(epoch.TypeToken, "x", 1)}
+	if err := r.Apply(&forged); !errors.Is(err, epoch.ErrSignature) {
+		t.Fatal(err)
+	}
+	if err := r.Apply(r.f.next(r.true + 100)); !errors.Is(err, epoch.ErrGap) {
+		t.Fatal(err)
+	}
+	r.f.ch = pos
+	if n := r.Counters(); n.ClockFaults != 0 || len(r.alarms) != 0 {
+		t.Fatalf("%+v", n)
 	}
 }
 

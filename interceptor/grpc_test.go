@@ -347,8 +347,10 @@ func TestSyncerWaitsOutFutureEpoch(t *testing.T) {
 	if n := s.Position().Last; n != 1 {
 		t.Fatalf("applied epoch %d, 3 s in the future", n)
 	}
-	c.advance(time.Second)
+	wantReason(t, s.Check(bg, tokB), Stale) // and meanwhile the service fails closed
+	c.advance(3 * time.Second)              // the clock is corrected
 	eventually(t, "revoked", func() bool { return ReasonOf(s.Check(bg, tokA)) == Revoked })
+	wantReason(t, s.Check(bg, tokB), "")
 }
 
 type fakeSource struct {

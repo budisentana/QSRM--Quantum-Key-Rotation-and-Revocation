@@ -1,7 +1,7 @@
 # Notes on protocol.md from the implementation
 
 Points found while implementing v0.1. **Points 1, 2, 3, 13 and 15 are part
-of v0.2** and the code follows them; they are kept here for the reasons and
+of the spec since v0.2 or v0.3** and the code follows them; they are kept here for the reasons and
 the tests. The other points are still departures or additions of the code,
 to be accepted or rejected for a later version. Numbers do not change.
 
@@ -62,15 +62,16 @@ to be accepted or rejected for a later version. Numbers do not change.
     server whose credential was revoked. The spec should say whether clients run
     QSRM too.
 
-15. *In v0.2.* **A slow service clock breaks the bound silently (6.5).** `S + skew` holds
-    only while a service's clock is at most `skew` behind. A clock that is
-    10 s behind rejects nothing in normal operation, applies every epoch
-    about 8 s late, and accepts a revoked token for up to `S + 10 s` in a
-    partition (QSRM7). The service can tell: it receives epochs "from the
-    future". Rule 3 of 4.5 refused them but v0.1 did not say what happens next;
-    the code waits until the epoch is acceptable and goes on. v0.2 states
-    the assumption and this waiting (`TestSlowClock`, `TestSyncerWaitsOutFutureEpoch`);
-    failing closed instead is its open question 6.
+15. *In v0.2 and v0.3.* **A slow service clock broke the bound silently
+    (6.5).** `S + skew` holds only while a service's clock is at most `skew`
+    behind. Under v0.2 a clock 10 s behind rejected nothing in normal
+    operation, applied every epoch about 8 s late, and accepted a revoked
+    token for up to `S + 10 s` in a partition (QSRM7). v0.2 states the
+    assumption (`TestSlowClock`); v0.3 adds the clock fault, 6.6
+    (`TestClockFault*`, `TestNoFalseClockAlarm`). The v0.2 behaviour is
+    `Config.ClockFailOpen`. The fault ends on evidence from the monotonic
+    clock and not when the waiting epoch becomes acceptable, which would
+    reopen the gap in a partition.
 16. **All load comes from the Go driver (11).** ghz cannot compute QSAM's
     per-RPC tags, and one generator keeps tokens and sessions comparable.
 

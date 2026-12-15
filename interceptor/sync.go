@@ -140,7 +140,8 @@ func (s *Syncer) subscribe(ctx context.Context, cl qsrmpb.RevocationClient) erro
 var errSilent = errors.New("qsrm: no epoch from the control plane")
 
 // apply waits out an epoch that is too far in the future for this clock:
-// skipping it is not allowed.
+// skipping it is not allowed. State raises the alarm and, by default,
+// rejects RPCs meanwhile (Section 6.6).
 func (s *Syncer) apply(ctx context.Context, e *epoch.Epoch) error {
 	for {
 		err := s.State.Apply(e)

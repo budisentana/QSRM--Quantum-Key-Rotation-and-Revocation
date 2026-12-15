@@ -12,7 +12,11 @@
 //	           acknowledged a revocation, and started again after a while.
 //	skew       the services' clocks are off by a fixed amount; a first
 //	           victim is revoked in normal operation, a second one during a
-//	           20 s partition.
+//	           20 s partition. Clocks behind by more than skew run with both
+//	           clock-fault modes (Section 6.6).
+//	clockstep  a correct clock is set back by more than skew while the
+//	           service runs, and corrected 12 s later; the victim is revoked
+//	           in the first second after the step.
 //
 // There is one service per configuration, and all configurations share each
 // fault. Several services per configuration would not be independent
@@ -28,6 +32,7 @@ import (
 	"math"
 	"math/rand/v2"
 	"sync"
+	"sync/atomic"
 	"time"
 
 	"google.golang.org/grpc"
@@ -52,16 +57,29 @@ type service struct {
 	st   *interceptor.State
 	cc   *grpc.ClientConn
 	stop func()
+	off  atomic.Int64 // offset of its clock, ns
 
 	mu      sync.Mutex
 	byJTI   map[string][]verdict
 	ended   []time.Time // streams ended by QSRM
 	applied []time.Time
+	alarms  []alarm
+}
+
+type alarm struct {
+	at     time.Time
+	active bool
 }
 
 func start(ctx context.Context, cp *lab.CP, ti *lab.TokenIssuer, cfg interceptor.Config, offset time.Duration) *service {
 	s := &service{byJTI: map[string][]verdict{}}
-	now := func() time.Time { return time.Now().Add(offset) }
+	s.off.Store(int64(offset))
+	now := func() time.Time { return time.Now().Add(time.Duration(s.off.Load())) }
+	cfg.OnClockAlarm = func(a interceptor.ClockAlarm) {
+		s.mu.Lock()
+		s.alarms = append(s.alarms, alarm{time.Now(), a.Active})
+		s.mu.Unlock()
+	}
 	cfg.Trust, cfg.Now = cp.Trust, now
 	cfg.OnApply = func(interceptor.Applied) {
 		s.mu.Lock()
@@ -89,7 +107,7 @@ func start(ctx context.Context, cp *lab.CP, ti *lab.TokenIssuer, cfg interceptor
 func (s *service) reset() {
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	s.byJTI, s.ended, s.applied = map[string][]verdict{}, nil, nil
+	s.byJTI, s.ended, s.applied, s.alarms = map[string][]verdict{}, nil, nil, nil
 }
 
 // verdicts of one token, in time order up to concurrent probes.
@@ -196,6 +214,14 @@ func Run(o *lab.Out, reps int, quick bool) {
 	partition(o, p, ti, reps, quick)
 	restart(o, p, ti, reps, quick)
 	skew(o, p, ti, reps, quick)
+	clockStep(o, p, ti, reps)
+}
+
+func clockMode(failOpen bool) string {
+	if failOpen {
+		return "fail-open"
+	}
+	return "fail-closed"
 }
 
 func tokens(ti *lab.TokenIssuer, services, each int) [][]string {
@@ -396,16 +422,23 @@ func skew(o *lab.Out, p *pki.PKI, ti *lab.TokenIssuer, reps int, quick bool) {
 		offs = []time.Duration{-10, -2, 0, 2, 5}
 	}
 	const cut = 20 * time.Second
-	raw := o.Table("skew.csv", "clock_offset_s", "round", "rejected_normal_pct", "delta_normal_ms", "exposure_partition_ms")
+	raw := o.Table("skew.csv", "clock_offset_s", "clock_fault_mode", "round", "rejected_normal_pct", "delta_normal_ms", "exposure_partition_ms")
 	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
 	cp := lab.StartCP(p, lab.PartitionIP)
 	defer cp.Stop()
 	var ss []*service
 	var off []time.Duration
+	var open []bool
 	for _, d := range offs {
-		off = append(off, d*time.Second)
-		ss = append(ss, start(ctx, cp, ti, interceptor.Config{}, d*time.Second))
+		d *= time.Second
+		for _, fo := range []bool{false, true} {
+			if fo && d >= -interceptor.DefaultSkew {
+				continue // no clock fault: the mode makes no difference
+			}
+			off, open = append(off, d), append(open, fo)
+			ss = append(ss, start(ctx, cp, ti, interceptor.Config{ClockFailOpen: fo}, d))
+		}
 	}
 	for _, s := range ss {
 		defer s.stop()
@@ -430,7 +463,7 @@ func skew(o *lab.Out, p *pki.PKI, ti *lab.TokenIssuer, reps int, quick bool) {
 		finish()
 		lab.Partition(false)
 		for i, s := range ss {
-			name := fmt.Sprintf("skew clock=%+gs", off[i].Seconds())
+			name := fmt.Sprintf("skew clock=%+gs clock-fault=%s", off[i].Seconds(), clockMode(open[i]))
 			bad, all := 0, 0
 			for _, v := range s.verdicts(toks[i][0]) {
 				if v.at.Before(t0) {
@@ -445,7 +478,91 @@ func skew(o *lab.Out, p *pki.PKI, ti *lab.TokenIssuer, reps int, quick bool) {
 			sum.add(name, "valid_rejected_normally", "%", pct)
 			sum.add(name, "exposure_normal", "ms", d1)
 			sum.add(name, "exposure_partition", "ms", d2)
-			raw.Row(off[i].Seconds(), round, pct, d1, d2)
+			raw.Row(off[i].Seconds(), clockMode(open[i]), round, pct, d1, d2)
+		}
+	}
+	sum.write(o)
+}
+
+func clockStep(o *lab.Out, p *pki.PKI, ti *lab.TokenIssuer, reps int) {
+	const hold = 12 * time.Second
+	raw := o.Table("clockstep.csv", "step_s", "clock_fault_mode", "round", "detection_ms", "exposure_ms", "wrongly_accepted",
+		"rejected_valid", "streams_ended", "service_recovery_ms", "alarm_end_ms", "alarms")
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	cp := lab.StartCP(p, "127.0.0.1")
+	defer cp.Stop()
+	var ss []*service
+	var step []time.Duration
+	var open []bool
+	for _, d := range []time.Duration{-3 * time.Second, -10 * time.Second} {
+		for _, fo := range []bool{false, true} {
+			step, open = append(step, d), append(open, fo)
+			ss = append(ss, start(ctx, cp, ti, interceptor.Config{ClockFailOpen: fo}, 0))
+		}
+	}
+	for _, s := range ss {
+		defer s.stop()
+		lab.WaitFresh(s.st)
+	}
+	// Issued well before the first step: a token must not look issued in the
+	// future, which would reject it for another reason.
+	var toks [][][]string
+	for range reps {
+		toks = append(toks, tokens(ti, len(ss), 2))
+	}
+	time.Sleep(15 * time.Second)
+	var sum sums
+	for round, tk := range toks {
+		for _, s := range ss {
+			s.reset()
+		}
+		finish := load(ss, tk)
+		time.Sleep(time.Second + rand.N(time.Second))
+		t0 := time.Now()
+		for i, s := range ss {
+			s.off.Store(int64(step[i]))
+		}
+		time.Sleep(rand.N(time.Second))
+		T := cp.Revoke(victims(tk, 1)...)
+		time.Sleep(time.Until(t0.Add(hold)))
+		fixed := time.Now()
+		for _, s := range ss {
+			s.off.Store(0)
+		}
+		settled(ss, tk, 30*time.Second)
+		time.Sleep(1500 * time.Millisecond) // at least one more heartbeat ends the alarm
+		finish()
+		for i, s := range ss {
+			name := fmt.Sprintf("clockstep step=%gs clock-fault=%s", step[i].Seconds(), clockMode(open[i]))
+			exp, na := exposure(s.verdicts(tk[i][1]), T)
+			nr, _, back := outage(s.verdicts(tk[i][0]))
+			detect, end, raised := math.Inf(1), math.Inf(1), 0
+			s.mu.Lock()
+			for _, a := range s.alarms {
+				if a.active {
+					if raised++; raised == 1 {
+						detect = lab.Ms(a.at.Sub(t0))
+					}
+				} else {
+					end = lab.Ms(a.at.Sub(fixed))
+				}
+			}
+			ended := len(s.ended)
+			s.mu.Unlock()
+			sum.add(name, "detection", "ms", detect)
+			sum.add(name, "exposure", "ms", exp)
+			sum.add(name, "wrongly_accepted", "rpc", float64(na))
+			sum.add(name, "rejected_valid", "rpc", float64(nr))
+			sum.add(name, "streams_ended", "streams", float64(ended))
+			var rec any = ""
+			if nr > 0 {
+				rec = lab.Ms(back.Sub(fixed))
+				sum.add(name, "service_recovery", "ms", rec.(float64))
+			}
+			sum.add(name, "alarm_end", "ms", end)
+			sum.add(name, "alarms", "alarms", float64(raised))
+			raw.Row(step[i].Seconds(), clockMode(open[i]), round, detect, exp, na, nr, ended, rec, end, raised)
 		}
 	}
 	sum.write(o)

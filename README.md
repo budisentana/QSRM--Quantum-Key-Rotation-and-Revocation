@@ -2,7 +2,7 @@
 
 Quantum-Safe Rotation and Revocation for Microservices: signed, hash-chained
 revocation epochs that take effect on gRPC channels that are already open.
-Protocol: [`docs/protocol.md`](docs/protocol.md) (v0.2, draft). Departures
+Protocol: [`docs/protocol.md`](docs/protocol.md) (v0.3, draft). Departures
 from it: [`docs/spec-notes.md`](docs/spec-notes.md).
 
 | Path | Contents |

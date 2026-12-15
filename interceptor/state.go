@@ -8,6 +8,7 @@ package interceptor
 import (
 	"context"
 	"errors"
+	"log/slog"
 	"math"
 	"sync"
 	"sync/atomic"
@@ -41,6 +42,9 @@ var (
 	errRevoked = &Rejection{Revoked}
 	errStale   = &Rejection{Stale}
 	errUnknown = &Rejection{UnknownKey}
+	// A clock fault looks like a stale view to clients: they need not know
+	// that this service's clock is wrong.
+	errClock = &Rejection{Stale}
 )
 
 // Subject is the credential behind an RPC, after it passed its own check.
@@ -66,8 +70,16 @@ type Config struct {
 	Staleness time.Duration // S
 	Skew      time.Duration
 	FailOpen  bool
-	Now       func() time.Time
-	Index     Index // nil: a hash set
+	// ClockFailOpen keeps the service accepting RPCs during a clock fault
+	// (Section 6.6). The default is to fail closed, whatever FailOpen says.
+	// The alarm is raised in both modes.
+	ClockFailOpen bool
+	// Logger gets the clock alarm; nil: slog.Default.
+	Logger *slog.Logger
+	// OnClockAlarm, if set, is called when a clock fault begins and ends.
+	OnClockAlarm func(ClockAlarm)
+	Now          func() time.Time
+	Index        Index // nil: a hash set
 	// ArrivalFreshness measures staleness from the arrival of the last epoch
 	// instead of its signed issued_at. That was the rule of spec v0.1; v0.2
 	// forbids it, because it gives no bound against an attacker who delays
@@ -91,12 +103,29 @@ type Applied struct {
 	Dur      time.Duration // signature check included
 }
 
-// Counters since the start.
+// ClockAlarm reports the begin or end of a clock fault.
+type ClockAlarm struct {
+	Active bool
+	Epoch  uint64        // the epoch that showed it
+	Behind time.Duration // this clock is at least this far behind; 0 at the end
+}
+
+// clockRef is an epoch that was issued in this clock's future: when it
+// arrived, the control plane's clock showed at least issued.
+type clockRef struct {
+	issued time.Time
+	mono   time.Duration // State.mono at arrival
+}
+
+// Counters since the start, except ClockFault.
 type Counters struct {
 	Checked       int64
 	Revoked       int64
 	Stale         int64 // rejected because the view was too old
 	StaleAccepted int64 // fail-open
+	ClockFaults   int64 // clock alarms raised
+	ClockRejected int64 // rejected because of a clock fault
+	ClockFault    bool  // a clock fault is present now
 }
 
 // Session binds a QSAM sid to its peer credential and connection.
@@ -134,8 +163,12 @@ type State struct {
 	timer     *time.Timer // closes streams when the view goes stale
 	closed    bool
 	nextPrune uint64
+	// clock is set from the first epoch from the future until an epoch is
+	// accepted while the clock is right again.
+	clock *clockRef
+	mono  func() time.Duration // never set back, unlike cfg.Now
 
-	checked, revoked, stale, staleOK atomic.Int64
+	checked, revoked, stale, staleOK, clockFaults, clockRej atomic.Int64
 }
 
 // index is a multimap.
@@ -171,7 +204,11 @@ func NewState(cfg Config) *State {
 	if cfg.Index == nil {
 		cfg.Index = epoch.NewSet()
 	}
-	return &State{cfg: cfg, skew: uint64(math.Ceil(cfg.Skew.Seconds())), set: cfg.Index,
+	if cfg.Logger == nil {
+		cfg.Logger = slog.Default()
+	}
+	base := time.Now()
+	return &State{cfg: cfg, mono: func() time.Duration { return time.Since(base) }, skew: uint64(math.Ceil(cfg.Skew.Seconds())), set: cfg.Index,
 		streams: map[*stream]struct{}{}, byJTI: index[*stream]{}, byCred: index[*stream]{}, byKey: index[*stream]{},
 		sessions: map[string]*Session{}, sesCred: index[*Session]{}, sesKey: index[*Session]{}, sesConn: index[*Session]{}}
 }
@@ -205,7 +242,66 @@ func (s *State) Streams() int {
 }
 
 func (s *State) Counters() Counters {
-	return Counters{s.checked.Load(), s.revoked.Load(), s.stale.Load(), s.staleOK.Load()}
+	s.mu.RLock()
+	fault := s.clockFault(s.cfg.Now())
+	s.mu.RUnlock()
+	return Counters{s.checked.Load(), s.revoked.Load(), s.stale.Load(), s.staleOK.Load(),
+		s.clockFaults.Load(), s.clockRej.Load(), fault}
+}
+
+// behind is how far this clock is behind the control plane's, at least. It
+// carries the evidence forward with the monotonic clock: neither waiting
+// nor an epoch that has become acceptable meanwhile makes it smaller, only
+// a correction of the clock does.
+func (s *State) behind(now time.Time) time.Duration {
+	if s.clock == nil {
+		return 0
+	}
+	return s.clock.issued.Add(s.mono() - s.clock.mono).Sub(now)
+}
+
+func (s *State) clockFault(now time.Time) bool {
+	return s.clock != nil && s.behind(now) > time.Duration(s.skew)*time.Second
+}
+
+// futureEpoch raises the alarm for an authentic epoch that this clock puts
+// more than skew into the future, and under fail-closed ends every stream.
+// It is called with mu held and releases it.
+func (s *State) futureEpoch(e *epoch.Epoch, now time.Time) {
+	ref := &clockRef{time.Unix(int64(e.IssuedAt), 0), s.mono()}
+	raised := s.clock == nil
+	if d := ref.issued.Sub(now); raised || d > s.behind(now) {
+		s.clock = ref
+	}
+	behind := s.behind(now)
+	var cancel []*stream
+	if !s.cfg.ClockFailOpen {
+		cancel = s.unbindAll()
+	}
+	s.mu.Unlock()
+	for _, st := range cancel {
+		st.cancel(errClock)
+	}
+	if raised {
+		s.clockFaults.Add(1)
+		s.cfg.Logger.Error("qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's",
+			"epoch", e.Number, "behind_at_least", behind, "skew", time.Duration(s.skew)*time.Second, "rejecting", !s.cfg.ClockFailOpen)
+		s.alarm(ClockAlarm{true, e.Number, behind})
+	}
+}
+
+func (s *State) alarm(a ClockAlarm) {
+	if s.cfg.OnClockAlarm != nil {
+		s.cfg.OnClockAlarm(a)
+	}
+}
+
+func (s *State) unbindAll() (cancel []*stream) {
+	for st := range s.streams {
+		cancel = append(cancel, st)
+		s.unbind(st)
+	}
+	return cancel
 }
 
 // Check is the per-RPC check of Section 6.2. It is local.
@@ -217,7 +313,12 @@ func (s *State) Check(_ context.Context, sub Subject) error {
 
 func (s *State) check(sub Subject) error {
 	s.checked.Add(1)
-	if s.isStale(s.cfg.Now()) {
+	now := s.cfg.Now()
+	if !s.cfg.ClockFailOpen && s.clockFault(now) {
+		s.clockRej.Add(1)
+		return errClock
+	}
+	if s.isStale(now) {
 		if !s.cfg.FailOpen {
 			s.stale.Add(1)
 			return errStale
@@ -243,7 +344,8 @@ func (s *State) isRevoked(sub Subject) bool {
 
 // Open checks sub for a new stream and, in the same step, binds the stream
 // to it: from then on cancel is called (once, with a *Rejection) if the
-// credential is revoked or the view goes stale under fail-closed. release
+// credential is revoked, or the view goes stale or the clock is found wrong
+// under fail-closed. release
 // must be called when the stream ends.
 func (s *State) Open(_ context.Context, sub Subject, cancel func(error)) (release func(), err error) {
 	s.mu.Lock()
@@ -328,19 +430,32 @@ func (s *State) dropSession(ses *Session) {
 }
 
 // Apply verifies an epoch and, if it is the next one, applies it (Section
-// 6.3). Nothing changes on error; epoch.ErrGap means epochs are missing.
+// 6.3). The view does not change on error; epoch.ErrGap means epochs are
+// missing, epoch.ErrFuture that this clock is wrong (Section 6.6).
 func (s *State) Apply(e *epoch.Epoch) error {
 	start, now := time.Now(), s.cfg.Now()
 	s.mu.Lock()
 	if err := s.chain.Accept(e, s.cfg.Trust, uint64(now.Unix()), s.skew); err != nil {
-		s.mu.Unlock()
+		if errors.Is(err, epoch.ErrFuture) {
+			s.futureEpoch(e, now)
+		} else {
+			s.mu.Unlock()
+		}
 		return err
+	}
+	cleared := s.clock != nil && !s.clockFault(now)
+	if cleared {
+		s.clock = nil
 	}
 	s.fresh = time.Unix(int64(e.IssuedAt), 0)
 	if s.cfg.ArrivalFreshness {
 		s.fresh = now
 	}
 	s.finish(Applied{Epoch: e.Number, IssuedAt: e.IssuedAt, Start: start}, e.Entries, now)
+	if cleared {
+		s.cfg.Logger.Info("qsrm: clock alarm ended", "epoch", e.Number)
+		s.alarm(ClockAlarm{Epoch: e.Number})
+	}
 	return nil
 }
 
@@ -460,11 +575,7 @@ func (s *State) onStale() {
 		s.mu.Unlock()
 		return
 	}
-	var cancel []*stream
-	for st := range s.streams {
-		cancel = append(cancel, st)
-		s.unbind(st)
-	}
+	cancel := s.unbindAll()
 	s.mu.Unlock()
 	for _, st := range cancel {
 		st.cancel(errStale)
