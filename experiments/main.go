@@ -14,6 +14,7 @@ import (
 	"github.com/budisentana/qsrm/experiments/qsrm4"
 	"github.com/budisentana/qsrm/experiments/qsrm5"
 	"github.com/budisentana/qsrm/experiments/qsrm6"
+	"github.com/budisentana/qsrm/experiments/qsrm7"
 )
 
 func main() {
@@ -30,6 +31,7 @@ func main() {
 		"qsrm4": qsrm4.Run,
 		"qsrm5": qsrm5.Run,
 		"qsrm6": qsrm6.Run,
+		"qsrm7": qsrm7.Run,
 	}[*exp]
 	if run == nil || *out == "" {
 		flag.Usage()

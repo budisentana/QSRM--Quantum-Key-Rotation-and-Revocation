@@ -60,6 +60,17 @@ from it and why, so the points can be accepted or rejected for v0.2.
     server whose credential was revoked. v0.2 should say whether clients run
     QSRM too.
 
+15. **A slow service clock breaks the bound silently (6.5).** `S + skew` holds
+    only while a service's clock is at most `skew` behind. A clock that is
+    10 s behind rejects nothing in normal operation, applies every epoch
+    about 8 s late, and accepts a revoked token for up to `S + 10 s` in a
+    partition (QSRM7). The service can tell: it receives epochs "from the
+    future". Rule 3 of 4.5 refuses them but does not say what happens next;
+    the code waits until the epoch is acceptable and goes on. v0.2 could
+    make a service that receives one fail closed and raise an alarm.
+16. **All load comes from the Go driver (11).** ghz cannot compute QSAM's
+    per-RPC tags, and one generator keeps tokens and sessions comparable.
+
 ## Open questions (Section 14)
 
 1. **Rekey with another credential on the same TLS connection: works, no
