@@ -1,0 +1,95 @@
+// QSRM services (docs/protocol.md, Section 9). Generated Go code is in
+// qsrmpb (regenerate with scripts/gen_proto.sh).
+syntax = "proto3";
+
+package qsrm.v1;
+
+option go_package = "github.com/budisentana/qsrm/qsrmpb;qsrmpb";
+
+service Revocation {
+  // Server stream of epochs from from_epoch (inclusive). Heartbeats included.
+  // OUT_OF_RANGE: from_epoch is older than the control plane keeps; take a
+  // Snapshot and subscribe from there.
+  rpc Subscribe(SubscribeRequest) returns (stream Epoch);
+  // Epochs [from_epoch, to_epoch]; to_epoch 0 means the latest. Used by pull
+  // (V2) and to fill gaps. OUT_OF_RANGE as for Subscribe.
+  rpc Range(RangeRequest) returns (EpochList);
+  // Full live set at the latest epoch.
+  rpc Snapshot(SnapshotRequest) returns (SnapshotMsg);
+  // Remote per-RPC check (V4 baseline only).
+  rpc Check(CheckRequest) returns (CheckResponse);
+}
+
+service KeySet {
+  rpc Get(KeySetRequest) returns (KeySetDoc);
+  rpc Watch(KeySetRequest) returns (stream KeySetDoc);
+}
+
+// Control-plane operator and experiment driver only.
+service Admin {
+  rpc Revoke(RevokeRequest) returns (RevokeResponse);
+  rpc RotateEmergency(RotateRequest) returns (RotateResponse);
+}
+
+message Entry {
+  uint32 type = 1; // 1 TOKEN, 2 CRED, 3 KEY
+  bytes id = 2;
+  uint64 not_after = 3;
+}
+
+message Epoch {
+  uint64 epoch = 1;
+  bytes prev = 2;
+  uint64 issued_at = 3;
+  repeated Entry entries = 4;
+  string signer_kid = 5;
+  string sig_alg = 6;
+  bytes sig = 7;
+}
+
+message SubscribeRequest {
+  uint64 from_epoch = 1;
+}
+message RangeRequest {
+  uint64 from_epoch = 1;
+  uint64 to_epoch = 2;
+}
+message EpochList {
+  repeated Epoch epochs = 1;
+}
+message SnapshotRequest {}
+message SnapshotMsg {
+  uint64 epoch = 1;
+  bytes epoch_hash = 2;
+  repeated Entry entries = 3;
+  string signer_kid = 4;
+  string sig_alg = 5;
+  bytes sig = 6;
+}
+message CheckRequest {
+  repeated Entry candidates = 1; // id and type only
+}
+message CheckResponse {
+  repeated bool revoked = 1;
+}
+
+message KeySetRequest {}
+message KeySetDoc {
+  bytes json = 1;
+  uint64 version = 2;
+}
+
+message RevokeRequest {
+  repeated Entry entries = 1;
+}
+message RevokeResponse {
+  uint64 accepted_at_unix_nano = 1;
+}
+message RotateRequest {
+  string old_kid = 1;
+}
+message RotateResponse {
+  string new_kid = 1;
+  uint64 epoch = 2;
+  uint64 accepted_at_unix_nano = 3;
+}
