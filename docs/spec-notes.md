@@ -1,0 +1,67 @@
+# Notes on protocol.md v0.1 from the implementation
+
+`docs/protocol.md` is unchanged. This file lists where the code departs
+from it and why, so the points can be accepted or rejected for v0.2.
+
+## Changes needed for the claimed bound on Δ
+
+1. **Freshness must use `issued_at`, not arrival time (6.1, 6.2).** The
+   spec sets `last_update` to the local time an epoch was accepted. An
+   attacker, or a slow queue, that delays every epoch by D keeps epochs
+   arriving once per `T_hb`, so the service looks fresh while its view is D
+   old, and Δ has no bound. The code measures `now - issued_at` of the last
+   epoch. This is also what makes the `skew` in `Δ <= S + skew` meaningful.
+   `TestDelayedStreamIsStale` shows both behaviours;
+   `Config.ArrivalFreshness` keeps the v0.1 rule for comparison.
+2. **A stale service must close its open streams (6.2, 6.5).** The freshness
+   check runs per RPC, so a stream opened before a partition would survive
+   it, and `Δ <= S + skew` would not hold for streams. Under fail-closed the
+   code cancels open streams with reason `stale` when S runs out
+   (`TestStaleClosesStreams`). The cost is availability for streams.
+3. **A snapshot does not prove freshness (4.4).** `tbs_snap` has no issue
+   time. After a snapshot the code stays stale until the next epoch is
+   accepted (at most `T_hb`). Alternative for v0.2: add `issued_at`.
+4. **CRED and KEY entries must be kept longer (3).** The spec drops an entry
+   at `not_after + skew` (2 s) because the object is then expired anyway.
+   QSAM accepts credentials until `not_after + 60 s`, so a revoked
+   credential would be accepted again for about 58 s. The code keeps CRED
+   and KEY entries until `not_after + 60 s + skew`. The control plane adds
+   another `skew`, since its clock may run ahead of a service's.
+5. **A KEY entry for a compromised key must not expire (3, 8).** "The latest
+   expiry of anything the key signed" is unbounded if the key is stolen:
+   the thief picks `exp`. `RotateEmergency` uses `not_after = 2^64 - 1`.
+
+## Behaviour the spec leaves open
+
+6. **The control plane persists its chain** and every acknowledged entry.
+   Otherwise a restart begins at epoch 1 again and every service rejects it.
+7. **Pull needs a larger S (7, 10).** With the defaults `p = 5 s` and
+   `S = 5 s` a pulling service is stale just before every pull, and with
+   `p = 30 s` most of the time. The experiments use `S = p + 5 s` for V2.
+8. **`issued_at` has whole seconds**, so a view looks up to 1 s older than it
+   is. This is on the safe side, but `S = 2 s` with `T_hb = 1 s` leaves
+   almost no margin.
+9. **Tokens without `jti` are rejected**; they could not be revoked.
+10. **`Range`/`Subscribe` answer `OUT_OF_RANGE`** for epochs no longer kept
+    (the last `G_max`); the service then takes a snapshot.
+11. **Streams are indexed directly by `jti`, credential and key**, instead of
+    through `kid -> {jti}`. The effect is the same with less state.
+12. **GOAWAY on one connection (V5, R3)** does not exist in grpc-go. The code
+    inserts the frame into the server's writes at an HTTP/2 frame boundary
+    (`interceptor/goaway.go`); grpc-go itself is unchanged.
+13. **An unknown or revoked `kid` in the key set** is rejected by the token
+    check itself, with reason `unknown-key` or `revoked`. With pushed key
+    sets, an emergency rotation may therefore act before its epoch arrives.
+
+## Open questions (Section 14)
+
+1. **Rekey with another credential on the same TLS connection: works, no
+   QSAM change.** The server never ties a connection to one credential
+   (`TestInBandRotation`). The client part is in `adapters/qsam`. No
+   eviction hook was needed in QSAM either: QSRM sees the credential and the
+   sid in the `Establish` RPC and rejects evicted sids after QSAM's check.
+
+Also found: a QSAM server does not enforce `T_max` or the credential's
+`not_after` on an existing session; only the client rekeys. For V1, a
+compromised client that does not rekey keeps its session as long as the TLS
+connection, so V1 has no bound for QSAM sessions.
