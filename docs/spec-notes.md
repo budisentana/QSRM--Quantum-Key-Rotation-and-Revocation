@@ -49,9 +49,16 @@ from it and why, so the points can be accepted or rejected for v0.2.
 12. **GOAWAY on one connection (V5, R3)** does not exist in grpc-go. The code
     inserts the frame into the server's writes at an HTTP/2 frame boundary
     (`interceptor/goaway.go`); grpc-go itself is unchanged.
-13. **An unknown or revoked `kid` in the key set** is rejected by the token
-    check itself, with reason `unknown-key` or `revoked`. With pushed key
-    sets, an emergency rotation may therefore act before its epoch arrives.
+13. **Order inside `RotateEmergency` (8, R2).** New key `active` and old key
+    `retiring` in the key set, then the issuer switches, then the KEY epoch,
+    then the old key `revoked` in the key set. Refusing the old key before
+    the issuer has switched makes clients fetch another token under the old
+    key and fail. Marking it `revoked` before the epoch closes would let the
+    pushed key set, which is not signed, act ahead of the epoch.
+14. **Clients do not check server credentials against the revocation set.**
+    Section 6 covers incoming RPCs only. A QSAM client still accepts a
+    server whose credential was revoked. v0.2 should say whether clients run
+    QSRM too.
 
 ## Open questions (Section 14)
 

@@ -8,6 +8,7 @@ import (
 	"net"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 	"time"
 
@@ -222,7 +223,10 @@ func TestRangeRetentionAndSnapshot(t *testing.T) {
 	}
 }
 
-type fakeRotator struct{ calls []string }
+type fakeRotator struct {
+	calls      []string
+	onActivate func()
+}
 
 func (r *fakeRotator) Generate(context.Context) (KeyInfo, error) {
 	r.calls = append(r.calls, "generate")
@@ -230,6 +234,7 @@ func (r *fakeRotator) Generate(context.Context) (KeyInfo, error) {
 }
 func (r *fakeRotator) Activate(_ context.Context, kid string) error {
 	r.calls = append(r.calls, "activate "+kid)
+	r.onActivate()
 	return nil
 }
 
@@ -254,6 +259,14 @@ func TestRotateEmergency(t *testing.T) {
 	rot := &fakeRotator{}
 	c := start(t, Config{TBatch: 10 * time.Millisecond, THB: time.Hour, Rotator: rot})
 	c.Keys().Put(KeyInfo{Kid: "old", Alg: "ML-DSA-65", PK: []byte{0}, Status: StatusActive})
+	rot.onActivate = func() {
+		// Until the issuer has switched, the new key must be known and the
+		// old one must not be refused yet.
+		doc, _ := c.Keys().Doc()
+		if want := `"status":"retiring"},{"kid":"new"`; !strings.Contains(string(doc), want) || c.Latest() != 0 {
+			t.Errorf("at activation: epoch %d, key set %s", c.Latest(), doc)
+		}
+	}
 	resp, err := qsrmpb.NewAdminClient(dial(t, c)).RotateEmergency(context.Background(), &qsrmpb.RotateRequest{OldKid: "old"})
 	if err != nil {
 		t.Fatal(err)

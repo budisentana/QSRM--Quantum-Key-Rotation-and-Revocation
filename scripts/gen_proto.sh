@@ -9,3 +9,9 @@ protoc -I proto \
   --go_out=. --go_opt=module=github.com/budisentana/qsrm \
   --go-grpc_out=. --go-grpc_opt=module=github.com/budisentana/qsrm \
   proto/qsrm/v1/qsrm.proto
+# Client stubs for QTIM's issuer (its own package is internal to QTIM).
+M=qtim/v1/qtim.proto=github.com/budisentana/qsrm/experiments/qtimpb
+protoc -I ../qtim/proto \
+  --go_out=experiments --go_opt=module=github.com/budisentana/qsrm/experiments,M$M \
+  --go-grpc_out=experiments --go-grpc_opt=module=github.com/budisentana/qsrm/experiments,M$M \
+  qtim/v1/qtim.proto

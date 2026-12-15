@@ -9,6 +9,7 @@ import (
 
 	"github.com/budisentana/qsrm/experiments/lab"
 	"github.com/budisentana/qsrm/experiments/qsrm1"
+	"github.com/budisentana/qsrm/experiments/qsrm2"
 )
 
 func main() {
@@ -20,6 +21,7 @@ func main() {
 	flag.Parse()
 	run := map[string]func(*lab.Out, int, bool){
 		"qsrm1": qsrm1.Run,
+		"qsrm2": qsrm2.Run,
 	}[*exp]
 	if run == nil || *out == "" {
 		flag.Usage()

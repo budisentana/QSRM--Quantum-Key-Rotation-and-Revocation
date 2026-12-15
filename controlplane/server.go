@@ -162,14 +162,17 @@ func (s adminServer) RotateEmergency(ctx context.Context, req *qsrmpb.RotateRequ
 		return nil, status.Errorf(codes.Unavailable, "generate key: %v", err)
 	}
 	ki.Status = StatusActive
-	c.keys.Update(func(ks []KeyInfo) []KeyInfo {
+	setOld := func(ks []KeyInfo, status string) []KeyInfo {
 		for i := range ks {
 			if ks[i].Kid == old {
-				ks[i].Status = StatusRevoked
+				ks[i].Status = status
 			}
 		}
-		return put(ks, ki)
-	})
+		return ks
+	}
+	// The old key must stay acceptable until the issuer has switched:
+	// clients rejected earlier would fetch another token under the old key.
+	c.keys.Update(func(ks []KeyInfo) []KeyInfo { return put(setOld(ks, StatusRetiring), ki) })
 	if err := c.cfg.Rotator.Activate(ctx, ki.Kid); err != nil {
 		return nil, status.Errorf(codes.Unavailable, "activate key: %v", err)
 	}
@@ -182,6 +185,9 @@ func (s adminServer) RotateEmergency(ctx context.Context, req *qsrmpb.RotateRequ
 	if err != nil {
 		return nil, err
 	}
+	// Only now: the signed epoch is what revokes the key (Section 5), the key
+	// set follows it.
+	c.keys.Update(func(ks []KeyInfo) []KeyInfo { return setOld(ks, StatusRevoked) })
 	return &qsrmpb.RotateResponse{NewKid: ki.Kid, Epoch: n, AcceptedAtUnixNano: uint64(at.UnixNano())}, nil
 }
 

@@ -20,7 +20,9 @@ import (
 	"google.golang.org/grpc/credentials"
 
 	"github.com/budisentana/qsrm/adapters/qsam/pki"
+	"github.com/budisentana/qsrm/controlplane"
 	"github.com/budisentana/qsrm/epoch"
+	"github.com/budisentana/qsrm/interceptor"
 	"github.com/budisentana/qsrm/qsrmpb"
 	"github.com/budisentana/qsrm/wire"
 )
@@ -152,5 +154,39 @@ func (c *CP) Dial(b *Bytes) func(context.Context) (*grpc.ClientConn, error) {
 			}))
 		}
 		return grpc.NewClient(c.Addr, opts...)
+	}
+}
+
+// InProcess starts a control plane inside this process, for experiments
+// that attach an issuer to it and do not measure its CPU.
+func InProcess(p *pki.PKI, cfg controlplane.Config) (*CP, *controlplane.CP, func()) {
+	cfg.Signer = Must1(epoch.NewSigner(epoch.AlgMLDSA65, "cp-1", nil))
+	cp := Must1(controlplane.New(cfg))
+	gs := grpc.NewServer(grpc.Creds(credentials.NewTLS(p.Server())))
+	cp.Register(gs)
+	cp.RegisterAdmin(gs)
+	lis := Must1(net.Listen("tcp", "127.0.0.1:0"))
+	go gs.Serve(lis)
+	c := &CP{Addr: lis.Addr().String(), PKI: p, Trust: epoch.TrustStore{"cp-1": cfg.Signer.Public()}}
+	c.acc = Must1(c.Dial(nil)(context.Background()))
+	c.Admin = qsrmpb.NewAdminClient(c.acc)
+	return c, cp, func() { c.acc.Close(); gs.Stop(); cp.Close() }
+}
+
+// Follow starts a State that follows the control plane and waits until it
+// is fresh.
+func (c *CP) Follow(ctx context.Context, cfg interceptor.Config, pull time.Duration) *interceptor.State {
+	cfg.Trust = c.Trust
+	st := interceptor.NewState(cfg)
+	go (&interceptor.Syncer{State: st, Dial: c.Dial(nil), Pull: pull}).Run(ctx)
+	WaitFresh(st)
+	return st
+}
+
+func WaitFresh(st *interceptor.State) {
+	for end := time.Now().Add(20 * time.Second); st.Check(context.Background(), interceptor.Subject{}) != nil; time.Sleep(5 * time.Millisecond) {
+		if time.Now().After(end) {
+			Must(fmt.Errorf("service never became fresh"))
+		}
 	}
 }
