@@ -15,6 +15,7 @@ import (
 	"context"
 	"fmt"
 	"log"
+	"os"
 	"sync"
 	"sync/atomic"
 	"time"
@@ -41,11 +42,20 @@ const (
 	give     = 30 * time.Second        // a pair must recover within this
 )
 
+// inflight caps the concurrent RPCs per pair. QSAM rejects an RPC whose
+// sequence number is more than 1,024 behind the newest, which honest clients
+// hit with about that many RPCs in flight on one session. Latency still
+// counts from the scheduled time, so waiting here is not hidden.
+const inflight = 512
+
 type edge struct {
 	cc        *grpc.ClientConn
+	slots     chan struct{}
 	renewed   atomic.Int64 // when it got its new credential (Unix ns)
 	recovered atomic.Int64 // when its first RPC with that succeeded
 }
+
+func newEdge() *edge { return &edge{slots: make(chan struct{}, inflight)} }
 
 type mesh struct {
 	edges   []*edge
@@ -90,7 +100,7 @@ func tokenMesh(p *pki.PKI, single bool) *mesh {
 	}
 	for i := range services {
 		for f := range fanout {
-			j, e := (i+f+1)%services, &edge{}
+			j, e := (i+f+1)%services, newEdge()
 			src := &qtim.TokenCache{Issue: func(ctx context.Context) (string, error) {
 				// Other RPCs wait for this token, so it must not die with
 				// the RPC that happened to ask first.
@@ -147,7 +157,7 @@ func qsamMesh(p *pki.PKI, reps int) *mesh {
 	var cur atomic.Int64
 	for i := range services {
 		for f := range fanout {
-			e := &edge{}
+			e := newEdge()
 			enrol := func(context.Context) (handshake.Identity, error) {
 				m.renewal.Add(1)
 				id, err := qsam.Enrol(cas[cur.Load()], fmt.Sprint("svc-", i), 24*time.Hour)
@@ -177,6 +187,8 @@ func (m *mesh) close() {
 }
 
 func (m *mesh) call(e *edge) error {
+	e.slots <- struct{}{}
+	defer func() { <-e.slots }()
 	ctx, cancel := context.WithTimeout(context.Background(), give)
 	defer cancel()
 	start := time.Now().UnixNano()
@@ -189,8 +201,8 @@ func (m *mesh) call(e *edge) error {
 	return err
 }
 
-// capacity is the closed-loop throughput with 8 callers per pair.
-func (m *mesh) capacity(d time.Duration) float64 {
+// closedLoop is the throughput with 8 callers per pair.
+func (m *mesh) closedLoop(d time.Duration) float64 {
 	for _, e := range m.edges {
 		lab.Must(m.call(e))
 	}
@@ -219,11 +231,30 @@ type sample struct {
 	ok  bool
 }
 
+// errs counts the distinct errors of failed RPCs, for the log.
+type errs struct {
+	mu sync.Mutex
+	m  map[string]int
+}
+
+func (e *errs) add(err error) {
+	e.mu.Lock()
+	defer e.mu.Unlock()
+	if e.m == nil {
+		e.m = map[string]int{}
+	}
+	e.m[err.Error()]++
+}
+
 func Run(o *lab.Out, reps int, quick bool) {
 	p := lab.Must1(pki.New(false))
 	raw := o.Table("rotations.csv", "issuer", "load", "rate_rps", "rep", "prepare_ms", "recover_all_ms", "recover_first_ms",
 		"rejected_revoked", "rejected_stale", "rejected_unknown_key", "failed_rpcs", "credentials_issued", "issue_window_ms", "p99_before_ms", "p99_after_ms", "max_after_ms")
-	for _, is := range []string{"qtim-3of5", "single-key", "qsam"} {
+	issuers := []string{"qtim-3of5", "single-key", "qsam"}
+	if only := os.Getenv("QSRM2_ISSUER"); only != "" { // debugging
+		issuers = []string{only}
+	}
+	for _, is := range issuers {
 		for _, load := range []float64{0.25, 0.75} {
 			var m *mesh
 			switch is {
@@ -263,14 +294,17 @@ var cols = []struct{ name, unit string }{{"prepare", "ms"}, {"recover_all", "ms"
 	{"rejected_revoked", "rpc"}, {"rejected_stale", "rpc"}, {"rejected_unknown_key", "rpc"}, {"failed", "rpc"},
 	{"issued", "credentials"}, {"issue_window", "ms"}, {"p99_before", "ms"}, {"p99_after", "ms"}, {"max_after", "ms"}}
 
-func (m *mesh) once(rate float64) map[string]float64 {
+// load sends RPCs open loop (RPC k is due at start + k/rate) until the
+// returned function is called; that waits for all of them.
+func (m *mesh) load(rate float64) (start time.Time, finish func() []sample) {
 	var mu sync.Mutex
 	var ss []sample
+	var fails errs
 	var wg sync.WaitGroup
 	stop := make(chan struct{})
-	start := time.Now()
+	start = time.Now()
 	wg.Add(1)
-	go func() { // open loop: RPC k is due at start + k/rate
+	go func() {
 		defer wg.Done()
 		for k := 0; ; k++ {
 			due := start.Add(time.Duration(float64(k) / rate * 1e9))
@@ -285,12 +319,48 @@ func (m *mesh) once(rate float64) map[string]float64 {
 				defer wg.Done()
 				err := m.call(m.edges[k%len(m.edges)])
 				lat := time.Since(due)
+				if err != nil {
+					fails.add(err)
+				}
 				mu.Lock()
 				ss = append(ss, sample{due.Sub(start), lab.Ms(lat), err == nil})
 				mu.Unlock()
 			}()
 		}
 	}()
+	return start, func() []sample {
+		close(stop)
+		wg.Wait()
+		if fails.m != nil {
+			log.Printf("failed RPCs: %v", fails.m)
+		}
+		return ss
+	}
+}
+
+// capacity is the highest rate the mesh sustains for d with this generator:
+// p99 at most 25 ms and no failed RPC. It steps down from the closed-loop
+// throughput, which persistent callers reach but open-loop arrivals do not.
+func (m *mesh) capacity(d time.Duration) float64 {
+	for rate := m.closedLoop(d); ; rate *= 0.85 {
+		_, finish := m.load(rate)
+		time.Sleep(d)
+		var lat []float64
+		ok := true
+		for _, s := range finish() {
+			lat, ok = append(lat, s.lat), ok && s.ok
+		}
+		p99 := lab.Quantile(lat, 0.99)
+		log.Printf("  calibration: %.0f rps: p99 %.1f ms, no failures: %v", rate, p99, ok)
+		if ok && p99 <= 25 {
+			return rate
+		}
+		time.Sleep(200 * time.Millisecond)
+	}
+}
+
+func (m *mesh) once(rate float64) map[string]float64 {
+	start, finish := m.load(rate)
 	time.Sleep(before)
 	for _, e := range m.edges {
 		e.renewed.Store(0)
@@ -315,8 +385,7 @@ func (m *mesh) once(rate float64) map[string]float64 {
 		lastIssue = max(lastIssue, time.Unix(0, e.renewed.Load()).Sub(T))
 	}
 	time.Sleep(after)
-	close(stop)
-	wg.Wait()
+	ss := finish()
 	r := map[string]float64{"prepare": lab.Ms(prep), "recover_all": lab.Ms(last), "recover_first": lab.Ms(first),
 		"issued": float64(m.renewal.Load() - issued0), "issue_window": lab.Ms(lastIssue)}
 	for i, n := range []string{"rejected_revoked", "rejected_stale", "rejected_unknown_key"} {

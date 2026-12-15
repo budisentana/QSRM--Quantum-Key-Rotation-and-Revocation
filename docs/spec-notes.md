@@ -72,3 +72,9 @@ Also found: a QSAM server does not enforce `T_max` or the credential's
 `not_after` on an existing session; only the client rekeys. For V1, a
 compromised client that does not rekey keeps its session as long as the TLS
 connection, so V1 has no bound for QSAM sessions.
+
+A second QSAM limit: its replay window holds 1,024 sequence numbers, so a
+session with more than about 1,000 RPCs in flight sees honest RPCs rejected
+as replays (plain QSAM without QSRM: 81 of 2,000 and 12,104 of 20,000
+concurrent RPCs). A revocation storm makes such backlogs more likely. The
+experiments cap a session at 512 RPCs in flight.
