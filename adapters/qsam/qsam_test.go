@@ -235,3 +235,59 @@ func TestTeardownAndReconnect(t *testing.T) {
 		t.Fatal(err)
 	}
 }
+
+// R3: the new credential is used from the new connection on, not before,
+// and an open stream finishes on the old one.
+func TestNextIdentityWaitsForReconnect(t *testing.T) {
+	e := setup(t, false)
+	ctx := tctx(t)
+	idA, idB := e.id(e.ca1, "a"), e.id(e.ca1, "a")
+	c, cl, _ := e.dial(idA, nil)
+	old, _, code := check(ctx, cl)
+	if code != codes.OK {
+		t.Fatal(code)
+	}
+	w, err := cl.Watch(ctx, &healthpb.HealthCheckRequest{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := w.Recv(); err != nil {
+		t.Fatal(err)
+	}
+	if err := c.SetNextIdentity(idB); err != nil {
+		t.Fatal(err)
+	}
+	entB, _ := CredentialEntry(idB.Credential)
+	if l, _, code := check(ctx, cl); code != codes.OK || l != old {
+		t.Fatalf("before GOAWAY: %v, connection %s, want %s", code, l, old)
+	}
+	if !e.reg.GoAway(old) {
+		t.Fatal("connection unknown")
+	}
+	for end := time.Now().Add(5 * time.Second); ; time.Sleep(time.Millisecond) {
+		l, _, code := check(ctx, cl)
+		if code != codes.OK {
+			t.Fatal(code)
+		}
+		if l != old {
+			break
+		}
+		if time.Now().After(end) {
+			t.Fatal("client did not reconnect")
+		}
+	}
+	// The new session is bound to B: revoking A leaves unary RPCs alone and
+	// ends the old stream; revoking B stops the client.
+	entA, _ := CredentialEntry(idA.Credential)
+	e.apply(entA)
+	if _, err := w.Recv(); status.Code(err) != codes.Unauthenticated {
+		t.Fatalf("old stream: %v", err)
+	}
+	if _, _, code := check(ctx, cl); code != codes.OK {
+		t.Fatal(code)
+	}
+	e.apply(entB)
+	if _, r, code := check(ctx, cl); code != codes.Unauthenticated {
+		t.Fatal(code, r)
+	}
+}

@@ -137,10 +137,15 @@ type Client struct {
 	enrol func(context.Context) (handshake.Identity, error)
 	mu    sync.Mutex // one change of credential at a time
 	conn  atomic.Pointer[trackedConn]
+	next  atomic.Pointer[handshake.Client] // takes over with the next connection
 
 	// OnRetry is for measurements.
 	OnRetry func(interceptor.Reason)
 }
+
+// Moved is the OnRetry reason when gRPC had changed to a new connection, on
+// which the session does not exist.
+const Moved interceptor.Reason = "moved"
 
 // NewClient returns a client for cfg. enrol, if not nil, supplies a new
 // identity when the server rejects the current one as revoked.
@@ -202,6 +207,19 @@ func (c *Client) SetIdentity(id handshake.Identity) error {
 	return err
 }
 
+// SetNextIdentity is for R3: the client changes to id when it makes its next
+// connection, for example after a GOAWAY. Until then the current session
+// stays in use.
+func (c *Client) SetNextIdentity(id handshake.Identity) error {
+	cfg := c.cfg
+	cfg.Identity = id
+	hc, err := handshake.NewClient(cfg)
+	if err == nil {
+		c.next.Store(hc)
+	}
+	return err
+}
+
 // reenrol replaces the identity of used, unless another RPC already did.
 func (c *Client) reenrol(ctx context.Context, cc grpc.ClientConnInterface, used *handshake.Client) error {
 	c.mu.Lock()
@@ -253,6 +271,9 @@ func (c *Client) unary(ctx context.Context, method string, req, reply any, cc *g
 			if s.OnOtherConn(p.AuthInfo) && !moved {
 				moved = true // gRPC changed connections; the sid is unknown there
 				hc.InvalidateIf(s)
+				if c.OnRetry != nil {
+					c.OnRetry(Moved)
+				}
 				continue
 			}
 			reason = interceptor.TrailerReason(tr)
@@ -318,7 +339,10 @@ func (cc clientCreds) ClientHandshake(ctx context.Context, authority string, raw
 		return nil, nil, err
 	}
 	t := &trackedConn{Conn: conn, c: cc.c}
-	if cc.c.conn.Swap(t) != nil { // reconnected after a GOAWAY
+	old := cc.c.conn.Swap(t)
+	if hc := cc.c.next.Swap(nil); hc != nil {
+		cc.c.cur.Store(hc) // has no session yet
+	} else if old != nil { // reconnected after a GOAWAY
 		// Invalidate in the background: Session holds QSAM's lock while a
 		// handshake waits for this very connection.
 		go cc.c.cur.Load().Invalidate()
