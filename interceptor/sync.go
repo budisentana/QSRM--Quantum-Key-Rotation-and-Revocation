@@ -82,10 +82,11 @@ func (s *Syncer) connect(ctx context.Context) error {
 	cl := qsrmpb.NewRevocationClient(cc)
 	if s.Pull > 0 {
 		for {
+			next := time.Now().Add(s.Pull)
 			if err := s.catchUp(ctx, cl, 0); err != nil {
 				return err
 			}
-			if sleep(ctx, s.Pull); ctx.Err() != nil {
+			if sleep(ctx, time.Until(next)); ctx.Err() != nil {
 				return ctx.Err()
 			}
 		}

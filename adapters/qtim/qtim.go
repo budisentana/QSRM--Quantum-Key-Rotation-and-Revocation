@@ -182,6 +182,12 @@ func (v *Verifier) Authenticate(ctx context.Context, _ string) (interceptor.Subj
 	if err != nil {
 		return sub, err
 	}
+	var c struct{ Aud, Jti string }
+	if err := json.Unmarshal(claims, &c); err != nil {
+		return sub, err
+	}
+	// From here on the signature is good: name the token in errors too.
+	sub = interceptor.Subject{KeyID: kid, JTI: c.Jti}
 	skew, now := v.Skew, time.Now
 	if skew == 0 {
 		skew = 2
@@ -192,17 +198,13 @@ func (v *Verifier) Authenticate(ctx context.Context, _ string) (interceptor.Subj
 	if err := verifier.CheckTime(claims, now().Unix(), skew); err != nil {
 		return sub, err
 	}
-	var c struct{ Aud, Jti string }
-	if err := json.Unmarshal(claims, &c); err != nil {
-		return sub, err
-	}
 	switch {
 	case v.Audience != "" && c.Aud != v.Audience:
 		return sub, ErrAudience
 	case c.Jti == "":
 		return sub, ErrNoJTI
 	}
-	return interceptor.Subject{KeyID: kid, JTI: c.Jti}, nil
+	return sub, nil
 }
 
 // claims reads a token's jti and exp without checking it.

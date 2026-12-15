@@ -11,6 +11,7 @@ import (
 	"github.com/budisentana/qsrm/experiments/qsrm1"
 	"github.com/budisentana/qsrm/experiments/qsrm2"
 	"github.com/budisentana/qsrm/experiments/qsrm3"
+	"github.com/budisentana/qsrm/experiments/qsrm4"
 	"github.com/budisentana/qsrm/experiments/qsrm5"
 )
 
@@ -24,6 +25,7 @@ func main() {
 	run := map[string]func(*lab.Out, int, bool){
 		"qsrm1": qsrm1.Run,
 		"qsrm2": qsrm2.Run,
+		"qsrm4": qsrm4.Run,
 		"qsrm5": qsrm5.Run,
 		"qsrm3": qsrm3.Run,
 	}[*exp]

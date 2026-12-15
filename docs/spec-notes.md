@@ -78,3 +78,7 @@ session with more than about 1,000 RPCs in flight sees honest RPCs rejected
 as replays (plain QSAM without QSRM: 81 of 2,000 and 12,104 of 20,000
 concurrent RPCs). A revocation storm makes such backlogs more likely. The
 experiments cap a session at 512 RPCs in flight.
+
+V1 and V4 only decide when an RPC starts. Without the interceptor's stream
+cancellation (6.3) a stream opened before the revocation, or before the token
+expired, stays open under both; QSRM4 reports these as unbounded (+Inf).

@@ -291,20 +291,22 @@ func (s *State) AddSession(ses Session) error {
 	return nil
 }
 
-// SessionSubject returns the credential behind a sid. An evicted session
-// stays revoked for as long as it is known.
+// SessionSubject returns the credential behind a sid, also when it returns
+// an error because the session was evicted. An evicted session stays
+// revoked for as long as it is known.
 func (s *State) SessionSubject(sid string) (Subject, error) {
 	s.mu.RLock()
 	defer s.mu.RUnlock()
 	ses := s.sessions[sid]
-	switch {
-	case ses == nil:
-		return Subject{}, errUnknown
-	case ses.revoked:
-		s.revoked.Add(1)
-		return Subject{}, errRevoked
+	if ses == nil {
+		return Subject{SID: sid}, errUnknown
 	}
-	return Subject{KeyID: ses.Issuer, Cred: ses.Cred, SID: ses.SID}, nil
+	sub := Subject{KeyID: ses.Issuer, Cred: ses.Cred, SID: ses.SID}
+	if ses.revoked {
+		s.revoked.Add(1)
+		return sub, errRevoked
+	}
+	return sub, nil
 }
 
 // DropConn forgets the sessions of a closed connection.
