@@ -226,6 +226,7 @@ func TestRangeRetentionAndSnapshot(t *testing.T) {
 type fakeRotator struct {
 	calls      []string
 	onActivate func()
+	err        error // of Activate
 }
 
 func (r *fakeRotator) Generate(context.Context) (KeyInfo, error) {
@@ -234,8 +235,10 @@ func (r *fakeRotator) Generate(context.Context) (KeyInfo, error) {
 }
 func (r *fakeRotator) Activate(_ context.Context, kid string) error {
 	r.calls = append(r.calls, "activate "+kid)
-	r.onActivate()
-	return nil
+	if r.onActivate != nil {
+		r.onActivate()
+	}
+	return r.err
 }
 
 func dial(t testing.TB, c *CP) *grpc.ClientConn {
@@ -288,6 +291,21 @@ func TestRotateEmergency(t *testing.T) {
 	}
 	if v < 2 || len(d.Keys) != 2 || d.Keys[0].Status != StatusRevoked || d.Keys[1].Status != StatusActive {
 		t.Fatalf("version %d: %s", v, doc)
+	}
+}
+
+// If the issuer does not switch, the old key must not be revoked: clients
+// would have no valid token to fetch.
+func TestRotateEmergencyWithoutSwitch(t *testing.T) {
+	c := start(t, Config{TBatch: time.Millisecond, THB: time.Hour, Rotator: &fakeRotator{err: errors.New("issuer down")}})
+	c.Keys().Put(KeyInfo{Kid: "old", Alg: "ML-DSA-65", PK: []byte{0}, Status: StatusActive})
+	_, err := qsrmpb.NewAdminClient(dial(t, c)).RotateEmergency(context.Background(), &qsrmpb.RotateRequest{OldKid: "old"})
+	if status.Code(err) != codes.Unavailable {
+		t.Fatal(err)
+	}
+	time.Sleep(20 * time.Millisecond)
+	if doc, _ := c.Keys().Doc(); c.Latest() != 0 || strings.Contains(string(doc), StatusRevoked) {
+		t.Fatalf("epoch %d, key set %s", c.Latest(), doc)
 	}
 }
 

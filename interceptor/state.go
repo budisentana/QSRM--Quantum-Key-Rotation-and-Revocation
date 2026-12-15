@@ -69,9 +69,9 @@ type Config struct {
 	Now       func() time.Time
 	Index     Index // nil: a hash set
 	// ArrivalFreshness measures staleness from the arrival of the last epoch
-	// instead of its signed issued_at. That is the wording of the v0.1 spec,
-	// but it gives no bound against an attacker who delays the stream; for
-	// comparison only.
+	// instead of its signed issued_at. That was the rule of spec v0.1; v0.2
+	// forbids it, because it gives no bound against an attacker who delays
+	// the stream. For comparison only.
 	ArrivalFreshness bool
 	// OnApply is called after each accepted epoch or snapshot took effect.
 	OnApply func(Applied)

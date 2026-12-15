@@ -1,7 +1,8 @@
 # QSRM Protocol Specification
 
 **QSRM: Quantum-Safe Rotation and Revocation for Microservices**
-Version: 0.1 (draft for review). Status: Phase 1, not frozen.
+Version: 0.2 (draft for review). Status: Phase 1, not frozen.
+Changes since 0.1 are listed in Section 15.
 
 QSRM makes key rotation and credential revocation take effect on gRPC
 channels that are already open. A control plane publishes signed
@@ -41,8 +42,12 @@ QSRM needs no change to TLS, grpc-go, QTIM or QSAM.
   in QSAM. QSRM adds no transport security of its own.
 - **Control plane.** Trusted. It holds the epoch-signing key
   (`cp_sk`). Services hold `cp_pk` from configuration.
-- **Clocks.** Loosely synchronised. The bound on skew is a parameter
-  (`skew`, default 2 s) and is varied in QSRM7.
+- **Clocks.** Loosely synchronised. **Assumption:** every service's clock
+  is at most `skew` (default 2 s) behind the control plane's. The bound
+  on Δ for a partitioned service (Section 6.5) depends on it: a service
+  whose clock is `k` behind notices a stale view `k` late. A clock that
+  runs ahead costs availability, not security. QSRM7 varies the clock
+  offset, also beyond the assumption.
 - **Out of scope.** Proactive share refresh for threshold keys (Mithril
   has none). Compromise of the control plane itself. Denial of service
   against the control plane beyond the partition cases in QSRM7.
@@ -141,6 +146,10 @@ tbs_snap = "QSRM-SNAP-v1"
 
 Entries are sorted by `(type, id)`. Expired entries are left out.
 
+A snapshot carries no issue time, so it does not prove that the view is
+fresh. After a snapshot a service stays stale (Section 6.2) until it
+accepts the next epoch, which takes at most about `T_hb`.
+
 ### 4.5 Verification by a service
 
 A service accepts epoch `e` only if all hold:
@@ -154,6 +163,12 @@ If check 2 fails because epochs are missing, the service calls
 `Revocation.Range` for the gap, or `Revocation.Snapshot` if the gap is
 larger than `G_max` (default 256 epochs). It never skips an epoch.
 
+If only check 3 fails, the service keeps the epoch and applies it as
+soon as check 3 holds. Until then its view does not advance. An epoch
+from the future shows that the service's clock is more than `skew`
+behind, so the clock assumption of Section 1 is broken (open
+question 6).
+
 ## 5. Key sets
 
 QSRM reuses QTIM's key-set document (a JSON list of public keys by
@@ -164,7 +179,7 @@ QSRM reuses QTIM's key-set document (a JSON list of public keys by
 | `published` | Verifiers accept tokens under it; the issuer does not sign with it yet |
 | `active` | The issuer signs new tokens with it |
 | `retiring` | Verifiers still accept it; the issuer no longer signs with it |
-| `revoked` | Must not be accepted. Always paired with a KEY entry in an epoch |
+| `revoked` | Must not be accepted. Always paired with a KEY entry in an epoch, and set only after that epoch is closed |
 
 The KEY entry in an epoch is what makes revocation take effect. The key
 set only tells clients which key to expect next.
@@ -179,8 +194,9 @@ QTIM: timer plus refresh on unknown `kid`) or by push
 
 Each service's QSRM interceptor keeps:
 
-- `last_epoch`, `last_epoch_hash`, `last_update` (local time the last
-  epoch was accepted);
+- `last_epoch`, `last_epoch_hash`, `last_issued` (the signed `issued_at`
+  of the last accepted epoch; unset until the first one, and not changed
+  by a snapshot);
 - three revocation sets: TOKEN by `jti`, CRED by credential hash, KEY by
   key id. Each is a hash set by default; QSRM1 also measures a Bloom
   filter in front of the hash set;
@@ -196,15 +212,25 @@ Each service's QSRM interceptor keeps:
 
 On every incoming RPC, after the normal token or QSAM check succeeds:
 
-1. **Freshness.** If `now − last_update > S` (staleness bound,
-   default 5 s), the service's view is too old. Under `fail-closed`
-   (default) the RPC is rejected; under `fail-open` it is accepted and
-   counted.
+1. **Freshness.** If `last_issued` is unset or `now − last_issued > S`
+   (staleness bound, default 5 s), the service's view is too old, or
+   *stale*. Under `fail-closed` (default) the RPC is rejected; under
+   `fail-open` it is accepted and counted. The arrival time of an epoch
+   must not be used here: an attacker who delays every epoch by `D`
+   would keep epochs arriving once per `T_hb`, and the view would look
+   fresh while it is `D` old.
 2. **Bearer token.** Reject if `kid` is in KEY or `jti` is in TOKEN.
 3. **QSAM session.** Look up the `sid`'s peer credential. Reject if its
    hash is in CRED or its `issuer_id` is in KEY.
 
 The check is local: no network call on the request path.
+
+**Open streams.** This check runs only when an RPC starts. Under
+`fail-closed` the service therefore also cancels every open stream at
+the moment its view becomes stale, with status `UNAUTHENTICATED` and
+reason `stale`. It needs a timer for this, set from `last_issued + S`,
+because no epoch arrives to trigger it. Under `fail-open` streams stay
+open.
 
 ### 6.3 Applying an epoch
 
@@ -219,7 +245,7 @@ When a new epoch is accepted, for each entry:
      with status `UNAUTHENTICATED`;
    - if every session on a TLS connection is now revoked, optionally
      send GOAWAY so the client reconnects (strategy V5).
-3. Update `last_epoch`, `last_epoch_hash`, `last_update`.
+3. Update `last_epoch`, `last_epoch_hash`, `last_issued`.
 
 A heartbeat only updates step 3.
 
@@ -228,7 +254,8 @@ A heartbeat only updates step 3.
 A rejected RPC returns `UNAUTHENTICATED`. To let honest clients recover
 quickly, the trailer `qsrm-reason` carries one of `revoked`, `stale` or
 `unknown-key`. A client that sees `revoked` fetches a new token or
-re-enrols; one that sees `stale` retries after a short backoff.
+re-enrols; one that sees `stale` retries after a short backoff. The same
+trailer ends a cancelled stream.
 
 This reveals more than QSAM's single failure code. Whether to keep it
 is open question 3 (Section 14).
@@ -242,10 +269,24 @@ not accepted by any service after `T + Δ`.
   `d_prop` is the delivery delay of the epoch stream and `d_apply` the
   time to apply it (Section 6.3).
 - **Pull with period `p`.** `Δ ≤ T_batch + p + d_fetch + d_apply`.
-- **Partitioned service.** Under `fail-closed`, it rejects everything
-  once `S` has passed without an epoch. So `Δ ≤ S + skew` whatever
-  happens to the network, at the cost of availability. Under
-  `fail-open`, Δ is unbounded during the partition.
+- **Partitioned or delayed service.** Under `fail-closed`, it rejects
+  every RPC and has closed every stream once its clock passes
+  `last_issued + S`. An epoch closed after `T` contains the revocation,
+  so the last epoch without it has `issued_at ≤ T`. If the service's
+  clock is `k` behind the control plane's, then `Δ ≤ S + k`, and with
+  the assumption `k ≤ skew`:
+
+  ```
+  Δ ≤ S + skew
+  ```
+
+  This holds whatever happens to the network, for RPCs and for open
+  streams, at the cost of availability. It does **not** hold if the
+  service's clock is more than `skew` behind. Under `fail-open`, Δ is
+  unbounded during the partition.
+- **Clock ahead.** A service whose clock is `k` ahead rejects valid RPCs
+  in normal operation unless `S` exceeds `T_hb + d_prop + k`, plus up to
+  1 s because `issued_at` has whole seconds.
 
 QSRM4 measures Δ against these bounds; QSRM7 measures the
 availability cost of `S`.
@@ -267,9 +308,27 @@ All strategies use the same interceptor; they differ in configuration.
 | ID | Mechanism | Procedure |
 | --- | --- | --- |
 | R1 | Planned issuer-key rotation | QTIM T5: publish new key, activate after the key-set refresh interval, retire after the longest token lifetime. Reference only |
-| R2 | Emergency issuer-key rotation | One control-plane action: (a) put the new key in the key set as `active`; (b) emit an epoch with a KEY entry for the old key. The issuer signs with the new key at once. Clients holding old tokens get `qsrm-reason: revoked` and fetch new ones. QSAM services whose credential was signed by the old key re-enrol |
+| R2 | Emergency issuer-key rotation | One control-plane action, in the order below. Clients holding old tokens get `qsrm-reason: revoked` and fetch new ones. QSAM services whose credential was signed by the old key re-enrol |
 | R3 | Channel re-establishment | The server sends GOAWAY; the client drains its streams and reconnects with a new credential (new TLS and QSAM handshake) |
 | R4 | In-band credential rotation (QSAM) | The client enrols a new ML-KEM key, then runs a QSAM rekey handshake on the open TLS connection with the new credential. The old `sid` stays valid for QSAM's 5 s grace period, then the old credential is revoked with a CRED entry |
+
+**Order of R2.** Each step starts only when the one before is complete:
+
+1. Generate the new key. In the key set, the new key becomes `active`
+   and the old one `retiring`. Verifiers now accept both.
+2. The issuer switches to the new key and confirms it.
+3. The control plane accepts the KEY entry for the old key and closes
+   its epoch. This is the revocation; `T` (Section 6.5) is the time the
+   entry was accepted.
+4. In the key set, the old key becomes `revoked`.
+
+Revoking before step 2 is complete would make rejected clients fetch
+another token under the old key and fail again. Setting `revoked`
+before step 3 would let the key set, which is not signed, act ahead of
+the signed epoch. If step 1 or 2 fails, nothing is revoked and the
+operator is told; the operator can still revoke the old key alone with
+`Admin.Revoke`, at the cost of an outage until the issuer has a new
+key. With a QSAM credential issuer the order is the same.
 
 R4 depends on the QSAM implementation accepting a different credential
 on rekey; see open question 1.
@@ -356,7 +415,7 @@ of scope.
 | `T_hb` | 1 s | QSRM5, QSRM7 |
 | `S` (staleness bound) | 5 s | QSRM7 (2 s, 5 s, 30 s) |
 | Failure mode | fail-closed | QSRM7 (vs fail-open) |
-| `skew` | 2 s | QSRM7 (0 to 10 s) |
+| `skew` (largest assumed clock lag of a service) | 2 s | fixed; QSRM7 varies the real clock offset (−10 s to +10 s) |
 | `G_max` | 256 epochs | fixed |
 | Pull period `p` (V2) | 5 s | QSRM4 (1 s, 5 s, 30 s) |
 | Token TTL (V1) | 300 s | QSRM4 (30 s, 60 s, 300 s) |
@@ -386,7 +445,7 @@ containers (needs the user's sudo for Docker setup only).
 | QSRM4 | How long until a revoked credential is rejected on an open channel? | V1–V5; QTIM token and QSAM session; unary and long-lived server stream; netem RTT 0, 10, 50 ms | Δ from `Admin.Revoke` to first rejected RPC or cancelled stream (median, p99, max), compared with the bounds in Section 6.5 |
 | QSRM5 | How does revocation scale? | Revocation rate 1 to 1,000 per s; `B_max` and `T_batch` swept; M = 10 and 50 | Epochs per s, signatures per s, control-plane CPU and bandwidth, added Δ from batching |
 | QSRM6 | What does rotating a credential on a long-lived stream cost? | R3 vs R4; unary load and one long server stream per channel; classical vs hybrid TLS | Rotation time, failed or retried RPCs, stream interruptions |
-| QSRM7 | What happens when things fail? | Partition a service from the control plane for 1 to 60 s; control plane restart; clock skew 0 to 10 s; fail-closed vs fail-open; `S` swept | Wrongly accepted RPCs (revoked but accepted), wrongly rejected RPCs (valid but rejected), recovery time after the partition heals |
+| QSRM7 | What happens when things fail? | Partition a service from the control plane for 1 to 60 s; control plane restart; service clock 0 to 10 s behind or ahead; fail-closed vs fail-open; `S` swept | Wrongly accepted RPCs (revoked but accepted), wrongly rejected RPCs (valid but rejected), recovery time after the partition heals |
 
 ## 12. Implementation notes
 
@@ -413,13 +472,20 @@ containers (needs the user's sudo for Docker setup only).
   a wrong key, a reordered epoch and a missing epoch are all rejected;
   a gap triggers `Range` then `Snapshot`; an expired entry is dropped;
   a revoked `jti`, credential and key are each rejected, and a bound
-  stream is cancelled.
+  stream is cancelled; a constantly delayed epoch stream makes the view
+  stale; a stale view closes open streams; a clock up to `skew` behind
+  keeps the bound; R2 runs in the order of Section 8.
 
 ## 13. Security notes
 
 - **Hash chain.** A service never accepts epoch `e + 1` without `e`, so
   an attacker who can drop messages cannot silently hide one
   revocation; it can only make the service stale, which `S` bounds.
+- **Delay.** Freshness counts from the signed `issued_at`, so holding
+  epochs back is no better for the attacker than dropping them.
+- **Time source.** An attacker who can set a service's clock back by
+  more than `skew` extends Δ by the same amount. The clocks of services
+  are part of the trusted base.
 - **Replay.** An old epoch is rejected by the epoch number and chain.
   A replayed snapshot older than the service's state is ignored.
 - **Fail-open.** Gives availability during a partition but no bound on
@@ -447,3 +513,21 @@ containers (needs the user's sudo for Docker setup only).
    storm? QSRM2 will show whether the storm matters.
 5. Is a Bloom filter worth it at the set sizes we expect, given that
    entries expire with the token lifetime?
+6. Should a service that receives an epoch from the future (its clock is
+   more than `skew` behind) fail closed and raise an alarm, instead of
+   waiting as in Section 4.5? It would turn a silent loss of the bound
+   into a visible outage.
+
+## 15. Changes
+
+**0.2**
+
+- Freshness is measured from the signed `issued_at` of the last epoch,
+  not from its arrival; a snapshot does not make a view fresh (4.4, 6.1,
+  6.2, 6.3, 13).
+- Under `fail-closed`, a service closes its open streams when its view
+  becomes stale (6.2, 6.5).
+- The clock assumption is explicit, with what happens when it is broken
+  (1, 4.5, 6.5, 10, 13, open question 6).
+- R2 has a fixed order: the issuer switches before the old key is
+  revoked, and the key set says `revoked` only after the epoch (5, 8).

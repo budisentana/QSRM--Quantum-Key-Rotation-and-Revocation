@@ -161,7 +161,7 @@ func TestFreshness(t *testing.T) {
 }
 
 // A network attacker that holds every epoch back by a constant delay keeps
-// epochs arriving once per second. Freshness by arrival time (the wording
+// epochs arriving once per second. Freshness by arrival time (the rule
 // of Section 6.1 in v0.1) never notices and the revocation window has no
 // bound; freshness by the signed issued_at does.
 func TestDelayedStreamIsStale(t *testing.T) {
@@ -192,6 +192,29 @@ func TestDelayedStreamIsStale(t *testing.T) {
 	}
 	if n := run(true); n == 0 {
 		t.Fatal("arrival freshness unexpectedly held; the test no longer shows the problem")
+	}
+}
+
+// The bound S + skew assumes that a service's clock is at most skew behind
+// the control plane's (Section 1). Times below are the control plane's.
+func TestSlowClock(t *testing.T) {
+	const T, S, skew = 1000, 5, 2 // jti-a is revoked at T, but no epoch arrives any more
+	for _, behind := range []int64{0, 1, skew, 10} {
+		f, c := newFeed(t), newClock(T-behind)
+		s := newState(t, f, c, func(cfg *Config) { cfg.Skew = 20 * time.Second }) // accept the first epoch whatever the clock
+		apply(t, s, f.next(T))
+		c.ns.Store((T + S) * 1e9)
+		wantReason(t, s.Check(bg, tokA), "") // local clock at T + S: still fresh
+		c.ns.Store((T + S + skew - behind) * 1e9)
+		c.advance(time.Millisecond) // just past T + S + skew
+		want := Stale
+		if behind > skew {
+			want = "" // assumption broken: Δ is S + behind
+		}
+		wantReason(t, s.Check(bg, tokA), want)
+		c.ns.Store((T + S) * 1e9)
+		c.advance(time.Millisecond) // T + S + behind on the control plane's clock
+		wantReason(t, s.Check(bg, tokA), Stale)
 	}
 }
 

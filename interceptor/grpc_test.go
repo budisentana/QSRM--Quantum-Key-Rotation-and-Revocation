@@ -333,6 +333,24 @@ func TestSyncerRedialsOnSilence(t *testing.T) {
 	eventually(t, "recovered", func() bool { return s.Check(bg, tokA) == nil })
 }
 
+// Section 4.5: an epoch from the future is neither skipped nor dropped. The
+// view stands still until the clock allows the epoch.
+func TestSyncerWaitsOutFutureEpoch(t *testing.T) {
+	f, c := newFeed(t), newClock(1000)
+	cp := &fakeCP{oldest: 1, log: []*epoch.Epoch{f.next(1000), f.next(1003, ent(epoch.TypeToken, "jti-a", 9999))}}
+	s := newState(t, f, c, nil)
+	ctx, cancel := context.WithCancel(bg)
+	defer cancel()
+	go (&Syncer{State: s, Dial: serve(t, nil, func(gs *grpc.Server) { qsrmpb.RegisterRevocationServer(gs, cp) })}).Run(ctx)
+	eventually(t, "first epoch", func() bool { return s.Position().Last == 1 })
+	time.Sleep(150 * time.Millisecond)
+	if n := s.Position().Last; n != 1 {
+		t.Fatalf("applied epoch %d, 3 s in the future", n)
+	}
+	c.advance(time.Second)
+	eventually(t, "revoked", func() bool { return ReasonOf(s.Check(bg, tokA)) == Revoked })
+}
+
 type fakeSource struct {
 	mu     sync.Mutex
 	toks   []string

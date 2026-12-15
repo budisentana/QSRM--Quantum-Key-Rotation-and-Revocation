@@ -1,26 +1,28 @@
-# Notes on protocol.md v0.1 from the implementation
+# Notes on protocol.md from the implementation
 
-`docs/protocol.md` is unchanged. This file lists where the code departs
-from it and why, so the points can be accepted or rejected for v0.2.
+Points found while implementing v0.1. **Points 1, 2, 3, 13 and 15 are part
+of v0.2** and the code follows them; they are kept here for the reasons and
+the tests. The other points are still departures or additions of the code,
+to be accepted or rejected for a later version. Numbers do not change.
 
 ## Changes needed for the claimed bound on Δ
 
-1. **Freshness must use `issued_at`, not arrival time (6.1, 6.2).** The
-   spec sets `last_update` to the local time an epoch was accepted. An
+1. *In v0.2.* **Freshness must use `issued_at`, not arrival time (6.1, 6.2).** v0.1
+   set `last_update` to the local time an epoch was accepted. An
    attacker, or a slow queue, that delays every epoch by D keeps epochs
    arriving once per `T_hb`, so the service looks fresh while its view is D
    old, and Δ has no bound. The code measures `now - issued_at` of the last
    epoch. This is also what makes the `skew` in `Δ <= S + skew` meaningful.
    `TestDelayedStreamIsStale` shows both behaviours;
    `Config.ArrivalFreshness` keeps the v0.1 rule for comparison.
-2. **A stale service must close its open streams (6.2, 6.5).** The freshness
+2. *In v0.2.* **A stale service must close its open streams (6.2, 6.5).** The freshness
    check runs per RPC, so a stream opened before a partition would survive
    it, and `Δ <= S + skew` would not hold for streams. Under fail-closed the
    code cancels open streams with reason `stale` when S runs out
    (`TestStaleClosesStreams`). The cost is availability for streams.
-3. **A snapshot does not prove freshness (4.4).** `tbs_snap` has no issue
+3. *In v0.2.* **A snapshot does not prove freshness (4.4).** `tbs_snap` has no issue
    time. After a snapshot the code stays stale until the next epoch is
-   accepted (at most `T_hb`). Alternative for v0.2: add `issued_at`.
+   accepted (at most `T_hb`). Alternative: add `issued_at` to it.
 4. **CRED and KEY entries must be kept longer (3).** The spec drops an entry
    at `not_after + skew` (2 s) because the object is then expired anyway.
    QSAM accepts credentials until `not_after + 60 s`, so a revoked
@@ -49,7 +51,7 @@ from it and why, so the points can be accepted or rejected for v0.2.
 12. **GOAWAY on one connection (V5, R3)** does not exist in grpc-go. The code
     inserts the frame into the server's writes at an HTTP/2 frame boundary
     (`interceptor/goaway.go`); grpc-go itself is unchanged.
-13. **Order inside `RotateEmergency` (8, R2).** New key `active` and old key
+13. *In v0.2.* **Order inside `RotateEmergency` (8, R2).** New key `active` and old key
     `retiring` in the key set, then the issuer switches, then the KEY epoch,
     then the old key `revoked` in the key set. Refusing the old key before
     the issuer has switched makes clients fetch another token under the old
@@ -57,17 +59,18 @@ from it and why, so the points can be accepted or rejected for v0.2.
     pushed key set, which is not signed, act ahead of the epoch.
 14. **Clients do not check server credentials against the revocation set.**
     Section 6 covers incoming RPCs only. A QSAM client still accepts a
-    server whose credential was revoked. v0.2 should say whether clients run
+    server whose credential was revoked. The spec should say whether clients run
     QSRM too.
 
-15. **A slow service clock breaks the bound silently (6.5).** `S + skew` holds
+15. *In v0.2.* **A slow service clock breaks the bound silently (6.5).** `S + skew` holds
     only while a service's clock is at most `skew` behind. A clock that is
     10 s behind rejects nothing in normal operation, applies every epoch
     about 8 s late, and accepts a revoked token for up to `S + 10 s` in a
     partition (QSRM7). The service can tell: it receives epochs "from the
-    future". Rule 3 of 4.5 refuses them but does not say what happens next;
-    the code waits until the epoch is acceptable and goes on. v0.2 could
-    make a service that receives one fail closed and raise an alarm.
+    future". Rule 3 of 4.5 refused them but v0.1 did not say what happens next;
+    the code waits until the epoch is acceptable and goes on. v0.2 states
+    the assumption and this waiting (`TestSlowClock`, `TestSyncerWaitsOutFutureEpoch`);
+    failing closed instead is its open question 6.
 16. **All load comes from the Go driver (11).** ghz cannot compute QSAM's
     per-RPC tags, and one generator keeps tokens and sessions comparable.
 
