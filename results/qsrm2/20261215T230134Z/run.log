@@ -1,0 +1,96 @@
+2026/12/16 07:01:45   calibration: 21827 rps: p99 80.8 ms, no failures: true
+2026/12/16 07:01:48   calibration: 18553 rps: p99 17.7 ms, no failures: true
+2026/12/16 07:01:48 qtim-3of5: load 25% = 4638 rps
+2026/12/16 07:04:25 issuer=qtim-3of5 load=0.25                                   prepare                      30.14 [29.16, 31.26] ms
+2026/12/16 07:04:25 issuer=qtim-3of5 load=0.25                                   recover_all                  1962 [1867, 2125] ms
+2026/12/16 07:04:25 issuer=qtim-3of5 load=0.25                                   recover_first                609.3 [597.2, 651.2] ms
+2026/12/16 07:04:25 issuer=qtim-3of5 load=0.25                                   rejected_revoked             30 [30, 30] rpc
+2026/12/16 07:04:25 issuer=qtim-3of5 load=0.25                                   rejected_stale               0 [0, 0] rpc
+2026/12/16 07:04:25 issuer=qtim-3of5 load=0.25                                   rejected_unknown_key         0 [0, 0] rpc
+2026/12/16 07:04:25 issuer=qtim-3of5 load=0.25                                   failed                       0 [0, 0] rpc
+2026/12/16 07:04:25 issuer=qtim-3of5 load=0.25                                   issued                       30 [30, 30] credentials
+2026/12/16 07:04:25 issuer=qtim-3of5 load=0.25                                   issue_window                 1962 [1847, 2124] ms
+2026/12/16 07:04:25 issuer=qtim-3of5 load=0.25                                   p99_before                   1.512 [1.362, 1.619] ms
+2026/12/16 07:04:25 issuer=qtim-3of5 load=0.25                                   p99_after                    1567 [1506, 1648] ms
+2026/12/16 07:04:25 issuer=qtim-3of5 load=0.25                                   max_after                    1860 [1768, 2019] ms
+2026/12/16 07:04:36   calibration: 20696 rps: p99 39.1 ms, no failures: true
+2026/12/16 07:04:39   calibration: 17591 rps: p99 11.0 ms, no failures: true
+2026/12/16 07:04:39 qtim-3of5: load 75% = 13193 rps
+2026/12/16 07:07:40 issuer=qtim-3of5 load=0.75                                   prepare                      53.01 [49.31, 54.15] ms
+2026/12/16 07:07:40 issuer=qtim-3of5 load=0.75                                   recover_all                  2691 [2471, 2916] ms
+2026/12/16 07:07:40 issuer=qtim-3of5 load=0.75                                   recover_first                610 [587.9, 622.3] ms
+2026/12/16 07:07:40 issuer=qtim-3of5 load=0.75                                   rejected_revoked             31 [30.5, 33] rpc
+2026/12/16 07:07:40 issuer=qtim-3of5 load=0.75                                   rejected_stale               0 [0, 0] rpc
+2026/12/16 07:07:40 issuer=qtim-3of5 load=0.75                                   rejected_unknown_key         0 [0, 0] rpc
+2026/12/16 07:07:40 issuer=qtim-3of5 load=0.75                                   failed                       0 [0, 0] rpc
+2026/12/16 07:07:40 issuer=qtim-3of5 load=0.75                                   issued                       30 [30, 30] credentials
+2026/12/16 07:07:40 issuer=qtim-3of5 load=0.75                                   issue_window                 2040 [1982, 2214] ms
+2026/12/16 07:07:40 issuer=qtim-3of5 load=0.75                                   p99_before                   10.14 [10, 10.52] ms
+2026/12/16 07:07:40 issuer=qtim-3of5 load=0.75                                   p99_after                    2419 [2254, 2523] ms
+2026/12/16 07:07:40 issuer=qtim-3of5 load=0.75                                   max_after                    2961 [2785, 3127] ms
+2026/12/16 07:07:48   calibration: 22293 rps: p99 87.2 ms, no failures: true
+2026/12/16 07:07:51   calibration: 18949 rps: p99 30.7 ms, no failures: true
+2026/12/16 07:07:54   calibration: 16107 rps: p99 13.6 ms, no failures: true
+2026/12/16 07:07:54 single-key: load 25% = 4027 rps
+2026/12/16 07:09:31 issuer=single-key load=0.25                                  prepare                      21.65 [21.14, 23.2] ms
+2026/12/16 07:09:31 issuer=single-key load=0.25                                  recover_all                  110.9 [110.4, 111.5] ms
+2026/12/16 07:09:31 issuer=single-key load=0.25                                  recover_first                102.9 [102.7, 103.1] ms
+2026/12/16 07:09:31 issuer=single-key load=0.25                                  rejected_revoked             30 [30, 30] rpc
+2026/12/16 07:09:31 issuer=single-key load=0.25                                  rejected_stale               0 [0, 0] rpc
+2026/12/16 07:09:31 issuer=single-key load=0.25                                  rejected_unknown_key         0 [0, 0] rpc
+2026/12/16 07:09:31 issuer=single-key load=0.25                                  failed                       0 [0, 0] rpc
+2026/12/16 07:09:31 issuer=single-key load=0.25                                  issued                       30 [30, 30] credentials
+2026/12/16 07:09:31 issuer=single-key load=0.25                                  issue_window                 110.5 [110, 111] ms
+2026/12/16 07:09:31 issuer=single-key load=0.25                                  p99_before                   2.905 [2.849, 3.062] ms
+2026/12/16 07:09:31 issuer=single-key load=0.25                                  p99_after                    3.328 [3.217, 3.493] ms
+2026/12/16 07:09:31 issuer=single-key load=0.25                                  max_after                    6.105 [5.967, 6.74] ms
+2026/12/16 07:09:39   calibration: 22290 rps: p99 87.5 ms, no failures: true
+2026/12/16 07:09:42   calibration: 18946 rps: p99 21.0 ms, no failures: true
+2026/12/16 07:09:42 single-key: load 75% = 14210 rps
+2026/12/16 07:11:21 issuer=single-key load=0.75                                  prepare                      35.82 [33.52, 39.53] ms
+2026/12/16 07:11:21 issuer=single-key load=0.75                                  recover_all                  120.6 [118.9, 125.4] ms
+2026/12/16 07:11:21 issuer=single-key load=0.75                                  recover_first                104.6 [104.1, 106.1] ms
+2026/12/16 07:11:21 issuer=single-key load=0.75                                  rejected_revoked             32 [30.5, 37] rpc
+2026/12/16 07:11:21 issuer=single-key load=0.75                                  rejected_stale               0 [0, 0] rpc
+2026/12/16 07:11:21 issuer=single-key load=0.75                                  rejected_unknown_key         0 [0, 0] rpc
+2026/12/16 07:11:21 issuer=single-key load=0.75                                  failed                       0 [0, 0] rpc
+2026/12/16 07:11:21 issuer=single-key load=0.75                                  issued                       30 [30, 30] credentials
+2026/12/16 07:11:21 issuer=single-key load=0.75                                  issue_window                 115.1 [113.7, 116.8] ms
+2026/12/16 07:11:21 issuer=single-key load=0.75                                  p99_before                   10.81 [10.57, 11] ms
+2026/12/16 07:11:21 issuer=single-key load=0.75                                  p99_after                    11.84 [11.4, 12.1] ms
+2026/12/16 07:11:21 issuer=single-key load=0.75                                  max_after                    26.91 [24.48, 30.98] ms
+2026/12/16 07:11:28 failed RPCs: map[rpc error: code = Unauthenticated desc = qsam: unauthenticated:103]
+2026/12/16 07:11:28   calibration: 69461 rps: p99 1208.1 ms, no failures: false
+2026/12/16 07:11:32   calibration: 59042 rps: p99 548.9 ms, no failures: true
+2026/12/16 07:11:35   calibration: 50185 rps: p99 21.1 ms, no failures: true
+2026/12/16 07:11:35 qsam: load 25% = 12546 rps
+2026/12/16 07:13:12 issuer=qsam load=0.25                                        prepare                      0.116 [0.1126, 0.1225] ms
+2026/12/16 07:13:12 issuer=qsam load=0.25                                        recover_all                  125.3 [124.8, 127.7] ms
+2026/12/16 07:13:12 issuer=qsam load=0.25                                        recover_first                106.6 [105.3, 108] ms
+2026/12/16 07:13:12 issuer=qsam load=0.25                                        rejected_revoked             197 [183, 207.5] rpc
+2026/12/16 07:13:12 issuer=qsam load=0.25                                        rejected_stale               0 [0, 0] rpc
+2026/12/16 07:13:12 issuer=qsam load=0.25                                        rejected_unknown_key         0 [0, 0] rpc
+2026/12/16 07:13:12 issuer=qsam load=0.25                                        failed                       0 [0, 0] rpc
+2026/12/16 07:13:12 issuer=qsam load=0.25                                        issued                       30 [30, 30] credentials
+2026/12/16 07:13:12 issuer=qsam load=0.25                                        issue_window                 118.9 [117.3, 120.2] ms
+2026/12/16 07:13:12 issuer=qsam load=0.25                                        p99_before                   6.251 [6.136, 6.341] ms
+2026/12/16 07:13:12 issuer=qsam load=0.25                                        p99_after                    8.201 [7.896, 9.017] ms
+2026/12/16 07:13:12 issuer=qsam load=0.25                                        max_after                    23.68 [22.87, 25.55] ms
+2026/12/16 07:13:20 failed RPCs: map[rpc error: code = Unauthenticated desc = qsam: unauthenticated:100]
+2026/12/16 07:13:20   calibration: 69214 rps: p99 735.5 ms, no failures: false
+2026/12/16 07:13:23   calibration: 58832 rps: p99 40.4 ms, no failures: true
+2026/12/16 07:13:26   calibration: 50007 rps: p99 21.7 ms, no failures: true
+2026/12/16 07:13:26 qsam: load 75% = 37505 rps
+2026/12/16 07:15:06 issuer=qsam load=0.75                                        prepare                      0.1288 [0.1201, 0.1431] ms
+2026/12/16 07:15:06 issuer=qsam load=0.75                                        recover_all                  169.7 [167.6, 173.2] ms
+2026/12/16 07:15:06 issuer=qsam load=0.75                                        recover_first                117.6 [113.9, 119.8] ms
+2026/12/16 07:15:06 issuer=qsam load=0.75                                        rejected_revoked             973.5 [929, 1205] rpc
+2026/12/16 07:15:06 issuer=qsam load=0.75                                        rejected_stale               0 [0, 0] rpc
+2026/12/16 07:15:06 issuer=qsam load=0.75                                        rejected_unknown_key         0 [0, 0] rpc
+2026/12/16 07:15:06 issuer=qsam load=0.75                                        failed                       0 [0, 0] rpc
+2026/12/16 07:15:06 issuer=qsam load=0.75                                        issued                       30 [30, 30] credentials
+2026/12/16 07:15:06 issuer=qsam load=0.75                                        issue_window                 120.1 [118.7, 123.9] ms
+2026/12/16 07:15:06 issuer=qsam load=0.75                                        p99_before                   14.11 [13.92, 14.33] ms
+2026/12/16 07:15:06 issuer=qsam load=0.75                                        p99_after                    30.78 [27.67, 35.24] ms
+2026/12/16 07:15:06 issuer=qsam load=0.75                                        max_after                    69.27 [67.69, 72.32] ms
+2026/12/16 07:15:06 done
