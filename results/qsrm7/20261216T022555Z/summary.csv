@@ -1,0 +1,295 @@
+cell,metric,unit,n,median,ci95_lo,ci95_hi,p99,min,max
+partition D=1s S=2s fail-closed,exposure,ms,30,888.995,764.167,999.6426,1355.757,110.5105,1377.57
+partition D=1s S=2s fail-closed,exposure_over_bound,ms,30,-3111.005,-3235.833,-3000.357,-2644.243,-3889.489,-2622.43
+partition D=1s S=2s fail-closed,wrongly_accepted,rpc,30,45,38.5,50.5,68.13,6,69
+partition D=1s S=2s fail-closed,wrongly_rejected,rpc,30,41.5,32,50,89.13,0,90
+partition D=1s S=2s fail-closed,outage,ms,30,830.3696,640.5553,1000.536,1782.015,0,1799.098
+partition D=1s S=2s fail-closed,view_recovery,ms,30,897.6852,853.4414,911.2535,944.3146,1.691551,944.5561
+partition D=1s S=2s fail-closed,service_recovery,ms,26,918.4439,900.6856,925.8575,959.4075,9.447996,960.0511
+partition D=1s S=2s fail-closed,streams_ended,streams,30,1,1,1,1,0,1
+partition D=1s S=2s fail-open,exposure,ms,30,1879.033,1407.387,1895.263,1935.468,984.6316,1939.035
+partition D=1s S=2s fail-open,wrongly_accepted,rpc,30,94,70.5,95,97,50,97
+partition D=1s S=2s fail-open,wrongly_rejected,rpc,30,0,0,0,0,0,0
+partition D=1s S=2s fail-open,outage,ms,30,0,0,0,0,0,0
+partition D=1s S=2s fail-open,view_recovery,ms,30,895.0342,417.1285,910.5089,944.9822,1.638529,945.4854
+partition D=1s S=2s fail-open,streams_ended,streams,30,0,0,0,0,0,0
+partition D=1s S=5s fail-closed,exposure,ms,30,1883.145,1834.729,1897.812,1930.452,982.6258,1931.064
+partition D=1s S=5s fail-closed,exposure_over_bound,ms,30,-5116.855,-5165.271,-5102.188,-5069.548,-6017.374,-5068.936
+partition D=1s S=5s fail-closed,wrongly_accepted,rpc,30,95,92.5,95,97,50,97
+partition D=1s S=5s fail-closed,wrongly_rejected,rpc,30,0,0,0,0,0,0
+partition D=1s S=5s fail-closed,outage,ms,30,0,0,0,0,0,0
+partition D=1s S=5s fail-closed,view_recovery,ms,30,897.7409,852.8769,911.0916,944.6287,1.66103,944.6647
+partition D=1s S=5s fail-closed,streams_ended,streams,30,0,0,0,0,0,0
+partition D=1s S=5s fail-open,exposure,ms,30,1882.738,1858.45,1895.494,1933.07,981.9521,1933.884
+partition D=1s S=5s fail-open,wrongly_accepted,rpc,30,94.5,93.5,95,97,50,97
+partition D=1s S=5s fail-open,wrongly_rejected,rpc,30,0,0,0,0,0,0
+partition D=1s S=5s fail-open,outage,ms,30,0,0,0,0,0,0
+partition D=1s S=5s fail-open,view_recovery,ms,30,895.3168,878.5052,910.5781,944.2904,2.163386,944.5292
+partition D=1s S=5s fail-open,streams_ended,streams,30,0,0,0,0,0,0
+partition D=1s S=30s fail-closed,exposure,ms,30,1888.228,1862.432,1895.344,1937.71,981.7255,1940.439
+partition D=1s S=30s fail-closed,exposure_over_bound,ms,30,-30111.77,-30137.57,-30104.66,-30062.29,-31018.27,-30059.56
+partition D=1s S=30s fail-closed,wrongly_accepted,rpc,30,95,94,95,97.71,50,98
+partition D=1s S=30s fail-closed,wrongly_rejected,rpc,30,0,0,0,0,0,0
+partition D=1s S=30s fail-closed,outage,ms,30,0,0,0,0,0,0
+partition D=1s S=30s fail-closed,view_recovery,ms,30,897.7376,879.0154,910.7896,944.6277,1.993655,944.6552
+partition D=1s S=30s fail-closed,streams_ended,streams,30,0,0,0,0,0,0
+partition D=1s S=30s fail-open,exposure,ms,30,1876.808,1406.822,1892.082,1932.435,982.2741,1936.605
+partition D=1s S=30s fail-open,wrongly_accepted,rpc,30,94,70.5,95,97,50,97
+partition D=1s S=30s fail-open,wrongly_rejected,rpc,30,0,0,0,0,0,0
+partition D=1s S=30s fail-open,outage,ms,30,0,0,0,0,0,0
+partition D=1s S=30s fail-open,view_recovery,ms,30,894.9605,417.151,910.2676,944.3134,1.690521,944.5548
+partition D=1s S=30s fail-open,streams_ended,streams,30,0,0,0,0,0,0
+partition D=5s S=2s fail-closed,exposure,ms,30,772.5434,560.7961,1108.769,1628.219,232.543,1692.156
+partition D=5s S=2s fail-closed,exposure_over_bound,ms,30,-3227.457,-3439.204,-2891.231,-2371.781,-3767.457,-2307.844
+partition D=5s S=2s fail-closed,wrongly_accepted,rpc,30,39.5,28.5,56,81.81,12,85
+partition D=5s S=2s fail-closed,wrongly_rejected,rpc,30,238,228,245.5,257.42,190,258
+partition D=5s S=2s fail-closed,outage,ms,30,4760.206,4559.684,4910.299,5148.401,3799.003,5159.998
+partition D=5s S=2s fail-closed,view_recovery,ms,30,509.6144,318.1032,713.1996,1035.655,32.98614,1038.606
+partition D=5s S=2s fail-closed,service_recovery,ms,30,519.5389,331.6457,730.8386,1049.278,38.68281,1049.953
+partition D=5s S=2s fail-closed,streams_ended,streams,30,1,1,1,1,1,1
+partition D=5s S=2s fail-open,exposure,ms,30,5501.379,5301.314,5691.212,6019.32,5029.757,6023.079
+partition D=5s S=2s fail-open,wrongly_accepted,rpc,30,276,265.5,285,301.71,252,302
+partition D=5s S=2s fail-open,wrongly_rejected,rpc,30,0,0,0,0,0,0
+partition D=5s S=2s fail-open,outage,ms,30,0,0,0,0,0,0
+partition D=5s S=2s fail-open,view_recovery,ms,30,510.5764,316.6792,713.9634,1034.234,35.68968,1036.502
+partition D=5s S=2s fail-open,streams_ended,streams,30,0,0,0,0,0,0
+partition D=5s S=5s fail-closed,exposure,ms,30,3774.396,3564.457,4119.655,4638.491,3226.438,4699.933
+partition D=5s S=5s fail-closed,exposure_over_bound,ms,30,-3225.604,-3435.543,-2880.345,-2361.509,-3773.562,-2300.067
+partition D=5s S=5s fail-closed,wrongly_accepted,rpc,30,189,178.5,206.5,232.1,162,235
+partition D=5s S=5s fail-closed,wrongly_rejected,rpc,30,88,78,96,107.71,40,108
+partition D=5s S=5s fail-closed,outage,ms,30,1760.086,1560.329,1920.477,2154.65,799.8572,2160.843
+partition D=5s S=5s fail-closed,view_recovery,ms,30,511.1308,316.6525,714.633,1035.225,35.65616,1038.932
+partition D=5s S=5s fail-closed,service_recovery,ms,30,526.4036,328.3925,727.638,1046.248,53.73954,1047.407
+partition D=5s S=5s fail-closed,streams_ended,streams,30,1,1,1,1,1,1
+partition D=5s S=5s fail-open,exposure,ms,30,5493.817,5306.105,5700.72,6024.387,5022.182,6024.535
+partition D=5s S=5s fail-open,wrongly_accepted,rpc,30,275,266,285.5,302,252,302
+partition D=5s S=5s fail-open,wrongly_rejected,rpc,30,0,0,0,0,0,0
+partition D=5s S=5s fail-open,outage,ms,30,0,0,0,0,0,0
+partition D=5s S=5s fail-open,view_recovery,ms,30,509.0113,317.663,713.6697,1035.874,35.81078,1038.838
+partition D=5s S=5s fail-open,streams_ended,streams,30,0,0,0,0,0,0
+partition D=5s S=30s fail-closed,exposure,ms,30,5500.901,5304.107,5696.223,6027.797,5026.284,6033.374
+partition D=5s S=30s fail-closed,exposure_over_bound,ms,30,-26499.1,-26695.89,-26303.78,-25972.2,-26973.72,-25966.63
+partition D=5s S=30s fail-closed,wrongly_accepted,rpc,30,275.5,265.5,285,301.71,252,302
+partition D=5s S=30s fail-closed,wrongly_rejected,rpc,30,0,0,0,0,0,0
+partition D=5s S=30s fail-closed,outage,ms,30,0,0,0,0,0,0
+partition D=5s S=30s fail-closed,view_recovery,ms,30,510.1052,317.9162,712.6859,1036.705,35.74212,1039.632
+partition D=5s S=30s fail-closed,streams_ended,streams,30,0,0,0,0,0,0
+partition D=5s S=30s fail-open,exposure,ms,30,5491.004,5302.723,5697.616,6017.934,5018.653,6020.531
+partition D=5s S=30s fail-open,wrongly_accepted,rpc,30,275,266,285.5,301.71,251,302
+partition D=5s S=30s fail-open,wrongly_rejected,rpc,30,0,0,0,0,0,0
+partition D=5s S=30s fail-open,outage,ms,30,0,0,0,0,0,0
+partition D=5s S=30s fail-open,view_recovery,ms,30,509.7948,318.7311,713.4491,1036.469,34.86037,1039.823
+partition D=5s S=30s fail-open,streams_ended,streams,30,0,0,0,0,0,0
+partition D=10s S=2s fail-closed,exposure,ms,30,1053.459,840.7072,1129.219,1580.047,53.23436,1581.892
+partition D=10s S=2s fail-closed,exposure_over_bound,ms,30,-2946.541,-3159.293,-2870.781,-2419.953,-3946.766,-2418.108
+partition D=10s S=2s fail-closed,wrongly_accepted,rpc,30,53,42.5,57,79.71,3,80
+partition D=10s S=2s fail-closed,wrongly_rejected,rpc,30,474,470.5,490,519.13,431,520
+partition D=10s S=2s fail-closed,outage,ms,30,9480.035,9410.359,9799.912,10382.17,8619.364,10399.76
+partition D=10s S=2s fail-closed,view_recovery,ms,30,521.0066,411.9154,679.5267,985.6555,40.204,990.8765
+partition D=10s S=2s fail-closed,service_recovery,ms,30,530.0365,420.3135,685.8734,1001.342,55.35767,1006.176
+partition D=10s S=2s fail-closed,streams_ended,streams,30,1,1,1,1,1,1
+partition D=10s S=2s fail-open,exposure,ms,30,10502.53,10401.3,10670.03,10970.14,10014.89,10977.26
+partition D=10s S=2s fail-open,wrongly_accepted,rpc,30,525.5,520.5,534,548.71,501,549
+partition D=10s S=2s fail-open,wrongly_rejected,rpc,30,0,0,0,0,0,0
+partition D=10s S=2s fail-open,outage,ms,30,0,0,0,0,0,0
+partition D=10s S=2s fail-open,view_recovery,ms,30,519.2289,415.3958,678.1123,986.3452,37.13913,992.3602
+partition D=10s S=2s fail-open,streams_ended,streams,30,0,0,0,0,0,0
+partition D=10s S=5s fail-closed,exposure,ms,30,4055.701,3840.322,4133.511,4575.926,3056.223,4577.964
+partition D=10s S=5s fail-closed,exposure_over_bound,ms,30,-2944.299,-3159.678,-2866.489,-2424.074,-3943.777,-2422.036
+partition D=10s S=5s fail-closed,wrongly_accepted,rpc,30,203.5,192.5,207,229,153,229
+partition D=10s S=5s fail-closed,wrongly_rejected,rpc,30,325,321,339.5,369.13,281,370
+partition D=10s S=5s fail-closed,outage,ms,30,6500.079,6420.032,6790.247,7382.266,5619.725,7399.373
+partition D=10s S=5s fail-closed,view_recovery,ms,30,519.5453,414.8884,680.0962,987.2151,40.32,993.0839
+partition D=10s S=5s fail-closed,service_recovery,ms,30,526.6911,421.0616,693.3973,996.8712,50.19035,1005.816
+partition D=10s S=5s fail-closed,streams_ended,streams,30,1,1,1,1,1,1
+partition D=10s S=5s fail-open,exposure,ms,30,10511.32,10397.27,10666.28,10982.16,10034.49,10988.86
+partition D=10s S=5s fail-open,wrongly_accepted,rpc,30,526,520.5,533.5,549.71,502,550
+partition D=10s S=5s fail-open,wrongly_rejected,rpc,30,0,0,0,0,0,0
+partition D=10s S=5s fail-open,outage,ms,30,0,0,0,0,0,0
+partition D=10s S=5s fail-open,view_recovery,ms,30,519.5906,414.1753,679.9058,987.6043,39.19922,992.9239
+partition D=10s S=5s fail-open,streams_ended,streams,30,0,0,0,0,0,0
+partition D=10s S=30s fail-closed,exposure,ms,30,10512.72,10405.51,10664.74,10976.57,10029.73,10983.3
+partition D=10s S=30s fail-closed,exposure_over_bound,ms,30,-21487.28,-21594.49,-21335.26,-21023.43,-21970.27,-21016.7
+partition D=10s S=30s fail-closed,wrongly_accepted,rpc,30,526,520.5,534,549.71,502,550
+partition D=10s S=30s fail-closed,wrongly_rejected,rpc,30,0,0,0,0,0,0
+partition D=10s S=30s fail-closed,outage,ms,30,0,0,0,0,0,0
+partition D=10s S=30s fail-closed,view_recovery,ms,30,520.9018,413.3386,679.9631,986.7888,40.35632,991.7615
+partition D=10s S=30s fail-closed,streams_ended,streams,30,0,0,0,0,0,0
+partition D=10s S=30s fail-open,exposure,ms,30,10508.42,10400.55,10660.15,10969.64,10035.69,10974.74
+partition D=10s S=30s fail-open,wrongly_accepted,rpc,30,526,521,533.5,548.71,502,549
+partition D=10s S=30s fail-open,wrongly_rejected,rpc,30,0,0,0,0,0,0
+partition D=10s S=30s fail-open,outage,ms,30,0,0,0,0,0,0
+partition D=10s S=30s fail-open,view_recovery,ms,30,520.0958,414.179,679.9114,986.4762,39.01091,993.3442
+partition D=10s S=30s fail-open,streams_ended,streams,30,0,0,0,0,0,0
+partition D=30s S=2s fail-closed,exposure,ms,30,1022.418,659.9027,1137.846,1598.287,200.9362,1630.466
+partition D=30s S=2s fail-closed,exposure_over_bound,ms,30,-2977.582,-3340.097,-2862.154,-2401.713,-3799.064,-2369.534
+partition D=30s S=2s fail-closed,wrongly_accepted,rpc,30,51.5,33.5,57.5,80.26,11,82
+partition D=30s S=2s fail-closed,wrongly_rejected,rpc,30,1472,1463,1535,1576.42,1432,1577
+partition D=30s S=2s fail-closed,outage,ms,30,29440.25,29260.13,30699.78,31528.3,28639.71,31539.91
+partition D=30s S=2s fail-closed,view_recovery,ms,30,504.6361,376.668,1639.37,1916.074,14.95253,1916.908
+partition D=30s S=2s fail-closed,service_recovery,ms,30,521.0783,389.5677,1650.144,1934.178,34.13515,1934.66
+partition D=30s S=2s fail-closed,streams_ended,streams,30,1,1,1,1,1,1
+partition D=30s S=2s fail-open,exposure,ms,30,30495.6,30364.43,31623.62,31904.54,30008,31905.51
+partition D=30s S=2s fail-open,wrongly_accepted,rpc,30,1525.5,1518.5,1581.5,1596,1501,1596
+partition D=30s S=2s fail-open,wrongly_rejected,rpc,30,0,0,0,0,0,0
+partition D=30s S=2s fail-open,outage,ms,30,0,0,0,0,0,0
+partition D=30s S=2s fail-open,view_recovery,ms,30,504.0226,374.2393,1640.311,1916.174,18.67938,1916.959
+partition D=30s S=2s fail-open,streams_ended,streams,30,0,0,0,0,0,0
+partition D=30s S=5s fail-closed,exposure,ms,30,4026.305,3673.392,4145.556,4596.71,3206.336,4628.809
+partition D=30s S=5s fail-closed,exposure_over_bound,ms,30,-2973.695,-3326.608,-2854.444,-2403.29,-3793.664,-2371.191
+partition D=30s S=5s fail-closed,wrongly_accepted,rpc,30,201.5,183.9875,208,230.26,161,232
+partition D=30s S=5s fail-closed,wrongly_rejected,rpc,30,1322,1313,1386,1426.42,1281,1427
+partition D=30s S=5s fail-closed,outage,ms,30,26440.01,26260.37,27719.75,28528.57,25620.32,28540.33
+partition D=30s S=5s fail-closed,view_recovery,ms,30,506.6472,376.2705,1637.899,1915.97,17.72911,1916.868
+partition D=30s S=5s fail-closed,service_recovery,ms,30,525.3889,389.9497,1651.731,1930.078,24.83792,1930.727
+partition D=30s S=5s fail-closed,streams_ended,streams,30,1,1,1,1,1,1
+partition D=30s S=5s fail-open,exposure,ms,30,30502.46,30363.67,31633.04,31905.08,29995.11,31910.55
+partition D=30s S=5s fail-open,wrongly_accepted,rpc,30,1525.5,1518.5,1582,1595.71,1500,1596
+partition D=30s S=5s fail-open,wrongly_rejected,rpc,30,0,0,0,0,0,0
+partition D=30s S=5s fail-open,outage,ms,30,0,0,0,0,0,0
+partition D=30s S=5s fail-open,view_recovery,ms,30,506.9181,376.2713,1642.205,1916.289,16.82814,1916.963
+partition D=30s S=5s fail-open,streams_ended,streams,30,0,0,0,0,0,0
+partition D=30s S=30s fail-closed,exposure,ms,30,29023.95,28669.91,29137.84,29603.46,28202.88,29633.79
+partition D=30s S=30s fail-closed,exposure_over_bound,ms,30,-2976.051,-3330.095,-2862.163,-2396.538,-3797.117,-2366.208
+partition D=30s S=30s fail-closed,wrongly_accepted,rpc,30,1451.5,1433.987,1457.5,1480.55,1411,1482
+partition D=30s S=30s fail-closed,wrongly_rejected,rpc,30,72,62.9875,135.5,176.13,31,177
+partition D=30s S=30s fail-closed,outage,ms,30,1439.7,1260.093,2709.996,3522.513,619.9072,3540.103
+partition D=30s S=30s fail-closed,view_recovery,ms,30,504.3649,374.0983,1640.781,1916.326,16.80768,1916.823
+partition D=30s S=30s fail-closed,service_recovery,ms,30,511.7023,387.1421,1655.789,1924.052,17.54442,1926.378
+partition D=30s S=30s fail-closed,streams_ended,streams,30,1,1,1,1,1,1
+partition D=30s S=30s fail-open,exposure,ms,30,30487.58,30365.15,31627.55,31900.86,30011.18,31902.47
+partition D=30s S=30s fail-open,wrongly_accepted,rpc,30,1525,1519,1582,1595.71,1501,1596
+partition D=30s S=30s fail-open,wrongly_rejected,rpc,30,0,0,0,0,0,0
+partition D=30s S=30s fail-open,outage,ms,30,0,0,0,0,0,0
+partition D=30s S=30s fail-open,view_recovery,ms,30,507.3715,377.0801,1639.361,1913.185,17.09728,1913.608
+partition D=30s S=30s fail-open,streams_ended,streams,30,0,0,0,0,0,0
+partition D=1m0s S=2s fail-closed,exposure,ms,30,1093.715,692.1182,1247.457,1823.656,126.0392,1871.138
+partition D=1m0s S=2s fail-closed,exposure_over_bound,ms,30,-2906.285,-3307.882,-2752.543,-2176.344,-3873.961,-2128.862
+partition D=1m0s S=2s fail-closed,wrongly_accepted,rpc,30,55,35,63,91.68,7,94
+partition D=1m0s S=2s fail-closed,wrongly_rejected,rpc,30,2971,2954,2985.5,3028.84,2930,3030
+partition D=1m0s S=2s fail-closed,outage,ms,30,59420.29,59079.55,59709.67,60576.37,58600.24,60599.58
+partition D=1m0s S=2s fail-closed,view_recovery,ms,30,491.5857,344.0163,633.4367,998.586,9.709982,1005.035
+partition D=1m0s S=2s fail-closed,service_recovery,ms,30,504.7642,366.0203,655.2394,1009.203,26.44943,1015.985
+partition D=1m0s S=2s fail-closed,streams_ended,streams,30,1,1,1,1,1,1
+partition D=1m0s S=2s fail-open,exposure,ms,30,60486.46,60332.07,60628.84,60989.87,60000.99,60995.12
+partition D=1m0s S=2s fail-open,wrongly_accepted,rpc,30,3024.5,3017.5,3032,3049.71,3001,3050
+partition D=1m0s S=2s fail-open,wrongly_rejected,rpc,30,0,0,0,0,0,0
+partition D=1m0s S=2s fail-open,outage,ms,30,0,0,0,0,0,0
+partition D=1m0s S=2s fail-open,view_recovery,ms,30,491.6211,343.9349,635.8552,997.3193,11.63069,1003.6
+partition D=1m0s S=2s fail-open,streams_ended,streams,30,0,0,0,0,0,0
+partition D=1m0s S=5s fail-closed,exposure,ms,30,4090.217,3699.836,4246.097,4815.334,3127.223,4861.972
+partition D=1m0s S=5s fail-closed,exposure_over_bound,ms,30,-2909.783,-3300.164,-2753.903,-2184.666,-3872.777,-2138.028
+partition D=1m0s S=5s fail-closed,wrongly_accepted,rpc,30,205,185.5,213,241.68,157,244
+partition D=1m0s S=5s fail-closed,wrongly_rejected,rpc,30,2820.5,2804.488,2835.5,2878.84,2780,2880
+partition D=1m0s S=5s fail-closed,outage,ms,30,56409.63,56090.09,56710.33,57576.5,55600.07,57599.85
+partition D=1m0s S=5s fail-closed,view_recovery,ms,30,492.3653,341.908,636.4303,999.307,10.53069,1005.566
+partition D=1m0s S=5s fail-closed,service_recovery,ms,30,508.2419,359.7673,646.7532,1018.683,36.16604,1028.256
+partition D=1m0s S=5s fail-closed,streams_ended,streams,30,1,1,1,1,1,1
+partition D=1m0s S=5s fail-open,exposure,ms,30,60483.68,60327.98,60620.83,60982.22,59998.91,60990.02
+partition D=1m0s S=5s fail-open,wrongly_accepted,rpc,30,3024.5,3017,3031.5,3049.71,3000,3050
+partition D=1m0s S=5s fail-open,wrongly_rejected,rpc,30,0,0,0,0,0,0
+partition D=1m0s S=5s fail-open,outage,ms,30,0,0,0,0,0,0
+partition D=1m0s S=5s fail-open,view_recovery,ms,30,495.8892,343.2017,634.2198,998.9203,10.14513,1003.476
+partition D=1m0s S=5s fail-open,streams_ended,streams,30,0,0,0,0,0,0
+partition D=1m0s S=30s fail-closed,exposure,ms,30,29091.59,28701.34,29242.37,29819.36,28124.5,29863.24
+partition D=1m0s S=30s fail-closed,exposure_over_bound,ms,30,-2908.414,-3298.665,-2757.629,-2180.637,-3875.499,-2136.756
+partition D=1m0s S=30s fail-closed,wrongly_accepted,rpc,30,1455.5,1436,1462.5,1491.68,1407,1494
+partition D=1m0s S=30s fail-closed,wrongly_rejected,rpc,30,1570.5,1554,1584.5,1628.55,1530,1630
+partition D=1m0s S=30s fail-closed,outage,ms,30,31409.59,31079.91,31689.96,32571.07,30599.15,32600.03
+partition D=1m0s S=30s fail-closed,view_recovery,ms,30,493.6803,340.7494,634.4812,998.2642,9.488379,1004.727
+partition D=1m0s S=30s fail-closed,service_recovery,ms,30,504.7241,356.1033,651.3204,1008.457,15.93844,1016.537
+partition D=1m0s S=30s fail-closed,streams_ended,streams,30,1,1,1,1,1,1
+partition D=1m0s S=30s fail-open,exposure,ms,30,60479.7,60328.61,60621.38,60984.07,60016.03,60989.95
+partition D=1m0s S=30s fail-open,wrongly_accepted,rpc,30,3024.5,3016.5,3031.5,3049.71,3001,3050
+partition D=1m0s S=30s fail-open,wrongly_rejected,rpc,30,0,0,0,0,0,0
+partition D=1m0s S=30s fail-open,outage,ms,30,0,0,0,0,0,0
+partition D=1m0s S=30s fail-open,view_recovery,ms,30,494.7372,341.8303,636.5259,998.5272,19.68909,1002.553
+partition D=1m0s S=30s fail-open,streams_ended,streams,30,0,0,0,0,0,0
+restart down=0s,start,ms,30,4.686919,4.559237,4.920319,5.246046,4.31364,5.254944
+restart down=0s,view_recovery,ms,30,105.1882,105.0489,105.4625,106.2411,104.6044,106.3891
+restart down=0s,exposure,ms,30,95.33408,92.1862,99.38433,106.0012,85.97059,106.0599
+restart down=0s,wrongly_rejected,rpc,30,0,0,0,0,0,0
+restart down=0s,outage,ms,30,0,0,0,0,0,0
+restart down=2s,start,ms,30,5.96875,5.640327,6.07463,6.756408,5.375997,6.826577
+restart down=2s,view_recovery,ms,30,559.8744,559.4005,560.2794,564.0703,557.6328,564.1676
+restart down=2s,exposure,ms,30,2551.399,2548.046,2554.255,2561.93,2540.489,2562.156
+restart down=2s,wrongly_rejected,rpc,30,0,0,0,0,0,0
+restart down=2s,outage,ms,30,0,0,0,0,0,0
+restart down=10s,start,ms,30,6.974712,6.842707,7.21635,8.296058,6.403979,8.366201
+restart down=10s,view_recovery,ms,30,568.9343,568.299,569.4077,572.7597,565.0495,573.3779
+restart down=10s,exposure,ms,30,4174.977,3989.447,4594.579,4912.527,3421.394,4928.4
+restart down=10s,wrongly_rejected,rpc,30,319,299,329,352.65,282,357
+restart down=10s,outage,ms,30,6379.716,5979.877,6580.33,7053.195,5639.916,7140.091
+skew clock=-10s clock-fault=fail-closed,valid_rejected_normally,%,30,100,100,100,100,100,100
+skew clock=-10s clock-fault=fail-closed,exposure_normal,ms,30,0,0,0,0,0,0
+skew clock=-10s clock-fault=fail-closed,exposure_partition,ms,30,0,0,0,0,0,0
+skew clock=-10s clock-fault=fail-open,valid_rejected_normally,%,30,0,0,0,0,0,0
+skew clock=-10s clock-fault=fail-open,exposure_normal,ms,30,7751.954,7533.007,7822.859,8102.811,7137.063,8129.196
+skew clock=-10s clock-fault=fail-open,exposure_partition,ms,30,13706.9,13568.51,13802.7,14066.83,13119.62,14083.14
+skew clock=-5s clock-fault=fail-closed,valid_rejected_normally,%,30,100,100,100,100,100,100
+skew clock=-5s clock-fault=fail-closed,exposure_normal,ms,30,0,0,0,0,0,0
+skew clock=-5s clock-fault=fail-closed,exposure_partition,ms,30,0,0,0,0,0,0
+skew clock=-5s clock-fault=fail-open,valid_rejected_normally,%,30,0,0,0,0,0,0
+skew clock=-5s clock-fault=fail-open,exposure_normal,ms,30,2743.262,2530.656,2837.275,3088.938,2125.256,3108.657
+skew clock=-5s clock-fault=fail-open,exposure_partition,ms,30,8711.636,8576.177,8800.934,9068.361,8106.482,9081.6
+skew clock=-3s clock-fault=fail-closed,valid_rejected_normally,%,30,100,100,100,100,100,100
+skew clock=-3s clock-fault=fail-closed,exposure_normal,ms,30,0,0,0,0,0,0
+skew clock=-3s clock-fault=fail-closed,exposure_partition,ms,30,0,0,0,0,0,0
+skew clock=-3s clock-fault=fail-open,valid_rejected_normally,%,30,0,0,0,0,0,0
+skew clock=-3s clock-fault=fail-open,exposure_normal,ms,30,745.4138,509.4606,886.8692,1110.157,131.1557,1115.779
+skew clock=-3s clock-fault=fail-open,exposure_partition,ms,30,6709.341,6568.608,6799.283,7074.631,6107.997,7090.376
+skew clock=-2s clock-fault=fail-closed,valid_rejected_normally,%,30,0,0,0,0,0,0
+skew clock=-2s clock-fault=fail-closed,exposure_normal,ms,30,89.79716,88.62486,92.03848,100.9471,81.52419,101.2206
+skew clock=-2s clock-fault=fail-closed,exposure_partition,ms,30,5715.156,5577.029,5795.698,6065.004,5108.373,6083.414
+skew clock=-1s clock-fault=fail-closed,valid_rejected_normally,%,30,0,0,0,0,0,0
+skew clock=-1s clock-fault=fail-closed,exposure_normal,ms,30,91.86728,88.48796,94.88266,99.49797,81.41142,99.7306
+skew clock=-1s clock-fault=fail-closed,exposure_partition,ms,30,4710.896,4569.985,4799.677,5074.782,4111.249,5090.562
+skew clock=+0s clock-fault=fail-closed,valid_rejected_normally,%,30,0,0,0,0,0,0
+skew clock=+0s clock-fault=fail-closed,exposure_normal,ms,30,90.98813,88.69331,94.80734,100.9235,84.11141,101.0739
+skew clock=+0s clock-fault=fail-closed,exposure_partition,ms,30,3700.519,3565.87,3799.581,4065.896,3113.83,4084.922
+skew clock=+1s clock-fault=fail-closed,valid_rejected_normally,%,30,0,0,0,0,0,0
+skew clock=+1s clock-fault=fail-closed,exposure_normal,ms,30,92.82219,89.30213,95.49544,99.57744,82.32969,99.76825
+skew clock=+1s clock-fault=fail-closed,exposure_partition,ms,30,2710.44,2568.276,2802.725,3068.019,2115.692,3081.55
+skew clock=+2s clock-fault=fail-closed,valid_rejected_normally,%,30,0,0,0,0,0,0
+skew clock=+2s clock-fault=fail-closed,exposure_normal,ms,30,92.08644,87.6774,95.57775,100.7678,81.33693,100.9124
+skew clock=+2s clock-fault=fail-closed,exposure_partition,ms,30,1713.264,1565.239,1800.993,2074.196,1111.451,2090.322
+skew clock=+3s clock-fault=fail-closed,valid_rejected_normally,%,30,0,0,0,0.08595642,0,0.1210654
+skew clock=+3s clock-fault=fail-closed,exposure_normal,ms,30,95.30496,91.40549,98.10368,100.9642,82.58862,101.1743
+skew clock=+3s clock-fault=fail-closed,exposure_partition,ms,30,709.9399,574.1581,805.1064,1065.51,121.7514,1079.028
+skew clock=+5s clock-fault=fail-closed,valid_rejected_normally,%,30,100,100,100,100,100,100
+skew clock=+5s clock-fault=fail-closed,exposure_normal,ms,30,0,0,0,0,0,0
+skew clock=+5s clock-fault=fail-closed,exposure_partition,ms,30,0,0,0,0,0,0
+skew clock=+10s clock-fault=fail-closed,valid_rejected_normally,%,30,100,100,100,100,100,100
+skew clock=+10s clock-fault=fail-closed,exposure_normal,ms,30,0,0,0,0,0,0
+skew clock=+10s clock-fault=fail-closed,exposure_partition,ms,30,0,0,0,0,0,0
+clockstep step=-3s clock-fault=fail-closed,detection,ms,30,228.7641,194.569,257.6841,786.0994,5.237405,822.6838
+clockstep step=-3s clock-fault=fail-closed,exposure,ms,30,0,0,83.9388,95.80904,0,97.2292
+clockstep step=-3s clock-fault=fail-closed,wrongly_accepted,rpc,30,0,0,5,5,0,5
+clockstep step=-3s clock-fault=fail-closed,rejected_valid,rpc,30,589,587,590.5,599.71,559,600
+clockstep step=-3s clock-fault=fail-closed,streams_ended,streams,30,1,1,1,1,1,1
+clockstep step=-3s clock-fault=fail-closed,service_recovery,ms,30,12.34972,7.742204,14.31157,19.42057,0.239193,19.57779
+clockstep step=-3s clock-fault=fail-closed,alarm_end,ms,30,70.50102,56.00918,94.06742,670.0125,4.982841,708.0067
+clockstep step=-3s clock-fault=fail-closed,alarms,alarms,30,1,1,1,1,1,1
+clockstep step=-3s clock-fault=fail-open,detection,ms,30,228.7288,194.5203,257.7474,786.0874,5.246549,822.6765
+clockstep step=-3s clock-fault=fail-open,exposure,ms,30,698.4512,598.2198,896.17,1097.493,188.6068,1099.309
+clockstep step=-3s clock-fault=fail-open,wrongly_accepted,rpc,30,35.5,30,45,55.71,10,56
+clockstep step=-3s clock-fault=fail-open,rejected_valid,rpc,30,0,0,0,0,0,0
+clockstep step=-3s clock-fault=fail-open,streams_ended,streams,30,0,0,0,0,0,0
+clockstep step=-3s clock-fault=fail-open,alarm_end,ms,30,70.49494,56.02855,94.0513,670.0811,4.99841,708.0443
+clockstep step=-3s clock-fault=fail-open,alarms,alarms,30,1,1,1,1,1,1
+clockstep step=-10s clock-fault=fail-closed,detection,ms,30,228.8009,194.5693,257.8055,786.0939,5.254631,822.6722
+clockstep step=-10s clock-fault=fail-closed,exposure,ms,30,0,0,84.43109,97.25813,0,98.2775
+clockstep step=-10s clock-fault=fail-closed,wrongly_accepted,rpc,30,0,0,5,5,0,5
+clockstep step=-10s clock-fault=fail-closed,rejected_valid,rpc,30,590,589,594,603.55,560,605
+clockstep step=-10s clock-fault=fail-closed,streams_ended,streams,30,1,1,1,1,1,1
+clockstep step=-10s clock-fault=fail-closed,service_recovery,ms,30,54.281,40.13289,75.16576,110.7749,19.62804,111.3489
+clockstep step=-10s clock-fault=fail-closed,alarm_end,ms,30,47.83826,32.37242,61.86885,95.83253,6.477347,96.01994
+clockstep step=-10s clock-fault=fail-closed,alarms,alarms,30,1,1,1,1,1,1
+clockstep step=-10s clock-fault=fail-open,detection,ms,30,228.8098,194.5548,257.7152,786.1136,5.242055,822.683
+clockstep step=-10s clock-fault=fail-open,exposure,ms,30,7745.867,7578.227,7862.49,8109.582,7158.839,8124.182
+clockstep step=-10s clock-fault=fail-open,wrongly_accepted,rpc,30,387.5,379,394,406.13,358,407
+clockstep step=-10s clock-fault=fail-open,rejected_valid,rpc,30,2,2,3,5,0,5
+clockstep step=-10s clock-fault=fail-open,streams_ended,streams,30,0,0,0,0,0,0
+clockstep step=-10s clock-fault=fail-open,service_recovery,ms,29,53.6338,46.99788,68.2741,107.0543,23.49188,108.7725
+clockstep step=-10s clock-fault=fail-open,alarm_end,ms,30,42.48593,30.24909,53.40316,95.61354,0.462338,96.0454
+clockstep step=-10s clock-fault=fail-open,alarms,alarms,30,1,1,1,1,1,1

@@ -1,0 +1,635 @@
+2026/12/16 02:25:55 control plane on 127.0.0.2:46187, admin on 127.0.0.1:33995, next epoch 1
+2026/12/16 03:25:30 partition D=1s S=2s fail-closed                              exposure                     889 [764.2, 999.6] ms
+2026/12/16 03:25:30 partition D=1s S=2s fail-closed                              exposure_over_bound          -3111 [-3236, -3000] ms
+2026/12/16 03:25:30 partition D=1s S=2s fail-closed                              wrongly_accepted             45 [38.5, 50.5] rpc
+2026/12/16 03:25:30 partition D=1s S=2s fail-closed                              wrongly_rejected             41.5 [32, 50] rpc
+2026/12/16 03:25:30 partition D=1s S=2s fail-closed                              outage                       830.4 [640.6, 1001] ms
+2026/12/16 03:25:30 partition D=1s S=2s fail-closed                              view_recovery                897.7 [853.4, 911.3] ms
+2026/12/16 03:25:30 partition D=1s S=2s fail-closed                              service_recovery             918.4 [900.7, 925.9] ms
+2026/12/16 03:25:30 partition D=1s S=2s fail-closed                              streams_ended                1 [1, 1] streams
+2026/12/16 03:25:30 partition D=1s S=2s fail-open                                exposure                     1879 [1407, 1895] ms
+2026/12/16 03:25:30 partition D=1s S=2s fail-open                                wrongly_accepted             94 [70.5, 95] rpc
+2026/12/16 03:25:30 partition D=1s S=2s fail-open                                wrongly_rejected             0 [0, 0] rpc
+2026/12/16 03:25:30 partition D=1s S=2s fail-open                                outage                       0 [0, 0] ms
+2026/12/16 03:25:30 partition D=1s S=2s fail-open                                view_recovery                895 [417.1, 910.5] ms
+2026/12/16 03:25:30 partition D=1s S=2s fail-open                                streams_ended                0 [0, 0] streams
+2026/12/16 03:25:30 partition D=1s S=5s fail-closed                              exposure                     1883 [1835, 1898] ms
+2026/12/16 03:25:30 partition D=1s S=5s fail-closed                              exposure_over_bound          -5117 [-5165, -5102] ms
+2026/12/16 03:25:30 partition D=1s S=5s fail-closed                              wrongly_accepted             95 [92.5, 95] rpc
+2026/12/16 03:25:30 partition D=1s S=5s fail-closed                              wrongly_rejected             0 [0, 0] rpc
+2026/12/16 03:25:30 partition D=1s S=5s fail-closed                              outage                       0 [0, 0] ms
+2026/12/16 03:25:30 partition D=1s S=5s fail-closed                              view_recovery                897.7 [852.9, 911.1] ms
+2026/12/16 03:25:30 partition D=1s S=5s fail-closed                              streams_ended                0 [0, 0] streams
+2026/12/16 03:25:30 partition D=1s S=5s fail-open                                exposure                     1883 [1858, 1895] ms
+2026/12/16 03:25:30 partition D=1s S=5s fail-open                                wrongly_accepted             94.5 [93.5, 95] rpc
+2026/12/16 03:25:30 partition D=1s S=5s fail-open                                wrongly_rejected             0 [0, 0] rpc
+2026/12/16 03:25:30 partition D=1s S=5s fail-open                                outage                       0 [0, 0] ms
+2026/12/16 03:25:30 partition D=1s S=5s fail-open                                view_recovery                895.3 [878.5, 910.6] ms
+2026/12/16 03:25:30 partition D=1s S=5s fail-open                                streams_ended                0 [0, 0] streams
+2026/12/16 03:25:30 partition D=1s S=30s fail-closed                             exposure                     1888 [1862, 1895] ms
+2026/12/16 03:25:30 partition D=1s S=30s fail-closed                             exposure_over_bound          -3.011e+04 [-3.014e+04, -3.01e+04] ms
+2026/12/16 03:25:30 partition D=1s S=30s fail-closed                             wrongly_accepted             95 [94, 95] rpc
+2026/12/16 03:25:30 partition D=1s S=30s fail-closed                             wrongly_rejected             0 [0, 0] rpc
+2026/12/16 03:25:30 partition D=1s S=30s fail-closed                             outage                       0 [0, 0] ms
+2026/12/16 03:25:30 partition D=1s S=30s fail-closed                             view_recovery                897.7 [879, 910.8] ms
+2026/12/16 03:25:30 partition D=1s S=30s fail-closed                             streams_ended                0 [0, 0] streams
+2026/12/16 03:25:30 partition D=1s S=30s fail-open                               exposure                     1877 [1407, 1892] ms
+2026/12/16 03:25:30 partition D=1s S=30s fail-open                               wrongly_accepted             94 [70.5, 95] rpc
+2026/12/16 03:25:30 partition D=1s S=30s fail-open                               wrongly_rejected             0 [0, 0] rpc
+2026/12/16 03:25:30 partition D=1s S=30s fail-open                               outage                       0 [0, 0] ms
+2026/12/16 03:25:30 partition D=1s S=30s fail-open                               view_recovery                895 [417.2, 910.3] ms
+2026/12/16 03:25:30 partition D=1s S=30s fail-open                               streams_ended                0 [0, 0] streams
+2026/12/16 03:25:30 partition D=5s S=2s fail-closed                              exposure                     772.5 [560.8, 1109] ms
+2026/12/16 03:25:30 partition D=5s S=2s fail-closed                              exposure_over_bound          -3227 [-3439, -2891] ms
+2026/12/16 03:25:30 partition D=5s S=2s fail-closed                              wrongly_accepted             39.5 [28.5, 56] rpc
+2026/12/16 03:25:30 partition D=5s S=2s fail-closed                              wrongly_rejected             238 [228, 245.5] rpc
+2026/12/16 03:25:30 partition D=5s S=2s fail-closed                              outage                       4760 [4560, 4910] ms
+2026/12/16 03:25:30 partition D=5s S=2s fail-closed                              view_recovery                509.6 [318.1, 713.2] ms
+2026/12/16 03:25:30 partition D=5s S=2s fail-closed                              service_recovery             519.5 [331.6, 730.8] ms
+2026/12/16 03:25:30 partition D=5s S=2s fail-closed                              streams_ended                1 [1, 1] streams
+2026/12/16 03:25:30 partition D=5s S=2s fail-open                                exposure                     5501 [5301, 5691] ms
+2026/12/16 03:25:30 partition D=5s S=2s fail-open                                wrongly_accepted             276 [265.5, 285] rpc
+2026/12/16 03:25:30 partition D=5s S=2s fail-open                                wrongly_rejected             0 [0, 0] rpc
+2026/12/16 03:25:30 partition D=5s S=2s fail-open                                outage                       0 [0, 0] ms
+2026/12/16 03:25:30 partition D=5s S=2s fail-open                                view_recovery                510.6 [316.7, 714] ms
+2026/12/16 03:25:30 partition D=5s S=2s fail-open                                streams_ended                0 [0, 0] streams
+2026/12/16 03:25:30 partition D=5s S=5s fail-closed                              exposure                     3774 [3564, 4120] ms
+2026/12/16 03:25:30 partition D=5s S=5s fail-closed                              exposure_over_bound          -3226 [-3436, -2880] ms
+2026/12/16 03:25:30 partition D=5s S=5s fail-closed                              wrongly_accepted             189 [178.5, 206.5] rpc
+2026/12/16 03:25:30 partition D=5s S=5s fail-closed                              wrongly_rejected             88 [78, 96] rpc
+2026/12/16 03:25:30 partition D=5s S=5s fail-closed                              outage                       1760 [1560, 1920] ms
+2026/12/16 03:25:30 partition D=5s S=5s fail-closed                              view_recovery                511.1 [316.7, 714.6] ms
+2026/12/16 03:25:30 partition D=5s S=5s fail-closed                              service_recovery             526.4 [328.4, 727.6] ms
+2026/12/16 03:25:30 partition D=5s S=5s fail-closed                              streams_ended                1 [1, 1] streams
+2026/12/16 03:25:30 partition D=5s S=5s fail-open                                exposure                     5494 [5306, 5701] ms
+2026/12/16 03:25:30 partition D=5s S=5s fail-open                                wrongly_accepted             275 [266, 285.5] rpc
+2026/12/16 03:25:30 partition D=5s S=5s fail-open                                wrongly_rejected             0 [0, 0] rpc
+2026/12/16 03:25:30 partition D=5s S=5s fail-open                                outage                       0 [0, 0] ms
+2026/12/16 03:25:30 partition D=5s S=5s fail-open                                view_recovery                509 [317.7, 713.7] ms
+2026/12/16 03:25:30 partition D=5s S=5s fail-open                                streams_ended                0 [0, 0] streams
+2026/12/16 03:25:30 partition D=5s S=30s fail-closed                             exposure                     5501 [5304, 5696] ms
+2026/12/16 03:25:30 partition D=5s S=30s fail-closed                             exposure_over_bound          -2.65e+04 [-2.67e+04, -2.63e+04] ms
+2026/12/16 03:25:30 partition D=5s S=30s fail-closed                             wrongly_accepted             275.5 [265.5, 285] rpc
+2026/12/16 03:25:30 partition D=5s S=30s fail-closed                             wrongly_rejected             0 [0, 0] rpc
+2026/12/16 03:25:30 partition D=5s S=30s fail-closed                             outage                       0 [0, 0] ms
+2026/12/16 03:25:30 partition D=5s S=30s fail-closed                             view_recovery                510.1 [317.9, 712.7] ms
+2026/12/16 03:25:30 partition D=5s S=30s fail-closed                             streams_ended                0 [0, 0] streams
+2026/12/16 03:25:30 partition D=5s S=30s fail-open                               exposure                     5491 [5303, 5698] ms
+2026/12/16 03:25:30 partition D=5s S=30s fail-open                               wrongly_accepted             275 [266, 285.5] rpc
+2026/12/16 03:25:30 partition D=5s S=30s fail-open                               wrongly_rejected             0 [0, 0] rpc
+2026/12/16 03:25:30 partition D=5s S=30s fail-open                               outage                       0 [0, 0] ms
+2026/12/16 03:25:30 partition D=5s S=30s fail-open                               view_recovery                509.8 [318.7, 713.4] ms
+2026/12/16 03:25:30 partition D=5s S=30s fail-open                               streams_ended                0 [0, 0] streams
+2026/12/16 03:25:30 partition D=10s S=2s fail-closed                             exposure                     1053 [840.7, 1129] ms
+2026/12/16 03:25:30 partition D=10s S=2s fail-closed                             exposure_over_bound          -2947 [-3159, -2871] ms
+2026/12/16 03:25:30 partition D=10s S=2s fail-closed                             wrongly_accepted             53 [42.5, 57] rpc
+2026/12/16 03:25:30 partition D=10s S=2s fail-closed                             wrongly_rejected             474 [470.5, 490] rpc
+2026/12/16 03:25:30 partition D=10s S=2s fail-closed                             outage                       9480 [9410, 9800] ms
+2026/12/16 03:25:30 partition D=10s S=2s fail-closed                             view_recovery                521 [411.9, 679.5] ms
+2026/12/16 03:25:30 partition D=10s S=2s fail-closed                             service_recovery             530 [420.3, 685.9] ms
+2026/12/16 03:25:30 partition D=10s S=2s fail-closed                             streams_ended                1 [1, 1] streams
+2026/12/16 03:25:31 partition D=10s S=2s fail-open                               exposure                     1.05e+04 [1.04e+04, 1.067e+04] ms
+2026/12/16 03:25:31 partition D=10s S=2s fail-open                               wrongly_accepted             525.5 [520.5, 534] rpc
+2026/12/16 03:25:31 partition D=10s S=2s fail-open                               wrongly_rejected             0 [0, 0] rpc
+2026/12/16 03:25:31 partition D=10s S=2s fail-open                               outage                       0 [0, 0] ms
+2026/12/16 03:25:31 partition D=10s S=2s fail-open                               view_recovery                519.2 [415.4, 678.1] ms
+2026/12/16 03:25:31 partition D=10s S=2s fail-open                               streams_ended                0 [0, 0] streams
+2026/12/16 03:25:31 partition D=10s S=5s fail-closed                             exposure                     4056 [3840, 4134] ms
+2026/12/16 03:25:31 partition D=10s S=5s fail-closed                             exposure_over_bound          -2944 [-3160, -2866] ms
+2026/12/16 03:25:31 partition D=10s S=5s fail-closed                             wrongly_accepted             203.5 [192.5, 207] rpc
+2026/12/16 03:25:31 partition D=10s S=5s fail-closed                             wrongly_rejected             325 [321, 339.5] rpc
+2026/12/16 03:25:31 partition D=10s S=5s fail-closed                             outage                       6500 [6420, 6790] ms
+2026/12/16 03:25:31 partition D=10s S=5s fail-closed                             view_recovery                519.5 [414.9, 680.1] ms
+2026/12/16 03:25:31 partition D=10s S=5s fail-closed                             service_recovery             526.7 [421.1, 693.4] ms
+2026/12/16 03:25:31 partition D=10s S=5s fail-closed                             streams_ended                1 [1, 1] streams
+2026/12/16 03:25:31 partition D=10s S=5s fail-open                               exposure                     1.051e+04 [1.04e+04, 1.067e+04] ms
+2026/12/16 03:25:31 partition D=10s S=5s fail-open                               wrongly_accepted             526 [520.5, 533.5] rpc
+2026/12/16 03:25:31 partition D=10s S=5s fail-open                               wrongly_rejected             0 [0, 0] rpc
+2026/12/16 03:25:31 partition D=10s S=5s fail-open                               outage                       0 [0, 0] ms
+2026/12/16 03:25:31 partition D=10s S=5s fail-open                               view_recovery                519.6 [414.2, 679.9] ms
+2026/12/16 03:25:31 partition D=10s S=5s fail-open                               streams_ended                0 [0, 0] streams
+2026/12/16 03:25:31 partition D=10s S=30s fail-closed                            exposure                     1.051e+04 [1.041e+04, 1.066e+04] ms
+2026/12/16 03:25:31 partition D=10s S=30s fail-closed                            exposure_over_bound          -2.149e+04 [-2.159e+04, -2.134e+04] ms
+2026/12/16 03:25:31 partition D=10s S=30s fail-closed                            wrongly_accepted             526 [520.5, 534] rpc
+2026/12/16 03:25:31 partition D=10s S=30s fail-closed                            wrongly_rejected             0 [0, 0] rpc
+2026/12/16 03:25:31 partition D=10s S=30s fail-closed                            outage                       0 [0, 0] ms
+2026/12/16 03:25:31 partition D=10s S=30s fail-closed                            view_recovery                520.9 [413.3, 680] ms
+2026/12/16 03:25:31 partition D=10s S=30s fail-closed                            streams_ended                0 [0, 0] streams
+2026/12/16 03:25:31 partition D=10s S=30s fail-open                              exposure                     1.051e+04 [1.04e+04, 1.066e+04] ms
+2026/12/16 03:25:31 partition D=10s S=30s fail-open                              wrongly_accepted             526 [521, 533.5] rpc
+2026/12/16 03:25:31 partition D=10s S=30s fail-open                              wrongly_rejected             0 [0, 0] rpc
+2026/12/16 03:25:31 partition D=10s S=30s fail-open                              outage                       0 [0, 0] ms
+2026/12/16 03:25:31 partition D=10s S=30s fail-open                              view_recovery                520.1 [414.2, 679.9] ms
+2026/12/16 03:25:31 partition D=10s S=30s fail-open                              streams_ended                0 [0, 0] streams
+2026/12/16 03:25:31 partition D=30s S=2s fail-closed                             exposure                     1022 [659.9, 1138] ms
+2026/12/16 03:25:31 partition D=30s S=2s fail-closed                             exposure_over_bound          -2978 [-3340, -2862] ms
+2026/12/16 03:25:31 partition D=30s S=2s fail-closed                             wrongly_accepted             51.5 [33.5, 57.5] rpc
+2026/12/16 03:25:31 partition D=30s S=2s fail-closed                             wrongly_rejected             1472 [1463, 1535] rpc
+2026/12/16 03:25:31 partition D=30s S=2s fail-closed                             outage                       2.944e+04 [2.926e+04, 3.07e+04] ms
+2026/12/16 03:25:31 partition D=30s S=2s fail-closed                             view_recovery                504.6 [376.7, 1639] ms
+2026/12/16 03:25:31 partition D=30s S=2s fail-closed                             service_recovery             521.1 [389.6, 1650] ms
+2026/12/16 03:25:31 partition D=30s S=2s fail-closed                             streams_ended                1 [1, 1] streams
+2026/12/16 03:25:31 partition D=30s S=2s fail-open                               exposure                     3.05e+04 [3.036e+04, 3.162e+04] ms
+2026/12/16 03:25:31 partition D=30s S=2s fail-open                               wrongly_accepted             1526 [1518, 1582] rpc
+2026/12/16 03:25:31 partition D=30s S=2s fail-open                               wrongly_rejected             0 [0, 0] rpc
+2026/12/16 03:25:31 partition D=30s S=2s fail-open                               outage                       0 [0, 0] ms
+2026/12/16 03:25:31 partition D=30s S=2s fail-open                               view_recovery                504 [374.2, 1640] ms
+2026/12/16 03:25:31 partition D=30s S=2s fail-open                               streams_ended                0 [0, 0] streams
+2026/12/16 03:25:31 partition D=30s S=5s fail-closed                             exposure                     4026 [3673, 4146] ms
+2026/12/16 03:25:31 partition D=30s S=5s fail-closed                             exposure_over_bound          -2974 [-3327, -2854] ms
+2026/12/16 03:25:31 partition D=30s S=5s fail-closed                             wrongly_accepted             201.5 [184, 208] rpc
+2026/12/16 03:25:31 partition D=30s S=5s fail-closed                             wrongly_rejected             1322 [1313, 1386] rpc
+2026/12/16 03:25:31 partition D=30s S=5s fail-closed                             outage                       2.644e+04 [2.626e+04, 2.772e+04] ms
+2026/12/16 03:25:31 partition D=30s S=5s fail-closed                             view_recovery                506.6 [376.3, 1638] ms
+2026/12/16 03:25:31 partition D=30s S=5s fail-closed                             service_recovery             525.4 [389.9, 1652] ms
+2026/12/16 03:25:31 partition D=30s S=5s fail-closed                             streams_ended                1 [1, 1] streams
+2026/12/16 03:25:31 partition D=30s S=5s fail-open                               exposure                     3.05e+04 [3.036e+04, 3.163e+04] ms
+2026/12/16 03:25:31 partition D=30s S=5s fail-open                               wrongly_accepted             1526 [1518, 1582] rpc
+2026/12/16 03:25:31 partition D=30s S=5s fail-open                               wrongly_rejected             0 [0, 0] rpc
+2026/12/16 03:25:31 partition D=30s S=5s fail-open                               outage                       0 [0, 0] ms
+2026/12/16 03:25:31 partition D=30s S=5s fail-open                               view_recovery                506.9 [376.3, 1642] ms
+2026/12/16 03:25:31 partition D=30s S=5s fail-open                               streams_ended                0 [0, 0] streams
+2026/12/16 03:25:31 partition D=30s S=30s fail-closed                            exposure                     2.902e+04 [2.867e+04, 2.914e+04] ms
+2026/12/16 03:25:31 partition D=30s S=30s fail-closed                            exposure_over_bound          -2976 [-3330, -2862] ms
+2026/12/16 03:25:31 partition D=30s S=30s fail-closed                            wrongly_accepted             1452 [1434, 1458] rpc
+2026/12/16 03:25:31 partition D=30s S=30s fail-closed                            wrongly_rejected             72 [62.99, 135.5] rpc
+2026/12/16 03:25:31 partition D=30s S=30s fail-closed                            outage                       1440 [1260, 2710] ms
+2026/12/16 03:25:31 partition D=30s S=30s fail-closed                            view_recovery                504.4 [374.1, 1641] ms
+2026/12/16 03:25:31 partition D=30s S=30s fail-closed                            service_recovery             511.7 [387.1, 1656] ms
+2026/12/16 03:25:31 partition D=30s S=30s fail-closed                            streams_ended                1 [1, 1] streams
+2026/12/16 03:25:31 partition D=30s S=30s fail-open                              exposure                     3.049e+04 [3.037e+04, 3.163e+04] ms
+2026/12/16 03:25:31 partition D=30s S=30s fail-open                              wrongly_accepted             1525 [1519, 1582] rpc
+2026/12/16 03:25:31 partition D=30s S=30s fail-open                              wrongly_rejected             0 [0, 0] rpc
+2026/12/16 03:25:31 partition D=30s S=30s fail-open                              outage                       0 [0, 0] ms
+2026/12/16 03:25:31 partition D=30s S=30s fail-open                              view_recovery                507.4 [377.1, 1639] ms
+2026/12/16 03:25:31 partition D=30s S=30s fail-open                              streams_ended                0 [0, 0] streams
+2026/12/16 03:25:31 partition D=1m0s S=2s fail-closed                            exposure                     1094 [692.1, 1247] ms
+2026/12/16 03:25:31 partition D=1m0s S=2s fail-closed                            exposure_over_bound          -2906 [-3308, -2753] ms
+2026/12/16 03:25:31 partition D=1m0s S=2s fail-closed                            wrongly_accepted             55 [35, 63] rpc
+2026/12/16 03:25:31 partition D=1m0s S=2s fail-closed                            wrongly_rejected             2971 [2954, 2986] rpc
+2026/12/16 03:25:31 partition D=1m0s S=2s fail-closed                            outage                       5.942e+04 [5.908e+04, 5.971e+04] ms
+2026/12/16 03:25:31 partition D=1m0s S=2s fail-closed                            view_recovery                491.6 [344, 633.4] ms
+2026/12/16 03:25:31 partition D=1m0s S=2s fail-closed                            service_recovery             504.8 [366, 655.2] ms
+2026/12/16 03:25:31 partition D=1m0s S=2s fail-closed                            streams_ended                1 [1, 1] streams
+2026/12/16 03:25:31 partition D=1m0s S=2s fail-open                              exposure                     6.049e+04 [6.033e+04, 6.063e+04] ms
+2026/12/16 03:25:31 partition D=1m0s S=2s fail-open                              wrongly_accepted             3024 [3018, 3032] rpc
+2026/12/16 03:25:31 partition D=1m0s S=2s fail-open                              wrongly_rejected             0 [0, 0] rpc
+2026/12/16 03:25:31 partition D=1m0s S=2s fail-open                              outage                       0 [0, 0] ms
+2026/12/16 03:25:31 partition D=1m0s S=2s fail-open                              view_recovery                491.6 [343.9, 635.9] ms
+2026/12/16 03:25:31 partition D=1m0s S=2s fail-open                              streams_ended                0 [0, 0] streams
+2026/12/16 03:25:31 partition D=1m0s S=5s fail-closed                            exposure                     4090 [3700, 4246] ms
+2026/12/16 03:25:31 partition D=1m0s S=5s fail-closed                            exposure_over_bound          -2910 [-3300, -2754] ms
+2026/12/16 03:25:31 partition D=1m0s S=5s fail-closed                            wrongly_accepted             205 [185.5, 213] rpc
+2026/12/16 03:25:31 partition D=1m0s S=5s fail-closed                            wrongly_rejected             2820 [2804, 2836] rpc
+2026/12/16 03:25:31 partition D=1m0s S=5s fail-closed                            outage                       5.641e+04 [5.609e+04, 5.671e+04] ms
+2026/12/16 03:25:31 partition D=1m0s S=5s fail-closed                            view_recovery                492.4 [341.9, 636.4] ms
+2026/12/16 03:25:31 partition D=1m0s S=5s fail-closed                            service_recovery             508.2 [359.8, 646.8] ms
+2026/12/16 03:25:31 partition D=1m0s S=5s fail-closed                            streams_ended                1 [1, 1] streams
+2026/12/16 03:25:31 partition D=1m0s S=5s fail-open                              exposure                     6.048e+04 [6.033e+04, 6.062e+04] ms
+2026/12/16 03:25:31 partition D=1m0s S=5s fail-open                              wrongly_accepted             3024 [3017, 3032] rpc
+2026/12/16 03:25:31 partition D=1m0s S=5s fail-open                              wrongly_rejected             0 [0, 0] rpc
+2026/12/16 03:25:31 partition D=1m0s S=5s fail-open                              outage                       0 [0, 0] ms
+2026/12/16 03:25:31 partition D=1m0s S=5s fail-open                              view_recovery                495.9 [343.2, 634.2] ms
+2026/12/16 03:25:31 partition D=1m0s S=5s fail-open                              streams_ended                0 [0, 0] streams
+2026/12/16 03:25:31 partition D=1m0s S=30s fail-closed                           exposure                     2.909e+04 [2.87e+04, 2.924e+04] ms
+2026/12/16 03:25:31 partition D=1m0s S=30s fail-closed                           exposure_over_bound          -2908 [-3299, -2758] ms
+2026/12/16 03:25:31 partition D=1m0s S=30s fail-closed                           wrongly_accepted             1456 [1436, 1462] rpc
+2026/12/16 03:25:31 partition D=1m0s S=30s fail-closed                           wrongly_rejected             1570 [1554, 1584] rpc
+2026/12/16 03:25:31 partition D=1m0s S=30s fail-closed                           outage                       3.141e+04 [3.108e+04, 3.169e+04] ms
+2026/12/16 03:25:31 partition D=1m0s S=30s fail-closed                           view_recovery                493.7 [340.7, 634.5] ms
+2026/12/16 03:25:31 partition D=1m0s S=30s fail-closed                           service_recovery             504.7 [356.1, 651.3] ms
+2026/12/16 03:25:31 partition D=1m0s S=30s fail-closed                           streams_ended                1 [1, 1] streams
+2026/12/16 03:25:31 partition D=1m0s S=30s fail-open                             exposure                     6.048e+04 [6.033e+04, 6.062e+04] ms
+2026/12/16 03:25:31 partition D=1m0s S=30s fail-open                             wrongly_accepted             3024 [3016, 3032] rpc
+2026/12/16 03:25:31 partition D=1m0s S=30s fail-open                             wrongly_rejected             0 [0, 0] rpc
+2026/12/16 03:25:31 partition D=1m0s S=30s fail-open                             outage                       0 [0, 0] ms
+2026/12/16 03:25:31 partition D=1m0s S=30s fail-open                             view_recovery                494.7 [341.8, 636.5] ms
+2026/12/16 03:25:31 partition D=1m0s S=30s fail-open                             streams_ended                0 [0, 0] streams
+2026/12/16 03:25:31 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 1
+2026/12/16 03:25:33 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 3
+2026/12/16 03:25:35 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 5
+2026/12/16 03:25:37 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 7
+2026/12/16 03:25:40 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 10
+2026/12/16 03:25:42 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 13
+2026/12/16 03:25:45 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 16
+2026/12/16 03:25:47 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 18
+2026/12/16 03:25:49 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 20
+2026/12/16 03:25:51 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 23
+2026/12/16 03:25:54 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 26
+2026/12/16 03:25:56 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 28
+2026/12/16 03:25:58 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 30
+2026/12/16 03:25:59 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 32
+2026/12/16 03:26:01 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 34
+2026/12/16 03:26:03 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 36
+2026/12/16 03:26:05 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 38
+2026/12/16 03:26:06 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 40
+2026/12/16 03:26:08 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 42
+2026/12/16 03:26:10 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 44
+2026/12/16 03:26:12 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 47
+2026/12/16 03:26:14 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 49
+2026/12/16 03:26:16 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 51
+2026/12/16 03:26:18 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 53
+2026/12/16 03:26:20 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 56
+2026/12/16 03:26:22 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 59
+2026/12/16 03:26:25 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 62
+2026/12/16 03:26:27 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 64
+2026/12/16 03:26:29 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 66
+2026/12/16 03:26:31 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 68
+2026/12/16 03:26:33 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 70
+2026/12/16 03:26:37 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 72
+2026/12/16 03:26:41 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 75
+2026/12/16 03:26:46 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 78
+2026/12/16 03:26:51 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 81
+2026/12/16 03:26:56 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 84
+2026/12/16 03:27:01 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 87
+2026/12/16 03:27:05 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 90
+2026/12/16 03:27:09 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 93
+2026/12/16 03:27:14 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 96
+2026/12/16 03:27:18 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 99
+2026/12/16 03:27:22 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 102
+2026/12/16 03:27:27 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 105
+2026/12/16 03:27:31 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 108
+2026/12/16 03:27:36 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 111
+2026/12/16 03:27:41 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 114
+2026/12/16 03:27:45 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 117
+2026/12/16 03:27:50 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 120
+2026/12/16 03:27:54 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 123
+2026/12/16 03:27:59 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 126
+2026/12/16 03:28:04 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 129
+2026/12/16 03:28:09 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 132
+2026/12/16 03:28:13 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 135
+2026/12/16 03:28:18 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 138
+2026/12/16 03:28:22 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 141
+2026/12/16 03:28:27 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 144
+2026/12/16 03:28:31 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 147
+2026/12/16 03:28:36 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 150
+2026/12/16 03:28:40 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 153
+2026/12/16 03:28:45 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 156
+2026/12/16 03:28:50 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 159
+2026/12/16 03:29:02 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 162
+2026/12/16 03:29:14 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 165
+2026/12/16 03:29:26 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 168
+2026/12/16 03:29:39 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 171
+2026/12/16 03:29:51 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 174
+2026/12/16 03:30:03 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 177
+2026/12/16 03:30:15 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 180
+2026/12/16 03:30:28 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 183
+2026/12/16 03:30:41 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 186
+2026/12/16 03:30:54 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 189
+2026/12/16 03:31:07 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 192
+2026/12/16 03:31:19 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 195
+2026/12/16 03:31:31 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 198
+2026/12/16 03:31:44 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 201
+2026/12/16 03:31:57 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 204
+2026/12/16 03:32:10 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 207
+2026/12/16 03:32:22 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 210
+2026/12/16 03:32:34 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 213
+2026/12/16 03:32:46 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 216
+2026/12/16 03:32:59 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 219
+2026/12/16 03:33:11 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 222
+2026/12/16 03:33:23 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 225
+2026/12/16 03:33:36 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 228
+2026/12/16 03:33:49 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 231
+2026/12/16 03:34:01 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 234
+2026/12/16 03:34:14 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 237
+2026/12/16 03:34:26 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 240
+2026/12/16 03:34:39 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 243
+2026/12/16 03:34:51 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 246
+2026/12/16 03:35:04 control plane on 127.0.0.1:44963, admin on 127.0.0.1:44891, next epoch 249
+2026/12/16 03:35:05 restart down=0s                                              start                        4.687 [4.559, 4.92] ms
+2026/12/16 03:35:05 restart down=0s                                              view_recovery                105.2 [105, 105.5] ms
+2026/12/16 03:35:05 restart down=0s                                              exposure                     95.33 [92.19, 99.38] ms
+2026/12/16 03:35:05 restart down=0s                                              wrongly_rejected             0 [0, 0] rpc
+2026/12/16 03:35:05 restart down=0s                                              outage                       0 [0, 0] ms
+2026/12/16 03:35:05 restart down=2s                                              start                        5.969 [5.64, 6.075] ms
+2026/12/16 03:35:05 restart down=2s                                              view_recovery                559.9 [559.4, 560.3] ms
+2026/12/16 03:35:05 restart down=2s                                              exposure                     2551 [2548, 2554] ms
+2026/12/16 03:35:05 restart down=2s                                              wrongly_rejected             0 [0, 0] rpc
+2026/12/16 03:35:05 restart down=2s                                              outage                       0 [0, 0] ms
+2026/12/16 03:35:05 restart down=10s                                             start                        6.975 [6.843, 7.216] ms
+2026/12/16 03:35:05 restart down=10s                                             view_recovery                568.9 [568.3, 569.4] ms
+2026/12/16 03:35:05 restart down=10s                                             exposure                     4175 [3989, 4595] ms
+2026/12/16 03:35:05 restart down=10s                                             wrongly_rejected             319 [299, 329] rpc
+2026/12/16 03:35:05 restart down=10s                                             outage                       6380 [5980, 6580] ms
+2026/12/16 03:35:05 control plane on 127.0.0.2:46647, admin on 127.0.0.1:35271, next epoch 1
+2026/12/16 03:35:06 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=1 behind_at_least=2.597151705s skew=2s rejecting=true
+2026/12/16 03:35:06 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=1 behind_at_least=2.597151699s skew=2s rejecting=false
+2026/12/16 03:35:06 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=1 behind_at_least=9.596934617s skew=2s rejecting=false
+2026/12/16 03:35:06 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=1 behind_at_least=9.596848479s skew=2s rejecting=true
+2026/12/16 03:35:06 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=1 behind_at_least=4.596858709s skew=2s rejecting=false
+2026/12/16 03:35:06 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=1 behind_at_least=4.596538025s skew=2s rejecting=true
+2026/12/16 04:00:51 skew clock=-10s clock-fault=fail-closed                      valid_rejected_normally      100 [100, 100] %
+2026/12/16 04:00:51 skew clock=-10s clock-fault=fail-closed                      exposure_normal              0 [0, 0] ms
+2026/12/16 04:00:51 skew clock=-10s clock-fault=fail-closed                      exposure_partition           0 [0, 0] ms
+2026/12/16 04:00:51 skew clock=-10s clock-fault=fail-open                        valid_rejected_normally      0 [0, 0] %
+2026/12/16 04:00:51 skew clock=-10s clock-fault=fail-open                        exposure_normal              7752 [7533, 7823] ms
+2026/12/16 04:00:51 skew clock=-10s clock-fault=fail-open                        exposure_partition           1.371e+04 [1.357e+04, 1.38e+04] ms
+2026/12/16 04:00:51 skew clock=-5s clock-fault=fail-closed                       valid_rejected_normally      100 [100, 100] %
+2026/12/16 04:00:51 skew clock=-5s clock-fault=fail-closed                       exposure_normal              0 [0, 0] ms
+2026/12/16 04:00:51 skew clock=-5s clock-fault=fail-closed                       exposure_partition           0 [0, 0] ms
+2026/12/16 04:00:51 skew clock=-5s clock-fault=fail-open                         valid_rejected_normally      0 [0, 0] %
+2026/12/16 04:00:51 skew clock=-5s clock-fault=fail-open                         exposure_normal              2743 [2531, 2837] ms
+2026/12/16 04:00:51 skew clock=-5s clock-fault=fail-open                         exposure_partition           8712 [8576, 8801] ms
+2026/12/16 04:00:51 skew clock=-3s clock-fault=fail-closed                       valid_rejected_normally      100 [100, 100] %
+2026/12/16 04:00:51 skew clock=-3s clock-fault=fail-closed                       exposure_normal              0 [0, 0] ms
+2026/12/16 04:00:51 skew clock=-3s clock-fault=fail-closed                       exposure_partition           0 [0, 0] ms
+2026/12/16 04:00:51 skew clock=-3s clock-fault=fail-open                         valid_rejected_normally      0 [0, 0] %
+2026/12/16 04:00:51 skew clock=-3s clock-fault=fail-open                         exposure_normal              745.4 [509.5, 886.9] ms
+2026/12/16 04:00:51 skew clock=-3s clock-fault=fail-open                         exposure_partition           6709 [6569, 6799] ms
+2026/12/16 04:00:51 skew clock=-2s clock-fault=fail-closed                       valid_rejected_normally      0 [0, 0] %
+2026/12/16 04:00:51 skew clock=-2s clock-fault=fail-closed                       exposure_normal              89.8 [88.62, 92.04] ms
+2026/12/16 04:00:51 skew clock=-2s clock-fault=fail-closed                       exposure_partition           5715 [5577, 5796] ms
+2026/12/16 04:00:51 skew clock=-1s clock-fault=fail-closed                       valid_rejected_normally      0 [0, 0] %
+2026/12/16 04:00:51 skew clock=-1s clock-fault=fail-closed                       exposure_normal              91.87 [88.49, 94.88] ms
+2026/12/16 04:00:51 skew clock=-1s clock-fault=fail-closed                       exposure_partition           4711 [4570, 4800] ms
+2026/12/16 04:00:51 skew clock=+0s clock-fault=fail-closed                       valid_rejected_normally      0 [0, 0] %
+2026/12/16 04:00:51 skew clock=+0s clock-fault=fail-closed                       exposure_normal              90.99 [88.69, 94.81] ms
+2026/12/16 04:00:51 skew clock=+0s clock-fault=fail-closed                       exposure_partition           3701 [3566, 3800] ms
+2026/12/16 04:00:51 skew clock=+1s clock-fault=fail-closed                       valid_rejected_normally      0 [0, 0] %
+2026/12/16 04:00:51 skew clock=+1s clock-fault=fail-closed                       exposure_normal              92.82 [89.3, 95.5] ms
+2026/12/16 04:00:51 skew clock=+1s clock-fault=fail-closed                       exposure_partition           2710 [2568, 2803] ms
+2026/12/16 04:00:51 skew clock=+2s clock-fault=fail-closed                       valid_rejected_normally      0 [0, 0] %
+2026/12/16 04:00:51 skew clock=+2s clock-fault=fail-closed                       exposure_normal              92.09 [87.68, 95.58] ms
+2026/12/16 04:00:51 skew clock=+2s clock-fault=fail-closed                       exposure_partition           1713 [1565, 1801] ms
+2026/12/16 04:00:51 skew clock=+3s clock-fault=fail-closed                       valid_rejected_normally      0 [0, 0] %
+2026/12/16 04:00:51 skew clock=+3s clock-fault=fail-closed                       exposure_normal              95.3 [91.41, 98.1] ms
+2026/12/16 04:00:51 skew clock=+3s clock-fault=fail-closed                       exposure_partition           709.9 [574.2, 805.1] ms
+2026/12/16 04:00:51 skew clock=+5s clock-fault=fail-closed                       valid_rejected_normally      100 [100, 100] %
+2026/12/16 04:00:51 skew clock=+5s clock-fault=fail-closed                       exposure_normal              0 [0, 0] ms
+2026/12/16 04:00:51 skew clock=+5s clock-fault=fail-closed                       exposure_partition           0 [0, 0] ms
+2026/12/16 04:00:51 skew clock=+10s clock-fault=fail-closed                      valid_rejected_normally      100 [100, 100] %
+2026/12/16 04:00:51 skew clock=+10s clock-fault=fail-closed                      exposure_normal              0 [0, 0] ms
+2026/12/16 04:00:51 skew clock=+10s clock-fault=fail-closed                      exposure_partition           0 [0, 0] ms
+2026/12/16 04:00:51 control plane on 127.0.0.1:46201, admin on 127.0.0.1:37439, next epoch 1
+2026/12/16 04:01:09 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=18 behind_at_least=2.06927615s skew=2s rejecting=true
+2026/12/16 04:01:09 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=18 behind_at_least=9.069232151s skew=2s rejecting=true
+2026/12/16 04:01:09 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=18 behind_at_least=2.069255685s skew=2s rejecting=false
+2026/12/16 04:01:09 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=18 behind_at_least=9.069255875s skew=2s rejecting=false
+2026/12/16 04:01:21 INFO qsrm: clock alarm ended epoch=23
+2026/12/16 04:01:21 INFO qsrm: clock alarm ended epoch=23
+2026/12/16 04:01:21 INFO qsrm: clock alarm ended epoch=30
+2026/12/16 04:01:21 INFO qsrm: clock alarm ended epoch=30
+2026/12/16 04:01:25 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=34 behind_at_least=2.751951804s skew=2s rejecting=false
+2026/12/16 04:01:25 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=34 behind_at_least=9.751920069s skew=2s rejecting=true
+2026/12/16 04:01:25 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=34 behind_at_least=9.751924957s skew=2s rejecting=false
+2026/12/16 04:01:25 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=34 behind_at_least=2.751917588s skew=2s rejecting=true
+2026/12/16 04:01:37 INFO qsrm: clock alarm ended epoch=40
+2026/12/16 04:01:37 INFO qsrm: clock alarm ended epoch=40
+2026/12/16 04:01:37 INFO qsrm: clock alarm ended epoch=47
+2026/12/16 04:01:37 INFO qsrm: clock alarm ended epoch=47
+2026/12/16 04:01:40 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=50 behind_at_least=9.881727512s skew=2s rejecting=false
+2026/12/16 04:01:40 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=50 behind_at_least=2.881727081s skew=2s rejecting=false
+2026/12/16 04:01:40 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=50 behind_at_least=9.881726966s skew=2s rejecting=true
+2026/12/16 04:01:40 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=50 behind_at_least=2.881727169s skew=2s rejecting=true
+2026/12/16 04:01:52 INFO qsrm: clock alarm ended epoch=54
+2026/12/16 04:01:52 INFO qsrm: clock alarm ended epoch=54
+2026/12/16 04:01:52 INFO qsrm: clock alarm ended epoch=61
+2026/12/16 04:01:52 INFO qsrm: clock alarm ended epoch=61
+2026/12/16 04:01:55 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=65 behind_at_least=2.868730861s skew=2s rejecting=true
+2026/12/16 04:01:55 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=65 behind_at_least=9.868687196s skew=2s rejecting=false
+2026/12/16 04:01:55 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=65 behind_at_least=9.868683133s skew=2s rejecting=true
+2026/12/16 04:01:55 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=65 behind_at_least=2.86869942s skew=2s rejecting=false
+2026/12/16 04:02:06 INFO qsrm: clock alarm ended epoch=70
+2026/12/16 04:02:06 INFO qsrm: clock alarm ended epoch=70
+2026/12/16 04:02:06 INFO qsrm: clock alarm ended epoch=77
+2026/12/16 04:02:06 INFO qsrm: clock alarm ended epoch=77
+2026/12/16 04:02:10 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=81 behind_at_least=9.465649793s skew=2s rejecting=false
+2026/12/16 04:02:10 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=81 behind_at_least=2.466031201s skew=2s rejecting=true
+2026/12/16 04:02:10 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=81 behind_at_least=2.465440242s skew=2s rejecting=false
+2026/12/16 04:02:10 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=81 behind_at_least=9.465647676s skew=2s rejecting=true
+2026/12/16 04:02:22 INFO qsrm: clock alarm ended epoch=92
+2026/12/16 04:02:22 INFO qsrm: clock alarm ended epoch=92
+2026/12/16 04:02:22 INFO qsrm: clock alarm ended epoch=86
+2026/12/16 04:02:22 INFO qsrm: clock alarm ended epoch=86
+2026/12/16 04:02:25 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=96 behind_at_least=9.732424001s skew=2s rejecting=false
+2026/12/16 04:02:25 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=96 behind_at_least=2.732418815s skew=2s rejecting=false
+2026/12/16 04:02:25 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=96 behind_at_least=9.732410287s skew=2s rejecting=true
+2026/12/16 04:02:25 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=96 behind_at_least=2.73237776s skew=2s rejecting=true
+2026/12/16 04:02:37 INFO qsrm: clock alarm ended epoch=100
+2026/12/16 04:02:37 INFO qsrm: clock alarm ended epoch=100
+2026/12/16 04:02:37 INFO qsrm: clock alarm ended epoch=107
+2026/12/16 04:02:37 INFO qsrm: clock alarm ended epoch=107
+2026/12/16 04:02:40 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=112 behind_at_least=9.391212495s skew=2s rejecting=false
+2026/12/16 04:02:40 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=112 behind_at_least=2.391191545s skew=2s rejecting=false
+2026/12/16 04:02:40 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=112 behind_at_least=9.391178766s skew=2s rejecting=true
+2026/12/16 04:02:40 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=112 behind_at_least=2.391179105s skew=2s rejecting=true
+2026/12/16 04:02:52 INFO qsrm: clock alarm ended epoch=117
+2026/12/16 04:02:52 INFO qsrm: clock alarm ended epoch=117
+2026/12/16 04:02:52 INFO qsrm: clock alarm ended epoch=124
+2026/12/16 04:02:52 INFO qsrm: clock alarm ended epoch=124
+2026/12/16 04:02:56 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=128 behind_at_least=9.360046798s skew=2s rejecting=true
+2026/12/16 04:02:56 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=128 behind_at_least=2.360061971s skew=2s rejecting=false
+2026/12/16 04:02:56 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=128 behind_at_least=9.360046238s skew=2s rejecting=false
+2026/12/16 04:02:56 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=128 behind_at_least=2.36006852s skew=2s rejecting=true
+2026/12/16 04:03:07 INFO qsrm: clock alarm ended epoch=132
+2026/12/16 04:03:07 INFO qsrm: clock alarm ended epoch=132
+2026/12/16 04:03:07 INFO qsrm: clock alarm ended epoch=139
+2026/12/16 04:03:07 INFO qsrm: clock alarm ended epoch=139
+2026/12/16 04:03:11 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=143 behind_at_least=9.828781824s skew=2s rejecting=false
+2026/12/16 04:03:11 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=143 behind_at_least=2.828817407s skew=2s rejecting=true
+2026/12/16 04:03:11 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=143 behind_at_least=2.828781051s skew=2s rejecting=false
+2026/12/16 04:03:11 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=143 behind_at_least=9.82875463s skew=2s rejecting=true
+2026/12/16 04:03:23 INFO qsrm: clock alarm ended epoch=147
+2026/12/16 04:03:23 INFO qsrm: clock alarm ended epoch=147
+2026/12/16 04:03:23 INFO qsrm: clock alarm ended epoch=154
+2026/12/16 04:03:23 INFO qsrm: clock alarm ended epoch=154
+2026/12/16 04:03:26 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=158 behind_at_least=9.815487049s skew=2s rejecting=false
+2026/12/16 04:03:26 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=158 behind_at_least=2.815481681s skew=2s rejecting=false
+2026/12/16 04:03:26 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=158 behind_at_least=2.815481704s skew=2s rejecting=true
+2026/12/16 04:03:26 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=158 behind_at_least=9.81547724s skew=2s rejecting=true
+2026/12/16 04:03:37 INFO qsrm: clock alarm ended epoch=170
+2026/12/16 04:03:37 INFO qsrm: clock alarm ended epoch=170
+2026/12/16 04:03:37 INFO qsrm: clock alarm ended epoch=163
+2026/12/16 04:03:37 INFO qsrm: clock alarm ended epoch=163
+2026/12/16 04:03:40 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=173 behind_at_least=9.235806014s skew=2s rejecting=false
+2026/12/16 04:03:40 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=173 behind_at_least=2.235821756s skew=2s rejecting=false
+2026/12/16 04:03:40 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=173 behind_at_least=2.235809172s skew=2s rejecting=true
+2026/12/16 04:03:40 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=173 behind_at_least=9.235782219s skew=2s rejecting=true
+2026/12/16 04:03:52 INFO qsrm: clock alarm ended epoch=178
+2026/12/16 04:03:52 INFO qsrm: clock alarm ended epoch=178
+2026/12/16 04:03:52 INFO qsrm: clock alarm ended epoch=185
+2026/12/16 04:03:52 INFO qsrm: clock alarm ended epoch=185
+2026/12/16 04:03:55 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=189 behind_at_least=2.01154256s skew=2s rejecting=false
+2026/12/16 04:03:55 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=189 behind_at_least=9.011519238s skew=2s rejecting=false
+2026/12/16 04:03:55 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=189 behind_at_least=2.011512036s skew=2s rejecting=true
+2026/12/16 04:03:55 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=189 behind_at_least=9.011508646s skew=2s rejecting=true
+2026/12/16 04:04:07 INFO qsrm: clock alarm ended epoch=194
+2026/12/16 04:04:07 INFO qsrm: clock alarm ended epoch=194
+2026/12/16 04:04:08 INFO qsrm: clock alarm ended epoch=201
+2026/12/16 04:04:08 INFO qsrm: clock alarm ended epoch=201
+2026/12/16 04:04:10 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=204 behind_at_least=2.16281062s skew=2s rejecting=false
+2026/12/16 04:04:10 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=204 behind_at_least=2.162769747s skew=2s rejecting=true
+2026/12/16 04:04:10 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=204 behind_at_least=9.162782738s skew=2s rejecting=true
+2026/12/16 04:04:10 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=204 behind_at_least=9.162722435s skew=2s rejecting=false
+2026/12/16 04:04:22 INFO qsrm: clock alarm ended epoch=209
+2026/12/16 04:04:22 INFO qsrm: clock alarm ended epoch=209
+2026/12/16 04:04:22 INFO qsrm: clock alarm ended epoch=216
+2026/12/16 04:04:22 INFO qsrm: clock alarm ended epoch=216
+2026/12/16 04:04:25 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=219 behind_at_least=2.71783754s skew=2s rejecting=false
+2026/12/16 04:04:25 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=219 behind_at_least=2.717810891s skew=2s rejecting=true
+2026/12/16 04:04:25 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=219 behind_at_least=9.7177868s skew=2s rejecting=false
+2026/12/16 04:04:25 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=219 behind_at_least=9.71778293s skew=2s rejecting=true
+2026/12/16 04:04:37 INFO qsrm: clock alarm ended epoch=223
+2026/12/16 04:04:37 INFO qsrm: clock alarm ended epoch=223
+2026/12/16 04:04:37 INFO qsrm: clock alarm ended epoch=231
+2026/12/16 04:04:37 INFO qsrm: clock alarm ended epoch=231
+2026/12/16 04:04:40 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=234 behind_at_least=2.699438012s skew=2s rejecting=false
+2026/12/16 04:04:40 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=234 behind_at_least=9.699448947s skew=2s rejecting=true
+2026/12/16 04:04:40 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=234 behind_at_least=9.69941838s skew=2s rejecting=false
+2026/12/16 04:04:40 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=234 behind_at_least=2.699436226s skew=2s rejecting=true
+2026/12/16 04:04:51 INFO qsrm: clock alarm ended epoch=246
+2026/12/16 04:04:51 INFO qsrm: clock alarm ended epoch=246
+2026/12/16 04:04:51 INFO qsrm: clock alarm ended epoch=239
+2026/12/16 04:04:51 INFO qsrm: clock alarm ended epoch=239
+2026/12/16 04:04:54 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=249 behind_at_least=9.420915202s skew=2s rejecting=false
+2026/12/16 04:04:54 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=249 behind_at_least=2.42088644s skew=2s rejecting=false
+2026/12/16 04:04:54 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=249 behind_at_least=2.420889028s skew=2s rejecting=true
+2026/12/16 04:04:54 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=249 behind_at_least=9.420888884s skew=2s rejecting=true
+2026/12/16 04:05:06 INFO qsrm: clock alarm ended epoch=254
+2026/12/16 04:05:06 INFO qsrm: clock alarm ended epoch=254
+2026/12/16 04:05:06 INFO qsrm: clock alarm ended epoch=261
+2026/12/16 04:05:06 INFO qsrm: clock alarm ended epoch=261
+2026/12/16 04:05:09 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=264 behind_at_least=9.488743015s skew=2s rejecting=false
+2026/12/16 04:05:09 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=264 behind_at_least=2.488734734s skew=2s rejecting=false
+2026/12/16 04:05:09 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=264 behind_at_least=2.488743251s skew=2s rejecting=true
+2026/12/16 04:05:09 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=264 behind_at_least=9.48874616s skew=2s rejecting=true
+2026/12/16 04:05:21 INFO qsrm: clock alarm ended epoch=269
+2026/12/16 04:05:21 INFO qsrm: clock alarm ended epoch=276
+2026/12/16 04:05:21 INFO qsrm: clock alarm ended epoch=276
+2026/12/16 04:05:21 INFO qsrm: clock alarm ended epoch=269
+2026/12/16 04:05:25 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=280 behind_at_least=9.909941201s skew=2s rejecting=false
+2026/12/16 04:05:25 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=280 behind_at_least=2.909950975s skew=2s rejecting=false
+2026/12/16 04:05:25 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=280 behind_at_least=2.909920005s skew=2s rejecting=true
+2026/12/16 04:05:25 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=280 behind_at_least=9.909920899s skew=2s rejecting=true
+2026/12/16 04:05:36 INFO qsrm: clock alarm ended epoch=284
+2026/12/16 04:05:36 INFO qsrm: clock alarm ended epoch=284
+2026/12/16 04:05:36 INFO qsrm: clock alarm ended epoch=291
+2026/12/16 04:05:36 INFO qsrm: clock alarm ended epoch=291
+2026/12/16 04:05:40 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=295 behind_at_least=2.893007453s skew=2s rejecting=false
+2026/12/16 04:05:40 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=295 behind_at_least=9.892997757s skew=2s rejecting=true
+2026/12/16 04:05:40 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=295 behind_at_least=2.892981744s skew=2s rejecting=true
+2026/12/16 04:05:40 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=295 behind_at_least=9.892966459s skew=2s rejecting=false
+2026/12/16 04:05:52 INFO qsrm: clock alarm ended epoch=300
+2026/12/16 04:05:52 INFO qsrm: clock alarm ended epoch=300
+2026/12/16 04:05:52 INFO qsrm: clock alarm ended epoch=307
+2026/12/16 04:05:52 INFO qsrm: clock alarm ended epoch=307
+2026/12/16 04:05:55 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=311 behind_at_least=2.405981286s skew=2s rejecting=false
+2026/12/16 04:05:55 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=311 behind_at_least=2.405938445s skew=2s rejecting=true
+2026/12/16 04:05:55 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=311 behind_at_least=9.405938018s skew=2s rejecting=true
+2026/12/16 04:05:55 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=311 behind_at_least=9.405954173s skew=2s rejecting=false
+2026/12/16 04:06:07 INFO qsrm: clock alarm ended epoch=316
+2026/12/16 04:06:07 INFO qsrm: clock alarm ended epoch=316
+2026/12/16 04:06:07 INFO qsrm: clock alarm ended epoch=323
+2026/12/16 04:06:07 INFO qsrm: clock alarm ended epoch=323
+2026/12/16 04:06:10 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=326 behind_at_least=2.389292698s skew=2s rejecting=false
+2026/12/16 04:06:10 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=326 behind_at_least=2.389291039s skew=2s rejecting=true
+2026/12/16 04:06:10 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=326 behind_at_least=9.389279081s skew=2s rejecting=true
+2026/12/16 04:06:10 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=326 behind_at_least=9.389282181s skew=2s rejecting=false
+2026/12/16 04:06:22 INFO qsrm: clock alarm ended epoch=331
+2026/12/16 04:06:22 INFO qsrm: clock alarm ended epoch=331
+2026/12/16 04:06:22 INFO qsrm: clock alarm ended epoch=338
+2026/12/16 04:06:22 INFO qsrm: clock alarm ended epoch=338
+2026/12/16 04:06:25 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=341 behind_at_least=2.81232225s skew=2s rejecting=false
+2026/12/16 04:06:25 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=341 behind_at_least=2.812293373s skew=2s rejecting=true
+2026/12/16 04:06:25 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=341 behind_at_least=9.812282905s skew=2s rejecting=true
+2026/12/16 04:06:25 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=341 behind_at_least=9.812282918s skew=2s rejecting=false
+2026/12/16 04:06:37 INFO qsrm: clock alarm ended epoch=352
+2026/12/16 04:06:37 INFO qsrm: clock alarm ended epoch=352
+2026/12/16 04:06:37 INFO qsrm: clock alarm ended epoch=345
+2026/12/16 04:06:37 INFO qsrm: clock alarm ended epoch=345
+2026/12/16 04:06:40 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=356 behind_at_least=9.799886743s skew=2s rejecting=false
+2026/12/16 04:06:40 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=356 behind_at_least=2.799911021s skew=2s rejecting=true
+2026/12/16 04:06:40 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=356 behind_at_least=9.799877893s skew=2s rejecting=true
+2026/12/16 04:06:40 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=356 behind_at_least=2.799883473s skew=2s rejecting=false
+2026/12/16 04:06:51 INFO qsrm: clock alarm ended epoch=361
+2026/12/16 04:06:52 INFO qsrm: clock alarm ended epoch=361
+2026/12/16 04:06:52 INFO qsrm: clock alarm ended epoch=368
+2026/12/16 04:06:52 INFO qsrm: clock alarm ended epoch=368
+2026/12/16 04:06:54 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=371 behind_at_least=2.320023526s skew=2s rejecting=false
+2026/12/16 04:06:54 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=371 behind_at_least=9.320023189s skew=2s rejecting=true
+2026/12/16 04:06:54 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=371 behind_at_least=2.320039195s skew=2s rejecting=true
+2026/12/16 04:06:54 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=371 behind_at_least=9.320025703s skew=2s rejecting=false
+2026/12/16 04:07:06 INFO qsrm: clock alarm ended epoch=383
+2026/12/16 04:07:06 INFO qsrm: clock alarm ended epoch=383
+2026/12/16 04:07:06 INFO qsrm: clock alarm ended epoch=376
+2026/12/16 04:07:06 INFO qsrm: clock alarm ended epoch=376
+2026/12/16 04:07:10 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=387 behind_at_least=9.69373314s skew=2s rejecting=true
+2026/12/16 04:07:10 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=387 behind_at_least=2.693725189s skew=2s rejecting=false
+2026/12/16 04:07:10 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=387 behind_at_least=9.693739609s skew=2s rejecting=false
+2026/12/16 04:07:10 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=387 behind_at_least=2.693743896s skew=2s rejecting=true
+2026/12/16 04:07:22 INFO qsrm: clock alarm ended epoch=393
+2026/12/16 04:07:22 INFO qsrm: clock alarm ended epoch=393
+2026/12/16 04:07:22 INFO qsrm: clock alarm ended epoch=400
+2026/12/16 04:07:22 INFO qsrm: clock alarm ended epoch=400
+2026/12/16 04:07:25 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=403 behind_at_least=9.551558254s skew=2s rejecting=false
+2026/12/16 04:07:25 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=403 behind_at_least=2.551550243s skew=2s rejecting=true
+2026/12/16 04:07:25 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=403 behind_at_least=2.551549109s skew=2s rejecting=false
+2026/12/16 04:07:25 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=403 behind_at_least=9.551544801s skew=2s rejecting=true
+2026/12/16 04:07:37 INFO qsrm: clock alarm ended epoch=408
+2026/12/16 04:07:37 INFO qsrm: clock alarm ended epoch=408
+2026/12/16 04:07:37 INFO qsrm: clock alarm ended epoch=415
+2026/12/16 04:07:37 INFO qsrm: clock alarm ended epoch=415
+2026/12/16 04:07:41 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=419 behind_at_least=2.862422286s skew=2s rejecting=false
+2026/12/16 04:07:41 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=419 behind_at_least=9.862377051s skew=2s rejecting=false
+2026/12/16 04:07:41 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=419 behind_at_least=9.86239874s skew=2s rejecting=true
+2026/12/16 04:07:41 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=419 behind_at_least=2.862382894s skew=2s rejecting=true
+2026/12/16 04:07:52 INFO qsrm: clock alarm ended epoch=423
+2026/12/16 04:07:52 INFO qsrm: clock alarm ended epoch=423
+2026/12/16 04:07:52 INFO qsrm: clock alarm ended epoch=430
+2026/12/16 04:07:52 INFO qsrm: clock alarm ended epoch=430
+2026/12/16 04:07:56 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=434 behind_at_least=2.84303871s skew=2s rejecting=true
+2026/12/16 04:07:56 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=434 behind_at_least=9.843035999s skew=2s rejecting=false
+2026/12/16 04:07:56 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=434 behind_at_least=2.842916386s skew=2s rejecting=false
+2026/12/16 04:07:56 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=434 behind_at_least=9.842905505s skew=2s rejecting=true
+2026/12/16 04:08:07 INFO qsrm: clock alarm ended epoch=439
+2026/12/16 04:08:07 INFO qsrm: clock alarm ended epoch=439
+2026/12/16 04:08:07 INFO qsrm: clock alarm ended epoch=446
+2026/12/16 04:08:07 INFO qsrm: clock alarm ended epoch=446
+2026/12/16 04:08:10 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=449 behind_at_least=9.035876974s skew=2s rejecting=true
+2026/12/16 04:08:10 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=449 behind_at_least=2.035874476s skew=2s rejecting=false
+2026/12/16 04:08:10 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=449 behind_at_least=2.035884854s skew=2s rejecting=true
+2026/12/16 04:08:10 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=449 behind_at_least=9.035862502s skew=2s rejecting=false
+2026/12/16 04:08:22 INFO qsrm: clock alarm ended epoch=454
+2026/12/16 04:08:22 INFO qsrm: clock alarm ended epoch=454
+2026/12/16 04:08:22 INFO qsrm: clock alarm ended epoch=461
+2026/12/16 04:08:22 INFO qsrm: clock alarm ended epoch=461
+2026/12/16 04:08:26 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=465 behind_at_least=2.887662875s skew=2s rejecting=true
+2026/12/16 04:08:26 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=465 behind_at_least=9.887645107s skew=2s rejecting=false
+2026/12/16 04:08:26 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=465 behind_at_least=2.887693063s skew=2s rejecting=false
+2026/12/16 04:08:26 ERROR qsrm: clock alarm: epoch issued in the future, this clock is behind the control plane's epoch=465 behind_at_least=9.887665525s skew=2s rejecting=true
+2026/12/16 04:08:38 INFO qsrm: clock alarm ended epoch=477
+2026/12/16 04:08:38 INFO qsrm: clock alarm ended epoch=477
+2026/12/16 04:08:38 INFO qsrm: clock alarm ended epoch=470
+2026/12/16 04:08:38 INFO qsrm: clock alarm ended epoch=470
+2026/12/16 04:08:39 clockstep step=-3s clock-fault=fail-closed                   detection                    228.8 [194.6, 257.7] ms
+2026/12/16 04:08:39 clockstep step=-3s clock-fault=fail-closed                   exposure                     0 [0, 83.94] ms
+2026/12/16 04:08:39 clockstep step=-3s clock-fault=fail-closed                   wrongly_accepted             0 [0, 5] rpc
+2026/12/16 04:08:39 clockstep step=-3s clock-fault=fail-closed                   rejected_valid               589 [587, 590.5] rpc
+2026/12/16 04:08:39 clockstep step=-3s clock-fault=fail-closed                   streams_ended                1 [1, 1] streams
+2026/12/16 04:08:39 clockstep step=-3s clock-fault=fail-closed                   service_recovery             12.35 [7.742, 14.31] ms
+2026/12/16 04:08:39 clockstep step=-3s clock-fault=fail-closed                   alarm_end                    70.5 [56.01, 94.07] ms
+2026/12/16 04:08:39 clockstep step=-3s clock-fault=fail-closed                   alarms                       1 [1, 1] alarms
+2026/12/16 04:08:39 clockstep step=-3s clock-fault=fail-open                     detection                    228.7 [194.5, 257.7] ms
+2026/12/16 04:08:39 clockstep step=-3s clock-fault=fail-open                     exposure                     698.5 [598.2, 896.2] ms
+2026/12/16 04:08:39 clockstep step=-3s clock-fault=fail-open                     wrongly_accepted             35.5 [30, 45] rpc
+2026/12/16 04:08:39 clockstep step=-3s clock-fault=fail-open                     rejected_valid               0 [0, 0] rpc
+2026/12/16 04:08:39 clockstep step=-3s clock-fault=fail-open                     streams_ended                0 [0, 0] streams
+2026/12/16 04:08:39 clockstep step=-3s clock-fault=fail-open                     alarm_end                    70.49 [56.03, 94.05] ms
+2026/12/16 04:08:39 clockstep step=-3s clock-fault=fail-open                     alarms                       1 [1, 1] alarms
+2026/12/16 04:08:39 clockstep step=-10s clock-fault=fail-closed                  detection                    228.8 [194.6, 257.8] ms
+2026/12/16 04:08:39 clockstep step=-10s clock-fault=fail-closed                  exposure                     0 [0, 84.43] ms
+2026/12/16 04:08:39 clockstep step=-10s clock-fault=fail-closed                  wrongly_accepted             0 [0, 5] rpc
+2026/12/16 04:08:39 clockstep step=-10s clock-fault=fail-closed                  rejected_valid               590 [589, 594] rpc
+2026/12/16 04:08:39 clockstep step=-10s clock-fault=fail-closed                  streams_ended                1 [1, 1] streams
+2026/12/16 04:08:39 clockstep step=-10s clock-fault=fail-closed                  service_recovery             54.28 [40.13, 75.17] ms
+2026/12/16 04:08:39 clockstep step=-10s clock-fault=fail-closed                  alarm_end                    47.84 [32.37, 61.87] ms
+2026/12/16 04:08:39 clockstep step=-10s clock-fault=fail-closed                  alarms                       1 [1, 1] alarms
+2026/12/16 04:08:39 clockstep step=-10s clock-fault=fail-open                    detection                    228.8 [194.6, 257.7] ms
+2026/12/16 04:08:39 clockstep step=-10s clock-fault=fail-open                    exposure                     7746 [7578, 7862] ms
+2026/12/16 04:08:39 clockstep step=-10s clock-fault=fail-open                    wrongly_accepted             387.5 [379, 394] rpc
+2026/12/16 04:08:39 clockstep step=-10s clock-fault=fail-open                    rejected_valid               2 [2, 3] rpc
+2026/12/16 04:08:39 clockstep step=-10s clock-fault=fail-open                    streams_ended                0 [0, 0] streams
+2026/12/16 04:08:39 clockstep step=-10s clock-fault=fail-open                    service_recovery             53.63 [47, 68.27] ms
+2026/12/16 04:08:39 clockstep step=-10s clock-fault=fail-open                    alarm_end                    42.49 [30.25, 53.4] ms
+2026/12/16 04:08:39 clockstep step=-10s clock-fault=fail-open                    alarms                       1 [1, 1] alarms
+2026/12/16 04:08:39 done
