@@ -1,0 +1,541 @@
+cell,rep,p50_us,p99_us
+check=on index=hash size=0 subject=token,0,253.4975,350.8469
+check=on index=bloom size=10000 subject=token,0,249.8355,321.0019
+check=on index=hash size=10000 subject=qsam,0,85.246,149.6792
+check=on index=hash size=1000 subject=token,0,269.32,487.099
+check=on index=bloom size=100000 subject=token,0,252.062,341.9181
+check=on index=bloom size=1000 subject=qsam,0,85.4045,142.3218
+check=on index=hash size=0 subject=qsam,0,84.1185,141.0759
+check=on index=bloom size=100000 subject=qsam,0,82.6555,121.9988
+check=off subject=token,0,256.872,457.2854
+check=on index=hash size=100000 subject=qsam,0,94.412,188.3145
+check=off subject=qsam,0,85.52,119.8898
+check=on index=hash size=100000 subject=token,0,258.7165,419.1157
+check=on index=bloom size=1000 subject=token,0,257.2265,337.1101
+check=on index=bloom size=0 subject=token,0,251.869,381.1524
+check=on index=bloom size=0 subject=qsam,0,89.5625,195.7732
+check=on index=hash size=10000 subject=token,0,252.0055,405.6777
+check=on index=hash size=1000 subject=qsam,0,89.2395,209.8836
+check=on index=bloom size=10000 subject=qsam,0,85.757,125.0506
+check=on index=hash size=1000 subject=qsam,1,89.286,161.4862
+check=on index=hash size=100000 subject=qsam,1,87.3585,148.0505
+check=on index=bloom size=10000 subject=qsam,1,84.8065,154.1706
+check=on index=bloom size=1000 subject=qsam,1,85.3245,128.639
+check=on index=hash size=10000 subject=qsam,1,94.335,153.2926
+check=on index=hash size=1000 subject=token,1,256.766,462.7582
+check=on index=hash size=0 subject=qsam,1,86.987,132.106
+check=on index=bloom size=0 subject=token,1,265.487,446.484
+check=on index=hash size=10000 subject=token,1,252.265,351.9483
+check=off subject=qsam,1,84.4185,161.2749
+check=on index=bloom size=100000 subject=token,1,269.3825,437.395
+check=on index=bloom size=10000 subject=token,1,261.83,363.5369
+check=on index=bloom size=100000 subject=qsam,1,89.3025,147.1868
+check=on index=bloom size=1000 subject=token,1,252.0875,343.2902
+check=on index=hash size=0 subject=token,1,251.128,383.7721
+check=off subject=token,1,262.125,417.2293
+check=on index=bloom size=0 subject=qsam,1,86.557,180.3994
+check=on index=hash size=100000 subject=token,1,248.681,320.2991
+check=on index=hash size=10000 subject=token,2,261.552,364.2466
+check=on index=bloom size=100000 subject=qsam,2,80.656,121.0526
+check=on index=hash size=0 subject=qsam,2,95.859,215.2777
+check=on index=hash size=100000 subject=qsam,2,89.452,164.6152
+check=on index=hash size=1000 subject=qsam,2,85.216,159.9843
+check=on index=hash size=100000 subject=token,2,255.1855,376.0814
+check=off subject=token,2,246.9965,332.8214
+check=on index=bloom size=1000 subject=token,2,249.2655,371.5513
+check=off subject=qsam,2,96.207,218.2379
+check=on index=hash size=1000 subject=token,2,248.863,378.5333
+check=on index=bloom size=10000 subject=token,2,253.9525,332.2032
+check=on index=hash size=0 subject=token,2,252.671,374.4528
+check=on index=bloom size=0 subject=token,2,264.5145,423.8794
+check=on index=bloom size=0 subject=qsam,2,88.4705,154.8886
+check=on index=hash size=10000 subject=qsam,2,85.8185,172.7511
+check=on index=bloom size=1000 subject=qsam,2,87.1865,131.8645
+check=on index=bloom size=10000 subject=qsam,2,88.2965,144.3704
+check=on index=bloom size=100000 subject=token,2,250.417,349.3148
+check=off subject=token,3,247.633,339.6756
+check=on index=bloom size=100000 subject=qsam,3,96.737,202.5544
+check=off subject=qsam,3,88.7255,145.7146
+check=on index=hash size=1000 subject=token,3,249.7895,336.3542
+check=on index=hash size=0 subject=token,3,252.5395,401.3895
+check=on index=bloom size=10000 subject=qsam,3,82.4005,119.5354
+check=on index=bloom size=0 subject=token,3,254.4655,391.6962
+check=on index=bloom size=0 subject=qsam,3,99.196,186.6078
+check=on index=hash size=10000 subject=qsam,3,87.2695,128.1458
+check=on index=bloom size=10000 subject=token,3,250.5525,361.6704
+check=on index=hash size=10000 subject=token,3,250.71,364.1009
+check=on index=hash size=100000 subject=token,3,252.7195,396.1606
+check=on index=bloom size=100000 subject=token,3,257.488,434.1694
+check=on index=bloom size=1000 subject=qsam,3,84.384,154.2803
+check=on index=hash size=0 subject=qsam,3,86.6385,166.9359
+check=on index=hash size=100000 subject=qsam,3,90.5645,171.2199
+check=on index=hash size=1000 subject=qsam,3,92.2705,153.7617
+check=on index=bloom size=1000 subject=token,3,257.0775,353.4236
+check=on index=hash size=10000 subject=qsam,4,89.332,151.8783
+check=on index=hash size=10000 subject=token,4,258.166,442.7478
+check=on index=hash size=0 subject=token,4,253.1465,340.9126
+check=on index=hash size=100000 subject=qsam,4,84.0855,146.5947
+check=on index=bloom size=100000 subject=qsam,4,94.722,130.5683
+check=on index=bloom size=100000 subject=token,4,258.1885,364.4196
+check=on index=hash size=1000 subject=qsam,4,83.1995,122.4367
+check=on index=hash size=0 subject=qsam,4,90.7885,195.1114
+check=on index=hash size=1000 subject=token,4,261.6345,431.0921
+check=off subject=token,4,249.943,371.119
+check=on index=hash size=100000 subject=token,4,251.4395,312.5613
+check=on index=bloom size=0 subject=token,4,253.9575,464.0826
+check=off subject=qsam,4,86.4035,172.1941
+check=on index=bloom size=1000 subject=token,4,251.6135,321.6757
+check=on index=bloom size=0 subject=qsam,4,88.237,153.6943
+check=on index=bloom size=1000 subject=qsam,4,85.7735,133.6151
+check=on index=bloom size=10000 subject=qsam,4,82.828,121.1273
+check=on index=bloom size=10000 subject=token,4,254.0645,437.6662
+check=on index=hash size=100000 subject=token,5,260.8555,438.0695
+check=on index=bloom size=1000 subject=qsam,5,86.702,151.8883
+check=on index=hash size=1000 subject=qsam,5,86.5415,157.3477
+check=on index=bloom size=0 subject=qsam,5,94.3065,146.0981
+check=on index=bloom size=0 subject=token,5,250.241,346.7968
+check=on index=hash size=0 subject=token,5,251.756,357.71
+check=on index=hash size=10000 subject=token,5,257.3585,459.4759
+check=on index=bloom size=10000 subject=qsam,5,90.459,176.155
+check=on index=bloom size=10000 subject=token,5,249.445,340.5232
+check=on index=hash size=1000 subject=token,5,252.6715,386.0004
+check=on index=bloom size=100000 subject=token,5,259.227,406.4157
+check=on index=hash size=100000 subject=qsam,5,91.65,189.5681
+check=on index=bloom size=1000 subject=token,5,253.217,336.49
+check=off subject=token,5,248.464,437.5374
+check=on index=bloom size=100000 subject=qsam,5,89.466,166.9275
+check=on index=hash size=10000 subject=qsam,5,91.695,127.8983
+check=off subject=qsam,5,85.315,162.7623
+check=on index=hash size=0 subject=qsam,5,91.278,151.2764
+check=on index=bloom size=100000 subject=token,6,253.0705,423.2429
+check=off subject=qsam,6,84.4775,152.3374
+check=off subject=token,6,257.3505,383.8966
+check=on index=hash size=0 subject=token,6,253.966,315.5249
+check=on index=hash size=1000 subject=qsam,6,88.717,145.9722
+check=on index=hash size=10000 subject=qsam,6,94.5165,207.2076
+check=on index=bloom size=100000 subject=qsam,6,89.335,136.3494
+check=on index=bloom size=1000 subject=token,6,249.843,384.0439
+check=on index=bloom size=0 subject=token,6,249.188,322.335
+check=on index=bloom size=0 subject=qsam,6,88.9535,155.9659
+check=on index=bloom size=1000 subject=qsam,6,84.75,134.613
+check=on index=hash size=1000 subject=token,6,258.189,406.0212
+check=on index=bloom size=10000 subject=token,6,267.329,411.5466
+check=on index=hash size=0 subject=qsam,6,84.6375,125.1595
+check=on index=bloom size=10000 subject=qsam,6,86.4765,163.0608
+check=on index=hash size=100000 subject=qsam,6,87.0965,167.4017
+check=on index=hash size=10000 subject=token,6,258.5385,415.0762
+check=on index=hash size=100000 subject=token,6,254.8495,417.3576
+check=on index=bloom size=100000 subject=token,7,252.222,306.2988
+check=on index=bloom size=1000 subject=token,7,252.93,419.505
+check=on index=bloom size=0 subject=token,7,256.1855,308.8386
+check=on index=bloom size=100000 subject=qsam,7,83.6975,151.3885
+check=on index=hash size=1000 subject=token,7,259.698,439.4012
+check=on index=hash size=100000 subject=token,7,250.803,378.3573
+check=on index=bloom size=1000 subject=qsam,7,85.699,121.6545
+check=off subject=qsam,7,89.2505,186.2988
+check=on index=hash size=10000 subject=qsam,7,84.069,173.7363
+check=on index=bloom size=10000 subject=qsam,7,88.474,129.8718
+check=on index=bloom size=0 subject=qsam,7,88.5875,165.0938
+check=off subject=token,7,253.487,444.7928
+check=on index=hash size=100000 subject=qsam,7,85.7605,143.996
+check=on index=hash size=0 subject=token,7,254.667,369.1301
+check=on index=bloom size=10000 subject=token,7,257.1615,374.3116
+check=on index=hash size=0 subject=qsam,7,86.9835,125.1612
+check=on index=hash size=10000 subject=token,7,262.2825,455.1615
+check=on index=hash size=1000 subject=qsam,7,89.4485,124.7635
+check=on index=bloom size=1000 subject=qsam,8,90.3385,144.2881
+check=on index=hash size=1000 subject=token,8,255.074,396.4823
+check=on index=hash size=100000 subject=qsam,8,84.604,152.3149
+check=on index=hash size=10000 subject=token,8,256.338,389.5893
+check=on index=bloom size=1000 subject=token,8,256.0525,398.6157
+check=on index=bloom size=0 subject=qsam,8,86.8345,159.7735
+check=on index=hash size=1000 subject=qsam,8,87.9305,136.2575
+check=on index=bloom size=10000 subject=qsam,8,89.778,147.4647
+check=off subject=token,8,256.135,373.9311
+check=on index=bloom size=10000 subject=token,8,256.141,350.5457
+check=on index=bloom size=100000 subject=token,8,255.5685,471.5785
+check=on index=hash size=0 subject=qsam,8,83.247,122.6302
+check=on index=hash size=0 subject=token,8,251.1005,374.0026
+check=on index=bloom size=100000 subject=qsam,8,95.4915,157.3303
+check=on index=bloom size=0 subject=token,8,257.5615,352.1023
+check=off subject=qsam,8,84.248,136.3012
+check=on index=hash size=100000 subject=token,8,266.045,425.2011
+check=on index=hash size=10000 subject=qsam,8,86.7715,183.0191
+check=on index=hash size=10000 subject=token,9,260.2225,362.2564
+check=on index=hash size=1000 subject=token,9,250.6495,337.1001
+check=on index=bloom size=10000 subject=token,9,250.387,412.2941
+check=on index=bloom size=0 subject=token,9,249.465,411.6141
+check=on index=bloom size=1000 subject=qsam,9,91.643,155.3395
+check=on index=hash size=0 subject=qsam,9,83.267,120.7244
+check=on index=bloom size=0 subject=qsam,9,93.4745,150.9038
+check=on index=bloom size=100000 subject=token,9,264.4825,375.5624
+check=off subject=token,9,264.7595,403.7828
+check=on index=hash size=100000 subject=token,9,251.914,402.9871
+check=on index=bloom size=1000 subject=token,9,255.0635,352.2647
+check=on index=bloom size=100000 subject=qsam,9,92.697,152.3997
+check=on index=hash size=10000 subject=qsam,9,84.1035,158.2267
+check=off subject=qsam,9,81.9015,120.2524
+check=on index=hash size=100000 subject=qsam,9,97.573,164.3727
+check=on index=hash size=1000 subject=qsam,9,92.7025,222.6613
+check=on index=hash size=0 subject=token,9,252.111,326.5144
+check=on index=bloom size=10000 subject=qsam,9,90.3695,170.4156
+check=on index=hash size=100000 subject=token,10,258.1605,378.8501
+check=on index=hash size=10000 subject=token,10,251.315,340.7657
+check=on index=hash size=10000 subject=qsam,10,93.1205,214.1814
+check=on index=hash size=0 subject=qsam,10,82.4265,137.3588
+check=on index=hash size=100000 subject=qsam,10,84.907,135.3241
+check=on index=bloom size=0 subject=token,10,253.19,392.0594
+check=off subject=token,10,247.858,307.5427
+check=on index=bloom size=0 subject=qsam,10,86.4915,172.9244
+check=on index=bloom size=1000 subject=token,10,255.0955,428.1788
+check=on index=hash size=0 subject=token,10,249.9515,398.5013
+check=on index=bloom size=1000 subject=qsam,10,85.39,129.8404
+check=on index=bloom size=100000 subject=qsam,10,87.2875,147.0054
+check=off subject=qsam,10,90.4005,162.9913
+check=on index=bloom size=100000 subject=token,10,250.2085,330.4938
+check=on index=bloom size=10000 subject=qsam,10,83.615,150.0454
+check=on index=hash size=1000 subject=qsam,10,91.471,163.244
+check=on index=hash size=1000 subject=token,10,257.0005,448.0274
+check=on index=bloom size=10000 subject=token,10,259.6885,378.5042
+check=on index=bloom size=0 subject=token,11,250.224,341.2353
+check=on index=hash size=1000 subject=token,11,250.717,512.9492
+check=on index=bloom size=100000 subject=token,11,252.8485,356.3444
+check=on index=bloom size=10000 subject=token,11,252.4995,322.3172
+check=on index=bloom size=1000 subject=token,11,252.479,349.2413
+check=on index=hash size=10000 subject=qsam,11,88.28,152.8105
+check=on index=hash size=100000 subject=token,11,268.9665,428.5901
+check=on index=bloom size=1000 subject=qsam,11,83.0995,138.6394
+check=on index=bloom size=0 subject=qsam,11,82.222,156.7128
+check=on index=bloom size=100000 subject=qsam,11,86.7285,121.6835
+check=on index=hash size=0 subject=token,11,251.148,385.8606
+check=off subject=qsam,11,86.83,121.1544
+check=off subject=token,11,254.3895,431.8796
+check=on index=hash size=100000 subject=qsam,11,96.94,221.1152
+check=on index=hash size=0 subject=qsam,11,83.946,134.0942
+check=on index=bloom size=10000 subject=qsam,11,84.1325,181.6284
+check=on index=hash size=1000 subject=qsam,11,85.962,138.9331
+check=on index=hash size=10000 subject=token,11,250.356,323.0608
+check=on index=hash size=10000 subject=token,12,254.2265,354.1992
+check=on index=bloom size=0 subject=qsam,12,83.385,122.6733
+check=on index=hash size=1000 subject=qsam,12,89.665,230.1821
+check=on index=bloom size=10000 subject=token,12,250.2175,399.4279
+check=on index=bloom size=1000 subject=token,12,256.5745,472.8611
+check=on index=bloom size=100000 subject=qsam,12,88.462,161.641
+check=on index=hash size=0 subject=qsam,12,87.41,167.5395
+check=on index=hash size=100000 subject=qsam,12,90.2875,127.1311
+check=on index=hash size=1000 subject=token,12,257.827,442.3418
+check=on index=bloom size=0 subject=token,12,248.551,315.2347
+check=on index=bloom size=100000 subject=token,12,254.797,377.8842
+check=on index=hash size=100000 subject=token,12,254.1295,339.9212
+check=on index=bloom size=10000 subject=qsam,12,87.906,179.2804
+check=on index=bloom size=1000 subject=qsam,12,85.3295,159.7679
+check=on index=hash size=0 subject=token,12,269.1045,404.1911
+check=off subject=token,12,248.0795,316.474
+check=off subject=qsam,12,86.3025,137.6313
+check=on index=hash size=10000 subject=qsam,12,87.1445,148.3524
+check=on index=bloom size=1000 subject=qsam,13,88.2665,185.8753
+check=on index=hash size=1000 subject=token,13,256.8735,395.7402
+check=off subject=qsam,13,92.0985,180.0958
+check=on index=hash size=1000 subject=qsam,13,91.1635,183.2373
+check=on index=hash size=0 subject=qsam,13,80.564,125.265
+check=off subject=token,13,252.3215,395.439
+check=on index=bloom size=100000 subject=qsam,13,88.146,133.623
+check=on index=hash size=10000 subject=qsam,13,81.7075,118.2304
+check=on index=hash size=100000 subject=token,13,252.031,402.9802
+check=on index=hash size=10000 subject=token,13,260.2535,441.9808
+check=on index=bloom size=1000 subject=token,13,252.0075,382.5231
+check=on index=bloom size=10000 subject=qsam,13,86.278,126.0673
+check=on index=bloom size=100000 subject=token,13,251.456,359.8042
+check=on index=bloom size=10000 subject=token,13,251.92,429.523
+check=on index=hash size=0 subject=token,13,249.0175,409.2642
+check=on index=bloom size=0 subject=qsam,13,90.9055,202.7431
+check=on index=bloom size=0 subject=token,13,257.1165,322.8799
+check=on index=hash size=100000 subject=qsam,13,87.8465,228.3027
+check=on index=bloom size=0 subject=qsam,14,89.07,126.3937
+check=on index=hash size=100000 subject=qsam,14,84.5885,157.1979
+check=on index=hash size=1000 subject=token,14,259.3995,452.2821
+check=on index=hash size=10000 subject=qsam,14,85.421,130.2614
+check=on index=bloom size=100000 subject=token,14,266.2825,361.4755
+check=off subject=token,14,254.3195,326.2396
+check=off subject=qsam,14,87.647,146.0192
+check=on index=bloom size=1000 subject=token,14,256.5855,424.0267
+check=on index=hash size=10000 subject=token,14,249.293,349.8548
+check=on index=bloom size=1000 subject=qsam,14,89.4655,173.1813
+check=on index=bloom size=10000 subject=token,14,250.8165,323.1196
+check=on index=hash size=0 subject=token,14,254.6335,419.9987
+check=on index=bloom size=0 subject=token,14,261.823,385.8708
+check=on index=bloom size=100000 subject=qsam,14,87.358,172.4831
+check=on index=hash size=1000 subject=qsam,14,84.1225,119.4007
+check=on index=hash size=100000 subject=token,14,254.411,414.652
+check=on index=hash size=0 subject=qsam,14,89.3805,157.7571
+check=on index=bloom size=10000 subject=qsam,14,86.5795,127.1196
+check=on index=bloom size=10000 subject=qsam,15,86.615,153.4765
+check=on index=hash size=1000 subject=qsam,15,95.8795,200.4506
+check=on index=hash size=0 subject=token,15,255.457,365.8716
+check=on index=bloom size=0 subject=qsam,15,91.819,159.1881
+check=on index=bloom size=100000 subject=token,15,261.7865,391.4548
+check=on index=hash size=0 subject=qsam,15,91.27,126.3313
+check=on index=bloom size=100000 subject=qsam,15,86.3365,166.4548
+check=on index=hash size=10000 subject=token,15,256.5445,471.1996
+check=on index=hash size=100000 subject=qsam,15,89.261,125.0838
+check=on index=hash size=1000 subject=token,15,259.0875,390.0998
+check=on index=hash size=10000 subject=qsam,15,87.3795,155.7221
+check=on index=bloom size=1000 subject=qsam,15,83.7425,121.7152
+check=on index=bloom size=1000 subject=token,15,255.789,416.0527
+check=off subject=token,15,258.648,430.8615
+check=off subject=qsam,15,83.9475,184.2989
+check=on index=bloom size=10000 subject=token,15,249.9175,315.2449
+check=on index=bloom size=0 subject=token,15,249.0335,362.7841
+check=on index=hash size=100000 subject=token,15,257.597,357.1601
+check=on index=bloom size=100000 subject=token,16,255.4565,415.9324
+check=on index=hash size=1000 subject=qsam,16,87.962,155.5144
+check=on index=hash size=100000 subject=qsam,16,81.037,177.9982
+check=off subject=qsam,16,84.3425,156.8745
+check=on index=bloom size=1000 subject=qsam,16,83.7585,116.6611
+check=on index=hash size=10000 subject=token,16,250.3985,390.8859
+check=on index=hash size=0 subject=token,16,255.98,425.6252
+check=on index=hash size=100000 subject=token,16,253.6205,393.7788
+check=on index=bloom size=10000 subject=qsam,16,92.265,126.0394
+check=off subject=token,16,256.885,355.9614
+check=on index=bloom size=1000 subject=token,16,249.106,348.6484
+check=on index=bloom size=10000 subject=token,16,262.727,443.0981
+check=on index=hash size=0 subject=qsam,16,84.0955,118.9818
+check=on index=bloom size=100000 subject=qsam,16,91.946,185.5463
+check=on index=bloom size=0 subject=qsam,16,83.2625,173.6558
+check=on index=hash size=10000 subject=qsam,16,87.2105,145.0459
+check=on index=bloom size=0 subject=token,16,248.699,360.678
+check=on index=hash size=1000 subject=token,16,263.4745,413.2006
+check=on index=bloom size=0 subject=token,17,249.0715,385.326
+check=on index=bloom size=1000 subject=token,17,262.864,405.4722
+check=on index=bloom size=100000 subject=token,17,260.063,407.7972
+check=on index=hash size=10000 subject=qsam,17,81.3925,119.7691
+check=on index=bloom size=10000 subject=qsam,17,94.993,212.014
+check=on index=hash size=0 subject=qsam,17,87.976,152.7913
+check=on index=bloom size=10000 subject=token,17,254.7925,325.3847
+check=on index=bloom size=1000 subject=qsam,17,89.398,144.4558
+check=on index=hash size=100000 subject=qsam,17,87.2935,182.3945
+check=on index=hash size=1000 subject=qsam,17,93.248,126.8305
+check=off subject=token,17,252.155,399.3267
+check=on index=hash size=1000 subject=token,17,250.454,422.444
+check=on index=hash size=100000 subject=token,17,249.6695,360.8924
+check=on index=bloom size=0 subject=qsam,17,91.3155,157.1015
+check=off subject=qsam,17,91.538,124.4316
+check=on index=hash size=10000 subject=token,17,258.8665,394.2574
+check=on index=bloom size=100000 subject=qsam,17,80.39,154.2192
+check=on index=hash size=0 subject=token,17,257.0425,469.4901
+check=on index=hash size=1000 subject=token,18,249.0175,321.7523
+check=on index=bloom size=1000 subject=token,18,250.6075,349.8799
+check=on index=hash size=1000 subject=qsam,18,89.3795,145.6774
+check=on index=bloom size=0 subject=qsam,18,87.449,126.692
+check=on index=hash size=0 subject=qsam,18,87.833,126.7977
+check=off subject=qsam,18,97.994,223.7477
+check=on index=hash size=100000 subject=token,18,264.6245,459.4766
+check=on index=bloom size=100000 subject=qsam,18,87.3,127.6394
+check=on index=bloom size=10000 subject=token,18,251.009,404.5795
+check=off subject=token,18,253.032,329.6323
+check=on index=bloom size=1000 subject=qsam,18,91.252,194.5655
+check=on index=hash size=10000 subject=token,18,255.459,379.6783
+check=on index=hash size=0 subject=token,18,251.4245,380.2659
+check=on index=bloom size=0 subject=token,18,249.01,328.1626
+check=on index=hash size=100000 subject=qsam,18,84.639,138.7115
+check=on index=hash size=10000 subject=qsam,18,86.489,157.6031
+check=on index=bloom size=10000 subject=qsam,18,93.97,190.0138
+check=on index=bloom size=100000 subject=token,18,260.097,392.4732
+check=on index=bloom size=1000 subject=token,19,253.0305,356.8842
+check=on index=bloom size=10000 subject=qsam,19,83.682,160.2742
+check=on index=hash size=10000 subject=qsam,19,84.405,153.2424
+check=on index=bloom size=100000 subject=token,19,250.6505,320.9301
+check=on index=bloom size=10000 subject=token,19,258.3195,466.1948
+check=on index=bloom size=1000 subject=qsam,19,85.1635,122.9263
+check=on index=bloom size=100000 subject=qsam,19,86.7185,156.6082
+check=off subject=qsam,19,81.6315,147.2409
+check=off subject=token,19,245.7735,352.0843
+check=on index=bloom size=0 subject=qsam,19,85.4585,136.7351
+check=on index=hash size=0 subject=qsam,19,90.433,133.2013
+check=on index=hash size=100000 subject=token,19,257.9215,458.562
+check=on index=bloom size=0 subject=token,19,256.8915,381.3778
+check=on index=hash size=10000 subject=token,19,249.726,396.7704
+check=on index=hash size=100000 subject=qsam,19,80.926,156.5464
+check=on index=hash size=1000 subject=qsam,19,85.187,120.6265
+check=on index=hash size=0 subject=token,19,254.1625,425.0398
+check=on index=hash size=1000 subject=token,19,246.5175,320.2601
+check=on index=hash size=100000 subject=token,20,258.9305,401.8974
+check=on index=bloom size=0 subject=qsam,20,93.904,150.6798
+check=on index=bloom size=1000 subject=token,20,250.237,348.2203
+check=on index=bloom size=1000 subject=qsam,20,94.93,196.9521
+check=on index=hash size=10000 subject=token,20,247.89,336.3664
+check=on index=hash size=10000 subject=qsam,20,91.4735,148.5169
+check=on index=bloom size=100000 subject=qsam,20,90.7865,192.6115
+check=on index=bloom size=10000 subject=qsam,20,83.0435,119.4965
+check=on index=hash size=100000 subject=qsam,20,89.1265,158.0947
+check=on index=hash size=0 subject=qsam,20,91.987,169.3251
+check=on index=hash size=0 subject=token,20,251.147,404.4186
+check=on index=bloom size=0 subject=token,20,254.068,467.5029
+check=on index=hash size=1000 subject=token,20,256.124,350.723
+check=on index=bloom size=10000 subject=token,20,246.2955,422.4159
+check=off subject=token,20,260.886,454.9617
+check=on index=hash size=1000 subject=qsam,20,91.8785,172.6076
+check=on index=bloom size=100000 subject=token,20,261.554,343.653
+check=off subject=qsam,20,92.2195,183.2635
+check=off subject=qsam,21,86.696,153.0566
+check=on index=hash size=0 subject=qsam,21,87.139,124.6376
+check=on index=hash size=10000 subject=token,21,253.964,396.8819
+check=on index=bloom size=0 subject=qsam,21,83.924,157.4922
+check=on index=bloom size=0 subject=token,21,261.1695,452.6461
+check=on index=hash size=100000 subject=qsam,21,88.659,147.7654
+check=on index=bloom size=100000 subject=token,21,262.2425,341.5866
+check=on index=hash size=0 subject=token,21,250.139,378.5396
+check=on index=bloom size=10000 subject=token,21,253.627,428.2852
+check=on index=bloom size=1000 subject=token,21,248.8165,335.2416
+check=on index=hash size=1000 subject=token,21,270.1385,379.1756
+check=on index=bloom size=10000 subject=qsam,21,91.1415,155.7027
+check=off subject=token,21,256.737,348.6485
+check=on index=hash size=1000 subject=qsam,21,96.272,219.6281
+check=on index=hash size=100000 subject=token,21,251.4205,366.154
+check=on index=hash size=10000 subject=qsam,21,91.9625,225.4522
+check=on index=bloom size=1000 subject=qsam,21,85.5485,137.4427
+check=on index=bloom size=100000 subject=qsam,21,80.141,159.8068
+check=on index=bloom size=100000 subject=qsam,22,82.7865,119.9027
+check=on index=bloom size=10000 subject=token,22,257.959,376.745
+check=on index=bloom size=1000 subject=token,22,256.556,447.3614
+check=on index=hash size=100000 subject=qsam,22,88.38,150.5728
+check=on index=bloom size=1000 subject=qsam,22,93.2835,149.6141
+check=on index=hash size=1000 subject=qsam,22,84.0745,125.441
+check=off subject=token,22,255.92,400.7485
+check=on index=hash size=100000 subject=token,22,260.621,336.9826
+check=on index=hash size=10000 subject=token,22,253.798,486.4568
+check=on index=bloom size=0 subject=token,22,259.37,344.1535
+check=on index=bloom size=0 subject=qsam,22,87.992,163.503
+check=off subject=qsam,22,82.3645,128.5738
+check=on index=hash size=0 subject=token,22,254.585,360.6346
+check=on index=hash size=10000 subject=qsam,22,96.0725,208.9348
+check=on index=bloom size=10000 subject=qsam,22,90.293,165.0382
+check=on index=hash size=1000 subject=token,22,254.4375,410.174
+check=on index=hash size=0 subject=qsam,22,83.657,138.1151
+check=on index=bloom size=100000 subject=token,22,253.5435,339.688
+check=on index=hash size=10000 subject=qsam,23,86.118,153.4113
+check=on index=bloom size=1000 subject=token,23,248.2775,461.8069
+check=on index=bloom size=0 subject=qsam,23,91.1095,154.1453
+check=on index=hash size=100000 subject=token,23,258.6165,350.9699
+check=on index=bloom size=10000 subject=token,23,256.066,412.6963
+check=on index=bloom size=1000 subject=qsam,23,86.983,151.057
+check=on index=bloom size=100000 subject=qsam,23,83.513,119.7027
+check=on index=hash size=10000 subject=token,23,252.6815,458.6699
+check=off subject=qsam,23,84.7425,153.0977
+check=on index=bloom size=100000 subject=token,23,252.3055,336.2543
+check=on index=hash size=0 subject=qsam,23,85.2455,154.7182
+check=on index=hash size=1000 subject=token,23,250.6775,326.8344
+check=on index=hash size=1000 subject=qsam,23,87.726,144.1515
+check=on index=hash size=100000 subject=qsam,23,88.4705,142.0133
+check=on index=hash size=0 subject=token,23,258.2065,459.2639
+check=on index=bloom size=0 subject=token,23,258.105,363.0037
+check=off subject=token,23,250.359,380.2932
+check=on index=bloom size=10000 subject=qsam,23,85.385,146.9212
+check=off subject=qsam,24,80.7895,120.0268
+check=on index=hash size=100000 subject=qsam,24,86.818,165.3357
+check=on index=bloom size=0 subject=token,24,257.3625,459.6999
+check=on index=hash size=10000 subject=qsam,24,83.4615,127.1294
+check=on index=bloom size=10000 subject=token,24,251.584,376.0497
+check=on index=bloom size=0 subject=qsam,24,85.144,139.7158
+check=on index=bloom size=100000 subject=token,24,262.156,360.8414
+check=off subject=token,24,259.7235,410.7944
+check=on index=hash size=1000 subject=qsam,24,89.1105,179.0364
+check=on index=hash size=100000 subject=token,24,249.1085,340.8324
+check=on index=hash size=0 subject=token,24,252.3675,367.8485
+check=on index=hash size=10000 subject=token,24,248.2175,322.1462
+check=on index=bloom size=1000 subject=qsam,24,93.2505,214.8529
+check=on index=bloom size=100000 subject=qsam,24,92.8535,156.9948
+check=on index=bloom size=10000 subject=qsam,24,85.2175,127.47
+check=on index=hash size=0 subject=qsam,24,89.8435,179.6142
+check=on index=bloom size=1000 subject=token,24,255.198,378.4605
+check=on index=hash size=1000 subject=token,24,255.506,333.1368
+check=on index=hash size=10000 subject=qsam,25,88.4115,190.465
+check=on index=bloom size=1000 subject=token,25,255.3765,438.2767
+check=off subject=token,25,256.2205,393.7658
+check=on index=hash size=0 subject=token,25,250.843,328.2338
+check=on index=hash size=1000 subject=qsam,25,86.6145,213.2799
+check=on index=bloom size=100000 subject=qsam,25,86.72,168.1847
+check=on index=hash size=10000 subject=token,25,258.673,429.342
+check=on index=hash size=0 subject=qsam,25,85.0075,141.1514
+check=on index=bloom size=1000 subject=qsam,25,84.8675,154.2184
+check=on index=bloom size=100000 subject=token,25,256.9065,325.5709
+check=on index=bloom size=0 subject=qsam,25,86.9165,157.079
+check=on index=bloom size=10000 subject=qsam,25,87.7495,134.3731
+check=on index=hash size=100000 subject=qsam,25,80.602,119.3397
+check=off subject=qsam,25,86.0815,166.5538
+check=on index=hash size=100000 subject=token,25,264.574,431.3015
+check=on index=bloom size=10000 subject=token,25,253.298,426.7115
+check=on index=hash size=1000 subject=token,25,256.122,322.5563
+check=on index=bloom size=0 subject=token,25,249.593,335.8113
+check=on index=bloom size=1000 subject=token,26,256.665,422.2037
+check=off subject=token,26,247.8375,356.4792
+check=on index=bloom size=10000 subject=token,26,252.638,340.9034
+check=on index=bloom size=0 subject=qsam,26,91.4015,152.6757
+check=on index=hash size=100000 subject=token,26,258.2155,430.7567
+check=on index=bloom size=100000 subject=qsam,26,85.761,161.4308
+check=on index=hash size=10000 subject=token,26,256.069,376.0369
+check=on index=hash size=1000 subject=qsam,26,85.956,162.7146
+check=on index=hash size=1000 subject=token,26,253.372,341.1948
+check=on index=hash size=0 subject=token,26,248.985,443.014
+check=on index=bloom size=0 subject=token,26,261.5235,360.6392
+check=off subject=qsam,26,92.5165,157.5641
+check=on index=hash size=0 subject=qsam,26,89.2185,149.6096
+check=on index=bloom size=100000 subject=token,26,255.6855,416.5854
+check=on index=hash size=10000 subject=qsam,26,87.1025,154.9008
+check=on index=bloom size=1000 subject=qsam,26,89.056,157.6652
+check=on index=hash size=100000 subject=qsam,26,83.602,117.7375
+check=on index=bloom size=10000 subject=qsam,26,98.995,205.6005
+check=on index=bloom size=10000 subject=qsam,27,92.629,133.5134
+check=on index=hash size=0 subject=token,27,248.1855,338.3328
+check=on index=hash size=0 subject=qsam,27,91.996,144.2392
+check=on index=hash size=10000 subject=qsam,27,83.139,133.433
+check=on index=bloom size=0 subject=token,27,252.8555,331.9472
+check=on index=bloom size=1000 subject=token,27,257.5465,425.9877
+check=on index=bloom size=10000 subject=token,27,248.447,334.184
+check=on index=hash size=100000 subject=token,27,246.51,315.1204
+check=off subject=token,27,254.528,367.7707
+check=on index=bloom size=100000 subject=token,27,251.138,437.1715
+check=on index=bloom size=100000 subject=qsam,27,90.329,182.8238
+check=on index=hash size=10000 subject=token,27,249.1105,358.674
+check=on index=hash size=1000 subject=qsam,27,88.3235,163.24
+check=on index=bloom size=0 subject=qsam,27,88.4455,157.6352
+check=off subject=qsam,27,87.577,136.3257
+check=on index=bloom size=1000 subject=qsam,27,82.9335,117.3428
+check=on index=hash size=100000 subject=qsam,27,95.6455,168.5414
+check=on index=hash size=1000 subject=token,27,256.6835,419.8827
+check=on index=hash size=0 subject=token,28,252.6535,336.98
+check=on index=hash size=1000 subject=qsam,28,89.193,154.8895
+check=on index=hash size=100000 subject=qsam,28,90.198,191.0129
+check=on index=bloom size=10000 subject=qsam,28,83.01,122.4424
+check=on index=hash size=10000 subject=qsam,28,85.8895,165.1167
+check=on index=bloom size=1000 subject=token,28,254.9605,492.4237
+check=on index=bloom size=100000 subject=qsam,28,91.2665,135.2368
+check=on index=bloom size=100000 subject=token,28,265.2205,406.5274
+check=off subject=qsam,28,84.574,141.0452
+check=on index=hash size=1000 subject=token,28,257.2135,354.7265
+check=on index=bloom size=10000 subject=token,28,245.616,311.7477
+check=off subject=token,28,265.8095,461.7247
+check=on index=bloom size=0 subject=token,28,260.779,350.6568
+check=on index=hash size=100000 subject=token,28,251.507,384.3106
+check=on index=hash size=10000 subject=token,28,250.9965,346.5301
+check=on index=bloom size=1000 subject=qsam,28,97.053,249.3157
+check=on index=hash size=0 subject=qsam,28,91.8575,122.5755
+check=on index=bloom size=0 subject=qsam,28,86.473,142.0364
+check=on index=bloom size=100000 subject=qsam,29,87.8925,157.5747
+check=on index=bloom size=1000 subject=qsam,29,85.4945,142.0839
+check=on index=hash size=10000 subject=qsam,29,88.343,124.2835
+check=off subject=token,29,256.7165,390.9087
+check=on index=hash size=1000 subject=qsam,29,80.1505,148.6047
+check=on index=hash size=10000 subject=token,29,268.1665,399.2703
+check=on index=hash size=0 subject=qsam,29,85.162,204.9406
+check=on index=bloom size=10000 subject=qsam,29,83.656,119.7202
+check=on index=hash size=1000 subject=token,29,257.3005,374.3581
+check=on index=bloom size=100000 subject=token,29,257.37,339.1345
+check=off subject=qsam,29,89.6375,168.5178
+check=on index=hash size=100000 subject=token,29,253.1265,405.5219
+check=on index=bloom size=0 subject=qsam,29,88.7715,170.9614
+check=on index=bloom size=0 subject=token,29,255.4255,435.8245
+check=on index=bloom size=10000 subject=token,29,250.4485,332.7325
+check=on index=hash size=100000 subject=qsam,29,89.6975,178.2502
+check=on index=bloom size=1000 subject=token,29,262.042,455.3768
+check=on index=hash size=0 subject=token,29,255.017,344.769
