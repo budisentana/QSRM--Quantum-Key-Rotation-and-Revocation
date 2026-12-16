@@ -1,7 +1,7 @@
 # QSRM Protocol Specification
 
 **QSRM: Quantum-Safe Rotation and Revocation for Microservices**
-Version: 0.3 (draft for review). Status: Phase 1, not frozen.
+Version: 0.4 (draft for review). Status: Phase 1, not frozen.
 Changes are listed in Section 15.
 
 QSRM makes key rotation and credential revocation take effect on gRPC
@@ -102,7 +102,7 @@ with no entries is a **heartbeat**.
 | --- | --- | --- |
 | `epoch` | uint64 | Starts at 1, increases by 1 |
 | `prev` | 32 B | `epoch_hash` of epoch − 1 (32 zero bytes for epoch 1) |
-| `issued_at` | uint64 | Unix time when the epoch was closed |
+| `issued_at` | uint64 | Unix time up to which the epoch is complete: when it was closed, or earlier if accepted entries were left for the next epoch (Section 4.3) |
 | `entries` | list | Zero or more entries, sorted by `(type, id)` |
 | `signer_kid` | string | Identifies `cp_pk` (allows control-plane key rotation) |
 | `sig_alg` | string | `ML-DSA-65` by default |
@@ -132,6 +132,26 @@ The control plane closes the open epoch when either holds:
 - `T_batch` has passed since the first entry arrived (default 100 ms).
 
 With no revocations, it closes a heartbeat every `T_hb` (default 1 s).
+
+**Completeness.** Every entry accepted before an epoch's `issued_at` is in
+that epoch or an earlier one. Freshness (Section 6.2) and the bound for a
+partitioned service (Section 6.5) rely on this: a service whose last epoch
+has `issued_at = t` knows every revocation accepted before `t`.
+
+Normally an epoch takes all accepted entries, and `issued_at` is the time it
+is closed. When one request brings the open epoch above `B_max` entries, the
+control plane closes full epochs one after the other, and each but the last
+leaves accepted entries pending. Such an epoch has
+
+```
+issued_at = min(now, floor(acceptance time of the oldest entry left pending))
+```
+
+in whole seconds. The control plane therefore keeps the acceptance time of
+every pending entry. After a restart it may use any time that is not later,
+such as the `issued_at` of the last epoch stored before the entry. The
+earlier `issued_at` only makes a view look older than it is, until the next
+epoch arrives.
 
 ### 4.4 Snapshots
 
@@ -275,8 +295,8 @@ not accepted by any service after `T + Δ`.
 - **Pull with period `p`.** `Δ ≤ T_batch + p + d_fetch + d_apply`.
 - **Partitioned or delayed service.** Under `fail-closed`, it rejects
   every RPC and has closed every stream once its clock passes
-  `last_issued + S`. An epoch closed after `T` contains the revocation,
-  so the last epoch without it has `issued_at ≤ T`. If the service's
+  `last_issued + S`. By completeness (Section 4.3), the last epoch without
+  the revocation has `issued_at ≤ T`. If the service's
   clock is `k` behind the control plane's, then `Δ ≤ S + k`, and with
   the assumption `k ≤ skew`:
 
@@ -518,8 +538,9 @@ containers (needs the user's sudo for Docker setup only).
   a wrong key, a reordered epoch and a missing epoch are all rejected;
   a gap triggers `Range` then `Snapshot`; an expired entry is dropped;
   a revoked `jti`, credential and key are each rejected, and a bound
-  stream is cancelled; a constantly delayed epoch stream makes the view
-  stale; a stale view closes open streams; a clock up to `skew` behind
+  stream is cancelled; a request of more than `B_max` entries keeps every
+  epoch complete (Section 4.3), also after a restart; a constantly
+  delayed epoch stream makes the view stale; a stale view closes open streams; a clock up to `skew` behind
   keeps the bound and raises no alarm; an epoch from the future raises
   one alarm, stops RPCs and streams, and the service recovers only when
   its clock is corrected; R2 runs in the order of Section 8.
@@ -568,6 +589,14 @@ containers (needs the user's sudo for Docker setup only).
    Section 6.6.
 
 ## 15. Changes
+
+**0.4**
+
+- Completeness is stated as an invariant of `issued_at`: every entry accepted
+  before it is in that epoch or an earlier one. An epoch that leaves accepted
+  entries pending is stamped with the acceptance time of the oldest of them,
+  not with the time it was closed (4.1, 4.3, 6.5, 12). Before, a request of
+  more than `B_max` entries broke this.
 
 **0.3**
 

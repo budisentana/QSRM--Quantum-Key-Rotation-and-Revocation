@@ -9,6 +9,7 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"sync/atomic"
 	"testing"
 	"time"
 
@@ -119,6 +120,92 @@ func TestClosesAtTBatch(t *testing.T) {
 	if len(es[0].Entries) != 2 {
 		t.Fatalf("%d entries", len(es[0].Entries))
 	}
+}
+
+// stepClock moves on by a second at every reading, so that closing an epoch
+// is always later than accepting its entries.
+func stepClock() func() time.Time {
+	var n atomic.Int64
+	base := time.Now().Add(-time.Hour)
+	return func() time.Time { return base.Add(time.Duration(n.Add(1)) * time.Second) }
+}
+
+// checkComplete checks the invariant of Section 4.3: an entry accepted
+// before an epoch's issued_at is in that epoch or an earlier one.
+func checkComplete(t testing.TB, es []*epoch.Epoch, accepted map[string]time.Time) {
+	t.Helper()
+	in := map[string]uint64{}
+	for _, e := range es {
+		for _, en := range e.Entries {
+			in[string(en.ID)] = e.Number
+		}
+	}
+	for id, at := range accepted {
+		if in[id] == 0 {
+			t.Fatalf("%s is in no epoch", id)
+		}
+		for _, e := range es {
+			if at.Before(time.Unix(int64(e.IssuedAt), 0)) && in[id] > e.Number {
+				t.Fatalf("epoch %d has issued_at %d, but %s, accepted at %d, is only in epoch %d",
+					e.Number, e.IssuedAt, id, at.Unix(), in[id])
+			}
+		}
+	}
+	for i := 1; i < len(es); i++ {
+		if es[i].IssuedAt < es[i-1].IssuedAt {
+			t.Fatalf("issued_at goes back at epoch %d", es[i].Number)
+		}
+	}
+}
+
+func revokeNoting(t testing.TB, c *CP, es []epoch.Entry, accepted map[string]time.Time) {
+	t.Helper()
+	at, err := c.Revoke(es)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, e := range es {
+		accepted[string(e.ID)] = at
+	}
+}
+
+func TestCompleteness(t *testing.T) {
+	c := start(t, Config{TBatch: 20 * time.Millisecond, THB: time.Hour, Now: stepClock()})
+	accepted := map[string]time.Time{}
+	revokeNoting(t, c, toks(0, 2*DefaultBMax+5), accepted)
+	es := waitEpoch(t, c, 3)
+	checkChain(t, c, es)
+	if len(es) != 3 || len(es[0].Entries) != DefaultBMax || len(es[1].Entries) != DefaultBMax || len(es[2].Entries) != 5 {
+		t.Fatalf("got %d epochs", len(es))
+	}
+	checkComplete(t, es, accepted)
+	// An epoch that leaves nothing pending is stamped with the time it closes.
+	if last := accepted["jti-0000"].Unix(); int64(es[2].IssuedAt) <= last {
+		t.Fatalf("last epoch issued at %d, entries accepted at %d", es[2].IssuedAt, last)
+	}
+}
+
+// The store has no acceptance times; entries pending after a restart must
+// still not be missing from an epoch that claims to be complete.
+func TestCompletenessAfterRestart(t *testing.T) {
+	now := stepClock()
+	cfg := Config{Signer: testSigner(t), BMax: 64, TBatch: time.Hour, THB: time.Hour, Now: now,
+		StorePath: filepath.Join(t.TempDir(), "epochs.log")}
+	c, err := New(cfg)
+	if err != nil {
+		t.Fatal(err)
+	}
+	accepted := map[string]time.Time{}
+	revokeNoting(t, c, toks(0, 64), accepted)
+	waitEpoch(t, c, 1)
+	revokeNoting(t, c, toks(100, 7), accepted)
+	c.Close()
+
+	cfg.BMax, cfg.TBatch = 3, 10*time.Millisecond // 7 pending: 3 + 3 + 1
+	c = start(t, cfg)
+	es := waitEpoch(t, c, 4)
+	checkChain(t, c, es)
+	checkComplete(t, es, accepted)
 }
 
 func TestHeartbeats(t *testing.T) {

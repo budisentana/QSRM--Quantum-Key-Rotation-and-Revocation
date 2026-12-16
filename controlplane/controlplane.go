@@ -67,7 +67,7 @@ type CP struct {
 	once  sync.Once
 
 	// Owned by the loop goroutine.
-	pending []epoch.Entry
+	pending []pendingEntry
 
 	mu       sync.RWMutex
 	accepted *epoch.Set // every accepted entry: dedup and Check
@@ -89,6 +89,12 @@ type Stats struct {
 type record struct {
 	e  *epoch.Epoch
 	pb *qsrmpb.Epoch // shared, read-only
+}
+
+// pendingEntry is an accepted entry that is not yet in an epoch.
+type pendingEntry struct {
+	epoch.Entry
+	at uint64 // when it was accepted, Unix seconds rounded down
 }
 
 type revokeReq struct {
@@ -136,9 +142,13 @@ func New(cfg Config) (*CP, error) {
 // load replays the store: the chain continues where it stopped, and entries
 // that were acknowledged but not yet in an epoch are pending again.
 func (c *CP) load() error {
-	open := map[string]epoch.Entry{}
+	open := map[string]pendingEntry{}
 	key := func(e epoch.Entry) string { return string(rune(e.Type)) + string(e.ID) }
 	var order []string
+	// The store has no acceptance times. An entry was accepted after the
+	// epochs stored before it were closed, so the last issued_at is a lower
+	// bound, which is the safe side for issuedAt.
+	var since uint64
 	st, err := openStore(c.cfg.StorePath, c.cfg.Sync, func(e *epoch.Epoch) error {
 		if e.Number != c.last.Last+1 || e.Prev != c.last.Hash {
 			return fmt.Errorf("controlplane: store: epoch %d does not follow %d", e.Number, c.last.Last)
@@ -149,12 +159,13 @@ func (c *CP) load() error {
 			delete(open, key(en))
 		}
 		c.append(e)
+		since = e.IssuedAt
 		return nil
 	}, func(en epoch.Entry) {
 		if _, ok := open[key(en)]; !ok {
 			order = append(order, key(en))
+			open[key(en)] = pendingEntry{en, since}
 		}
-		open[key(en)] = en
 		c.accepted.Add(en)
 	})
 	if err != nil {
@@ -266,9 +277,20 @@ func (c *CP) accept(es []epoch.Entry) revokeResp {
 				return revokeResp{err: err}
 			}
 		}
-		c.pending = append(c.pending, e)
+		c.pending = append(c.pending, pendingEntry{e, uint64(at.Unix())})
 	}
 	return revokeResp{at: at}
+}
+
+// issuedAt is the issued_at of an epoch that is closed at now and leaves the
+// entries left pending. Every entry accepted before it must be in this epoch
+// or an earlier one (Section 4.3), so it is not later than the acceptance of
+// any entry left.
+func issuedAt(now uint64, left []pendingEntry) uint64 {
+	for _, p := range left {
+		now = min(now, p.at)
+	}
+	return now
 }
 
 // closeEpoch signs, stores and publishes an epoch with the first n pending
@@ -277,7 +299,11 @@ func (c *CP) accept(es []epoch.Entry) revokeResp {
 func (c *CP) closeEpoch(n int) {
 	now := uint64(c.cfg.Now().Unix())
 	t0 := time.Now()
-	e, err := epoch.Sign(c.cfg.Signer, c.last.Last+1, c.last.Hash, now, c.pending[:n])
+	es := make([]epoch.Entry, n)
+	for i, p := range c.pending[:n] {
+		es[i] = p.Entry
+	}
+	e, err := epoch.Sign(c.cfg.Signer, c.last.Last+1, c.last.Hash, issuedAt(now, c.pending[n:]), es)
 	sign := time.Since(t0)
 	if err == nil && c.store != nil {
 		err = c.store.epoch(e)

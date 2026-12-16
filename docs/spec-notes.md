@@ -1,8 +1,8 @@
 # Notes on protocol.md from the implementation
 
 Points found while implementing v0.1. **Points 1, 2, 3, 13 and 15 are part
-of the spec since v0.2 or v0.3** and the code follows them; they are kept here for the reasons and
-the tests. The other points are still departures or additions of the code,
+of the spec since v0.2 or v0.3, and point 17 since v0.4,** and the code
+follows them; they are kept here for the reasons and the tests. The other points are still departures or additions of the code,
 to be accepted or rejected for a later version. Numbers do not change.
 
 ## Changes needed for the claimed bound on Δ
@@ -74,6 +74,17 @@ to be accepted or rejected for a later version. Numbers do not change.
     reopen the gap in a partition.
 16. **All load comes from the Go driver (11).** ghz cannot compute QSAM's
     per-RPC tags, and one generator keeps tokens and sessions comparable.
+17. *In v0.4.* **An epoch could claim to be complete when it was not (4.3,
+    6.5).** When one request carried more than `B_max` entries, every full
+    epoch was stamped with the time it was closed, although accepted entries
+    were still waiting for the next one. A service cut off between the two
+    epochs then counted its staleness from a time after the acceptance of a
+    revocation it did not have, so `Δ ≤ S + skew` could be exceeded by the
+    time between acceptance and closing. `issued_at` is now at most the
+    acceptance time of the oldest entry left pending (`TestCompleteness`).
+    The store keeps no acceptance times; after a restart the `issued_at` of
+    the last epoch stored before the entry stands in, which is never later
+    (`TestCompletenessAfterRestart`).
 
 ## Open questions (Section 14)
 
