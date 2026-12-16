@@ -1,0 +1,193 @@
+2026/12/16 16:48:12 control plane on 127.0.0.1:40921, admin on 127.0.0.1:44611, next epoch 1
+2026/12/16 16:49:16 alg=ML-DSA-44 mode=push m=5 rate=0                           bytes_per_service_hour       9.388 [9.386, 9.389] MB
+2026/12/16 16:49:16 alg=ML-DSA-44 mode=push m=5 rate=0                           cp_cpu                       0.1385 [0.1356, 0.145] % of a core
+2026/12/16 16:49:16 control plane on 127.0.0.1:37253, admin on 127.0.0.1:39365, next epoch 1
+2026/12/16 16:50:20 alg=ML-DSA-44 mode=push m=5 rate=10                          bytes_per_service_hour       48.18 [45.61, 52.88] MB
+2026/12/16 16:50:20 alg=ML-DSA-44 mode=push m=5 rate=10                          cp_cpu                       1.143 [1.012, 1.243] % of a core
+2026/12/16 16:50:21 alg=ML-DSA-44 mode=push m=5 rate=10                          revocation_held_by_all       100.7 [94.07, 101] ms
+2026/12/16 16:50:21 control plane on 127.0.0.1:41557, admin on 127.0.0.1:39199, next epoch 1
+2026/12/16 16:51:25 alg=ML-DSA-44 mode=pull m=5 rate=0                           bytes_per_service_hour       9.921 [9.909, 9.924] MB
+2026/12/16 16:51:25 alg=ML-DSA-44 mode=pull m=5 rate=0                           cp_cpu                       0.2186 [0.2129, 0.2325] % of a core
+2026/12/16 16:51:25 control plane on 127.0.0.1:43839, admin on 127.0.0.1:46679, next epoch 1
+2026/12/16 16:52:29 alg=ML-DSA-44 mode=pull m=5 rate=10                          bytes_per_service_hour       46.84 [42.14, 51.23] MB
+2026/12/16 16:52:29 alg=ML-DSA-44 mode=pull m=5 rate=10                          cp_cpu                       0.9137 [0.8662, 0.9812] % of a core
+2026/12/16 16:52:31 alg=ML-DSA-44 mode=pull m=5 rate=10                          revocation_held_by_all       624.9 [580.7, 688.3] ms
+2026/12/16 16:52:31 control plane on 127.0.0.1:46013, admin on 127.0.0.1:41843, next epoch 1
+2026/12/16 16:53:35 alg=ML-DSA-65 mode=push m=5 rate=0                           bytes_per_service_hour       12.59 [12.58, 12.61] MB
+2026/12/16 16:53:35 alg=ML-DSA-65 mode=push m=5 rate=0                           cp_cpu                       0.1628 [0.1569, 0.1742] % of a core
+2026/12/16 16:53:35 control plane on 127.0.0.1:33783, admin on 127.0.0.1:33519, next epoch 1
+2026/12/16 16:54:39 alg=ML-DSA-65 mode=push m=5 rate=10                          bytes_per_service_hour       63.93 [57.73, 70.71] MB
+2026/12/16 16:54:39 alg=ML-DSA-65 mode=push m=5 rate=10                          cp_cpu                       1.31 [1.113, 1.418] % of a core
+2026/12/16 16:54:40 alg=ML-DSA-65 mode=push m=5 rate=10                          revocation_held_by_all       100.8 [95.57, 101] ms
+2026/12/16 16:54:40 control plane on 127.0.0.1:40483, admin on 127.0.0.1:41607, next epoch 1
+2026/12/16 16:55:44 alg=ML-DSA-65 mode=pull m=5 rate=0                           bytes_per_service_hour       13.13 [13.12, 13.14] MB
+2026/12/16 16:55:44 alg=ML-DSA-65 mode=pull m=5 rate=0                           cp_cpu                       0.25 [0.2301, 0.2576] % of a core
+2026/12/16 16:55:44 control plane on 127.0.0.1:45623, admin on 127.0.0.1:45729, next epoch 1
+2026/12/16 16:56:48 alg=ML-DSA-65 mode=pull m=5 rate=10                          bytes_per_service_hour       65.42 [62.91, 69.36] MB
+2026/12/16 16:56:48 alg=ML-DSA-65 mode=pull m=5 rate=10                          cp_cpu                       1.142 [1.069, 1.212] % of a core
+2026/12/16 16:56:50 alg=ML-DSA-65 mode=pull m=5 rate=10                          revocation_held_by_all       608.8 [580.5, 637.6] ms
+2026/12/16 16:56:50 control plane on 127.0.0.1:37331, admin on 127.0.0.1:39827, next epoch 1
+2026/12/16 16:57:54 alg=Ed25519 mode=push m=5 rate=0                             bytes_per_service_hour       0.8995 [0.8994, 0.8995] MB
+2026/12/16 16:57:54 alg=Ed25519 mode=push m=5 rate=0                             cp_cpu                       0.1091 [0.1042, 0.1119] % of a core
+2026/12/16 16:57:54 control plane on 127.0.0.1:36327, admin on 127.0.0.1:41723, next epoch 1
+2026/12/16 16:58:58 alg=Ed25519 mode=push m=5 rate=10                            bytes_per_service_hour       5.638 [5.133, 5.964] MB
+2026/12/16 16:58:58 alg=Ed25519 mode=push m=5 rate=10                            cp_cpu                       0.9559 [0.8983, 1.041] % of a core
+2026/12/16 16:58:59 alg=Ed25519 mode=push m=5 rate=10                            revocation_held_by_all       100.6 [94.64, 100.8] ms
+2026/12/16 16:58:59 control plane on 127.0.0.1:42937, admin on 127.0.0.1:36827, next epoch 1
+2026/12/16 17:00:03 alg=Ed25519 mode=pull m=5 rate=0                             bytes_per_service_hour       1.429 [1.388, 1.445] MB
+2026/12/16 17:00:03 alg=Ed25519 mode=pull m=5 rate=0                             cp_cpu                       0.1902 [0.1774, 0.1976] % of a core
+2026/12/16 17:00:03 control plane on 127.0.0.1:41717, admin on 127.0.0.1:45591, next epoch 1
+2026/12/16 17:01:07 alg=Ed25519 mode=pull m=5 rate=10                            bytes_per_service_hour       4.436 [4.066, 4.717] MB
+2026/12/16 17:01:07 alg=Ed25519 mode=pull m=5 rate=10                            cp_cpu                       0.8089 [0.7321, 0.8491] % of a core
+2026/12/16 17:01:09 alg=Ed25519 mode=pull m=5 rate=10                            revocation_held_by_all       609.3 [572.6, 653.1] ms
+2026/12/16 17:01:15 mode=push m=5                                                keyset_held_by_all           1.48 [1.359, 1.601] ms
+2026/12/16 17:01:20 mode=push m=5                                                keyset_idle_bytes_per_service_hour 0 [0, 0] MB
+2026/12/16 17:01:20 mode=push m=5 done
+2026/12/16 17:01:52 mode=pull m=5                                                keyset_held_by_all           851.3 [832.6, 866.7] ms
+2026/12/16 17:01:57 mode=pull m=5                                                keyset_idle_bytes_per_service_hour 20.25 [20.25, 20.25] MB
+2026/12/16 17:01:57 mode=pull m=5 done
+2026/12/16 17:01:57 control plane on 127.0.0.1:44951, admin on 127.0.0.1:39343, next epoch 1
+2026/12/16 17:03:01 alg=ML-DSA-44 mode=push m=10 rate=0                          bytes_per_service_hour       9.388 [9.386, 9.389] MB
+2026/12/16 17:03:01 alg=ML-DSA-44 mode=push m=10 rate=0                          cp_cpu                       0.1861 [0.181, 0.19] % of a core
+2026/12/16 17:03:01 control plane on 127.0.0.1:40341, admin on 127.0.0.1:45479, next epoch 1
+2026/12/16 17:04:05 alg=ML-DSA-44 mode=push m=10 rate=10                         bytes_per_service_hour       48.31 [45.72, 52.92] MB
+2026/12/16 17:04:05 alg=ML-DSA-44 mode=push m=10 rate=10                         cp_cpu                       1.432 [1.313, 1.494] % of a core
+2026/12/16 17:04:06 alg=ML-DSA-44 mode=push m=10 rate=10                         revocation_held_by_all       100.9 [90.46, 101.2] ms
+2026/12/16 17:04:06 control plane on 127.0.0.1:39615, admin on 127.0.0.1:40187, next epoch 1
+2026/12/16 17:05:10 alg=ML-DSA-44 mode=pull m=10 rate=0                          bytes_per_service_hour       9.925 [9.9, 9.937] MB
+2026/12/16 17:05:10 alg=ML-DSA-44 mode=pull m=10 rate=0                          cp_cpu                       0.3554 [0.3451, 0.378] % of a core
+2026/12/16 17:05:10 control plane on 127.0.0.1:36103, admin on 127.0.0.1:35019, next epoch 1
+2026/12/16 17:06:14 alg=ML-DSA-44 mode=pull m=10 rate=10                         bytes_per_service_hour       46.26 [43.21, 51.42] MB
+2026/12/16 17:06:14 alg=ML-DSA-44 mode=pull m=10 rate=10                         cp_cpu                       1.147 [1.023, 1.238] % of a core
+2026/12/16 17:06:15 alg=ML-DSA-44 mode=pull m=10 rate=10                         revocation_held_by_all       706.3 [655.3, 733.4] ms
+2026/12/16 17:06:15 control plane on 127.0.0.1:39433, admin on 127.0.0.1:40489, next epoch 1
+2026/12/16 17:07:20 alg=ML-DSA-65 mode=push m=10 rate=0                          bytes_per_service_hour       12.59 [12.58, 12.6] MB
+2026/12/16 17:07:20 alg=ML-DSA-65 mode=push m=10 rate=0                          cp_cpu                       0.2146 [0.1991, 0.226] % of a core
+2026/12/16 17:07:20 control plane on 127.0.0.1:41341, admin on 127.0.0.1:42201, next epoch 1
+2026/12/16 17:08:24 alg=ML-DSA-65 mode=push m=10 rate=10                         bytes_per_service_hour       63.99 [57.77, 64.29] MB
+2026/12/16 17:08:24 alg=ML-DSA-65 mode=push m=10 rate=10                         cp_cpu                       1.383 [1.272, 1.546] % of a core
+2026/12/16 17:08:25 alg=ML-DSA-65 mode=push m=10 rate=10                         revocation_held_by_all       101 [90.74, 101.2] ms
+2026/12/16 17:08:25 control plane on 127.0.0.1:42583, admin on 127.0.0.1:38475, next epoch 1
+2026/12/16 17:09:29 alg=ML-DSA-65 mode=pull m=10 rate=0                          bytes_per_service_hour       13.1 [13.07, 13.12] MB
+2026/12/16 17:09:29 alg=ML-DSA-65 mode=pull m=10 rate=0                          cp_cpu                       0.3799 [0.3601, 0.399] % of a core
+2026/12/16 17:09:29 control plane on 127.0.0.1:44591, admin on 127.0.0.1:43569, next epoch 1
+2026/12/16 17:10:33 alg=ML-DSA-65 mode=pull m=10 rate=10                         bytes_per_service_hour       62.91 [58.58, 63.46] MB
+2026/12/16 17:10:33 alg=ML-DSA-65 mode=pull m=10 rate=10                         cp_cpu                       1.219 [1.149, 1.298] % of a core
+2026/12/16 17:10:35 alg=ML-DSA-65 mode=pull m=10 rate=10                         revocation_held_by_all       595.6 [561, 640.3] ms
+2026/12/16 17:10:35 control plane on 127.0.0.1:39761, admin on 127.0.0.1:39973, next epoch 1
+2026/12/16 17:11:39 alg=Ed25519 mode=push m=10 rate=0                            bytes_per_service_hour       0.8993 [0.8993, 0.8993] MB
+2026/12/16 17:11:39 alg=Ed25519 mode=push m=10 rate=0                            cp_cpu                       0.1533 [0.1497, 0.1578] % of a core
+2026/12/16 17:11:39 control plane on 127.0.0.1:44991, admin on 127.0.0.1:45571, next epoch 1
+2026/12/16 17:12:43 alg=Ed25519 mode=push m=10 rate=10                           bytes_per_service_hour       6.25 [5.524, 6.763] MB
+2026/12/16 17:12:43 alg=Ed25519 mode=push m=10 rate=10                           cp_cpu                       1.347 [1.143, 1.478] % of a core
+2026/12/16 17:12:44 alg=Ed25519 mode=push m=10 rate=10                           revocation_held_by_all       100.8 [96.86, 101] ms
+2026/12/16 17:12:44 control plane on 127.0.0.1:46501, admin on 127.0.0.1:43003, next epoch 1
+2026/12/16 17:13:48 alg=Ed25519 mode=pull m=10 rate=0                            bytes_per_service_hour       1.412 [1.398, 1.418] MB
+2026/12/16 17:13:48 alg=Ed25519 mode=pull m=10 rate=0                            cp_cpu                       0.3527 [0.3187, 0.3714] % of a core
+2026/12/16 17:13:48 control plane on 127.0.0.1:34301, admin on 127.0.0.1:42575, next epoch 1
+2026/12/16 17:14:52 alg=Ed25519 mode=pull m=10 rate=10                           bytes_per_service_hour       4.517 [4.281, 4.701] MB
+2026/12/16 17:14:52 alg=Ed25519 mode=pull m=10 rate=10                           cp_cpu                       0.9216 [0.8847, 0.9971] % of a core
+2026/12/16 17:14:54 alg=Ed25519 mode=pull m=10 rate=10                           revocation_held_by_all       628.8 [598.1, 656.8] ms
+2026/12/16 17:14:59 mode=push m=10                                               keyset_held_by_all           2.038 [1.945, 2.296] ms
+2026/12/16 17:15:04 mode=push m=10                                               keyset_idle_bytes_per_service_hour 0 [0, 0] MB
+2026/12/16 17:15:04 mode=push m=10 done
+2026/12/16 17:15:40 mode=pull m=10                                               keyset_held_by_all           956.7 [944.5, 972.4] ms
+2026/12/16 17:15:45 mode=pull m=10                                               keyset_idle_bytes_per_service_hour 20.25 [20.25, 20.25] MB
+2026/12/16 17:15:45 mode=pull m=10 done
+2026/12/16 17:15:45 control plane on 127.0.0.1:43291, admin on 127.0.0.1:41585, next epoch 1
+2026/12/16 17:16:49 alg=ML-DSA-44 mode=push m=20 rate=0                          bytes_per_service_hour       9.387 [9.386, 9.388] MB
+2026/12/16 17:16:49 alg=ML-DSA-44 mode=push m=20 rate=0                          cp_cpu                       0.2562 [0.2494, 0.262] % of a core
+2026/12/16 17:16:49 control plane on 127.0.0.1:37241, admin on 127.0.0.1:41889, next epoch 1
+2026/12/16 17:17:53 alg=ML-DSA-44 mode=push m=20 rate=10                         bytes_per_service_hour       48.3 [47.82, 52.82] MB
+2026/12/16 17:17:53 alg=ML-DSA-44 mode=push m=20 rate=10                         cp_cpu                       1.741 [1.599, 1.868] % of a core
+2026/12/16 17:17:54 alg=ML-DSA-44 mode=push m=20 rate=10                         revocation_held_by_all       99.82 [93.96, 101.4] ms
+2026/12/16 17:17:54 control plane on 127.0.0.1:39703, admin on 127.0.0.1:44275, next epoch 1
+2026/12/16 17:18:58 alg=ML-DSA-44 mode=pull m=20 rate=0                          bytes_per_service_hour       9.913 [9.895, 9.924] MB
+2026/12/16 17:18:58 alg=ML-DSA-44 mode=pull m=20 rate=0                          cp_cpu                       0.628 [0.5923, 0.6407] % of a core
+2026/12/16 17:18:58 control plane on 127.0.0.1:35189, admin on 127.0.0.1:35485, next epoch 1
+2026/12/16 17:20:02 alg=ML-DSA-44 mode=pull m=20 rate=10                         bytes_per_service_hour       44.51 [42.18, 47.2] MB
+2026/12/16 17:20:02 alg=ML-DSA-44 mode=pull m=20 rate=10                         cp_cpu                       1.385 [1.295, 1.457] % of a core
+2026/12/16 17:20:04 alg=ML-DSA-44 mode=pull m=20 rate=10                         revocation_held_by_all       722.9 [686.2, 760.2] ms
+2026/12/16 17:20:04 control plane on 127.0.0.1:35175, admin on 127.0.0.1:35869, next epoch 1
+2026/12/16 17:21:08 alg=ML-DSA-65 mode=push m=20 rate=0                          bytes_per_service_hour       12.59 [12.59, 12.6] MB
+2026/12/16 17:21:08 alg=ML-DSA-65 mode=push m=20 rate=0                          cp_cpu                       0.2619 [0.2525, 0.2702] % of a core
+2026/12/16 17:21:08 control plane on 127.0.0.1:43393, admin on 127.0.0.1:32815, next epoch 1
+2026/12/16 17:22:12 alg=ML-DSA-65 mode=push m=20 rate=10                         bytes_per_service_hour       64.12 [57.98, 67.6] MB
+2026/12/16 17:22:12 alg=ML-DSA-65 mode=push m=20 rate=10                         cp_cpu                       1.804 [1.715, 1.905] % of a core
+2026/12/16 17:22:13 alg=ML-DSA-65 mode=push m=20 rate=10                         revocation_held_by_all       101.3 [93.68, 101.6] ms
+2026/12/16 17:22:13 control plane on 127.0.0.1:45219, admin on 127.0.0.1:36717, next epoch 1
+2026/12/16 17:23:17 alg=ML-DSA-65 mode=pull m=20 rate=0                          bytes_per_service_hour       13.11 [13.1, 13.12] MB
+2026/12/16 17:23:17 alg=ML-DSA-65 mode=pull m=20 rate=0                          cp_cpu                       0.6657 [0.6246, 0.6996] % of a core
+2026/12/16 17:23:17 control plane on 127.0.0.1:42751, admin on 127.0.0.1:46187, next epoch 1
+2026/12/16 17:24:22 alg=ML-DSA-65 mode=pull m=20 rate=10                         bytes_per_service_hour       62.85 [59.26, 69.09] MB
+2026/12/16 17:24:22 alg=ML-DSA-65 mode=pull m=20 rate=10                         cp_cpu                       1.458 [1.409, 1.592] % of a core
+2026/12/16 17:24:23 alg=ML-DSA-65 mode=pull m=20 rate=10                         revocation_held_by_all       686.8 [651.1, 735.1] ms
+2026/12/16 17:24:23 control plane on 127.0.0.1:43133, admin on 127.0.0.1:38833, next epoch 1
+2026/12/16 17:25:27 alg=Ed25519 mode=push m=20 rate=0                            bytes_per_service_hour       0.8994 [0.8993, 0.8994] MB
+2026/12/16 17:25:27 alg=Ed25519 mode=push m=20 rate=0                            cp_cpu                       0.2061 [0.2006, 0.2097] % of a core
+2026/12/16 17:25:27 control plane on 127.0.0.1:38651, admin on 127.0.0.1:38387, next epoch 1
+2026/12/16 17:26:32 alg=Ed25519 mode=push m=20 rate=10                           bytes_per_service_hour       5.985 [5.667, 6.219] MB
+2026/12/16 17:26:32 alg=Ed25519 mode=push m=20 rate=10                           cp_cpu                       1.56 [1.483, 1.641] % of a core
+2026/12/16 17:26:32 alg=Ed25519 mode=push m=20 rate=10                           revocation_held_by_all       101.2 [99.49, 101.3] ms
+2026/12/16 17:26:32 control plane on 127.0.0.1:43857, admin on 127.0.0.1:39335, next epoch 1
+2026/12/16 17:27:36 alg=Ed25519 mode=pull m=20 rate=0                            bytes_per_service_hour       1.429 [1.419, 1.442] MB
+2026/12/16 17:27:36 alg=Ed25519 mode=pull m=20 rate=0                            cp_cpu                       0.5617 [0.552, 0.5718] % of a core
+2026/12/16 17:27:36 control plane on 127.0.0.1:39703, admin on 127.0.0.1:36827, next epoch 1
+2026/12/16 17:28:41 alg=Ed25519 mode=pull m=20 rate=10                           bytes_per_service_hour       4.597 [4.323, 4.752] MB
+2026/12/16 17:28:41 alg=Ed25519 mode=pull m=20 rate=10                           cp_cpu                       1.199 [1.15, 1.273] % of a core
+2026/12/16 17:28:42 alg=Ed25519 mode=pull m=20 rate=10                           revocation_held_by_all       703.8 [669.1, 736.4] ms
+2026/12/16 17:28:48 mode=push m=20                                               keyset_held_by_all           3.093 [2.963, 3.503] ms
+2026/12/16 17:28:53 mode=push m=20                                               keyset_idle_bytes_per_service_hour 0 [0, 0] MB
+2026/12/16 17:28:53 mode=push m=20 done
+2026/12/16 17:29:29 mode=pull m=20                                               keyset_held_by_all           971.8 [966.5, 983.9] ms
+2026/12/16 17:29:34 mode=pull m=20                                               keyset_idle_bytes_per_service_hour 20.24 [20.24, 20.24] MB
+2026/12/16 17:29:34 mode=pull m=20 done
+2026/12/16 17:29:34 control plane on 127.0.0.1:40053, admin on 127.0.0.1:46455, next epoch 1
+2026/12/16 17:30:39 alg=ML-DSA-44 mode=push m=50 rate=0                          bytes_per_service_hour       9.387 [9.385, 9.388] MB
+2026/12/16 17:30:39 alg=ML-DSA-44 mode=push m=50 rate=0                          cp_cpu                       0.4074 [0.4056, 0.4154] % of a core
+2026/12/16 17:30:39 control plane on 127.0.0.1:33823, admin on 127.0.0.1:41663, next epoch 1
+2026/12/16 17:31:43 alg=ML-DSA-44 mode=push m=50 rate=10                         bytes_per_service_hour       48.29 [43.47, 52.89] MB
+2026/12/16 17:31:43 alg=ML-DSA-44 mode=push m=50 rate=10                         cp_cpu                       2.595 [2.283, 2.746] % of a core
+2026/12/16 17:31:44 alg=ML-DSA-44 mode=push m=50 rate=10                         revocation_held_by_all       101.8 [96.63, 102.1] ms
+2026/12/16 17:31:44 control plane on 127.0.0.1:39883, admin on 127.0.0.1:45907, next epoch 1
+2026/12/16 17:32:48 alg=ML-DSA-44 mode=pull m=50 rate=0                          bytes_per_service_hour       9.914 [9.899, 9.928] MB
+2026/12/16 17:32:48 alg=ML-DSA-44 mode=pull m=50 rate=0                          cp_cpu                       1.36 [1.325, 1.415] % of a core
+2026/12/16 17:32:48 control plane on 127.0.0.1:44653, admin on 127.0.0.1:32935, next epoch 1
+2026/12/16 17:33:52 alg=ML-DSA-44 mode=pull m=50 rate=10                         bytes_per_service_hour       46.29 [44.18, 48.73] MB
+2026/12/16 17:33:52 alg=ML-DSA-44 mode=pull m=50 rate=10                         cp_cpu                       2.189 [2.093, 2.276] % of a core
+2026/12/16 17:33:54 alg=ML-DSA-44 mode=pull m=50 rate=10                         revocation_held_by_all       825.2 [787.1, 868.2] ms
+2026/12/16 17:33:54 control plane on 127.0.0.1:40323, admin on 127.0.0.1:44163, next epoch 1
+2026/12/16 17:34:58 alg=ML-DSA-65 mode=push m=50 rate=0                          bytes_per_service_hour       12.59 [12.58, 12.61] MB
+2026/12/16 17:34:58 alg=ML-DSA-65 mode=push m=50 rate=0                          cp_cpu                       0.4258 [0.4206, 0.4395] % of a core
+2026/12/16 17:34:58 control plane on 127.0.0.1:41979, admin on 127.0.0.1:41987, next epoch 1
+2026/12/16 17:36:03 alg=ML-DSA-65 mode=push m=50 rate=10                         bytes_per_service_hour       67.94 [64.12, 70.69] MB
+2026/12/16 17:36:03 alg=ML-DSA-65 mode=push m=50 rate=10                         cp_cpu                       2.797 [2.612, 2.903] % of a core
+2026/12/16 17:36:03 alg=ML-DSA-65 mode=push m=50 rate=10                         revocation_held_by_all       101.9 [96.34, 102.2] ms
+2026/12/16 17:36:03 control plane on 127.0.0.1:45525, admin on 127.0.0.1:42417, next epoch 1
+2026/12/16 17:37:08 alg=ML-DSA-65 mode=pull m=50 rate=0                          bytes_per_service_hour       13.11 [13.1, 13.13] MB
+2026/12/16 17:37:08 alg=ML-DSA-65 mode=pull m=50 rate=0                          cp_cpu                       1.369 [1.327, 1.432] % of a core
+2026/12/16 17:37:08 control plane on 127.0.0.1:43265, admin on 127.0.0.1:44201, next epoch 1
+2026/12/16 17:38:12 alg=ML-DSA-65 mode=pull m=50 rate=10                         bytes_per_service_hour       62.37 [56.63, 64.65] MB
+2026/12/16 17:38:12 alg=ML-DSA-65 mode=pull m=50 rate=10                         cp_cpu                       2.242 [2.161, 2.353] % of a core
+2026/12/16 17:38:14 alg=ML-DSA-65 mode=pull m=50 rate=10                         revocation_held_by_all       830.8 [788.2, 884.2] ms
+2026/12/16 17:38:14 control plane on 127.0.0.1:34833, admin on 127.0.0.1:37971, next epoch 1
+2026/12/16 17:39:18 alg=Ed25519 mode=push m=50 rate=0                            bytes_per_service_hour       0.8994 [0.8993, 0.8995] MB
+2026/12/16 17:39:18 alg=Ed25519 mode=push m=50 rate=0                            cp_cpu                       0.3619 [0.3566, 0.3719] % of a core
+2026/12/16 17:39:18 control plane on 127.0.0.1:42501, admin on 127.0.0.1:35277, next epoch 1
+2026/12/16 17:40:23 alg=Ed25519 mode=push m=50 rate=10                           bytes_per_service_hour       6.056 [5.676, 6.343] MB
+2026/12/16 17:40:23 alg=Ed25519 mode=push m=50 rate=10                           cp_cpu                       2.381 [2.263, 2.454] % of a core
+2026/12/16 17:40:23 alg=Ed25519 mode=push m=50 rate=10                           revocation_held_by_all       100 [93.34, 102] ms
+2026/12/16 17:40:23 control plane on 127.0.0.1:42011, admin on 127.0.0.1:39581, next epoch 1
+2026/12/16 17:41:28 alg=Ed25519 mode=pull m=50 rate=0                            bytes_per_service_hour       1.426 [1.416, 1.433] MB
+2026/12/16 17:41:28 alg=Ed25519 mode=pull m=50 rate=0                            cp_cpu                       1.379 [1.291, 1.403] % of a core
+2026/12/16 17:41:28 control plane on 127.0.0.1:34001, admin on 127.0.0.1:44617, next epoch 1
+2026/12/16 17:42:32 alg=Ed25519 mode=pull m=50 rate=10                           bytes_per_service_hour       4.452 [4.102, 4.714] MB
+2026/12/16 17:42:32 alg=Ed25519 mode=pull m=50 rate=10                           cp_cpu                       1.884 [1.791, 1.965] % of a core
+2026/12/16 17:42:34 alg=Ed25519 mode=pull m=50 rate=10                           revocation_held_by_all       852 [801.1, 893.2] ms
+2026/12/16 17:42:40 mode=push m=50                                               keyset_held_by_all           6.609 [6.253, 7.52] ms
+2026/12/16 17:42:45 mode=push m=50                                               keyset_idle_bytes_per_service_hour 0 [0, 0] MB
+2026/12/16 17:42:45 mode=push m=50 done
+2026/12/16 17:43:21 mode=pull m=50                                               keyset_held_by_all           993.8 [990.4, 996.6] ms
+2026/12/16 17:43:26 mode=pull m=50                                               keyset_idle_bytes_per_service_hour 20.26 [20.26, 20.26] MB
+2026/12/16 17:43:26 mode=pull m=50 done
+2026/12/16 17:43:26 done

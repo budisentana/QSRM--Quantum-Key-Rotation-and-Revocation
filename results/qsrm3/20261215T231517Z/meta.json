@@ -1,7 +1,7 @@
 {
   "experiment": "qsrm3",
   "timestamp_utc": "20261215T231517Z",
-  "status": "valid",
+  "status": "superseded",
   "not_valid_because": [],
   "args": "-exp qsrm3 -reps 30 -bin /home/budi/projects/qsrm/bin -out /home/budi/projects/qsrm/results/qsrm3/20261215T231517Z",
   "qsrm_commit": "3aecb17278004c690dd68cf4aa7e6aa9f1211246",
@@ -20,5 +20,8 @@
   "other_containers_running": 4,
   "duration_s": 3316,
   "kernel": "7.0.0-44-generic",
-  "network": "host loopback"
+  "network": "host loopback",
+  "original_status": "valid",
+  "superseded_by": "results/qsrm3/20261216T084812Z",
+  "superseded_because": "4 unrelated Docker containers (CakraSIEM) were running during the first 2 minutes of the run"
 }
