@@ -1,0 +1,152 @@
+2026/12/16 09:03:26 control plane on 127.0.0.1:46435, admin on 127.0.0.1:41023, next epoch 1
+2026/12/16 09:04:02 m=10 rate=1 b_max=1 t_batch=100ms                            epochs_and_signatures_per_s  0.999 [0.999, 1.498] 1/s
+2026/12/16 09:04:02 m=10 rate=1 b_max=1 t_batch=100ms                            cp_cpu                       0.2773 [0.2348, 0.3404] % of a core
+2026/12/16 09:04:02 m=10 rate=1 b_max=1 t_batch=100ms                            cp_bandwidth                 35.28 [34.95, 52.8] kB/s
+2026/12/16 09:04:02 m=10 rate=1 b_max=1 t_batch=100ms                            added_delta                  1.034 [0.8239, 1.19] ms
+2026/12/16 09:04:02 control plane on 127.0.0.1:41087, admin on 127.0.0.1:40045, next epoch 1
+2026/12/16 09:04:36 m=10 rate=1 b_max=16 t_batch=10ms                            epochs_and_signatures_per_s  0.9989 [0.9988, 0.9991] 1/s
+2026/12/16 09:04:36 m=10 rate=1 b_max=16 t_batch=10ms                            cp_cpu                       0.2516 [0.2147, 0.3697] % of a core
+2026/12/16 09:04:36 m=10 rate=1 b_max=16 t_batch=10ms                            cp_bandwidth                 35.09 [34.95, 35.41] kB/s
+2026/12/16 09:04:36 m=10 rate=1 b_max=16 t_batch=10ms                            added_delta                  11.46 [11.21, 11.69] ms
+2026/12/16 09:04:36 control plane on 127.0.0.1:35399, admin on 127.0.0.1:42775, next epoch 1
+2026/12/16 09:05:10 m=10 rate=1 b_max=16 t_batch=100ms                           epochs_and_signatures_per_s  0.999 [0.9989, 1.997] 1/s
+2026/12/16 09:05:10 m=10 rate=1 b_max=16 t_batch=100ms                           cp_cpu                       0.2928 [0.2502, 0.4645] % of a core
+2026/12/16 09:05:10 m=10 rate=1 b_max=16 t_batch=100ms                           cp_bandwidth                 35.4 [35.27, 70.23] kB/s
+2026/12/16 09:05:10 m=10 rate=1 b_max=16 t_batch=100ms                           added_delta                  101.5 [101.4, 101.6] ms
+2026/12/16 09:05:10 control plane on 127.0.0.1:45159, admin on 127.0.0.1:39487, next epoch 1
+2026/12/16 09:05:45 m=10 rate=1 b_max=16 t_batch=1s                              epochs_and_signatures_per_s  0.9989 [0.9983, 0.9991] 1/s
+2026/12/16 09:05:45 m=10 rate=1 b_max=16 t_batch=1s                              cp_cpu                       0.2485 [0.2277, 0.2655] % of a core
+2026/12/16 09:05:45 m=10 rate=1 b_max=16 t_batch=1s                              cp_bandwidth                 35 [34.94, 35.36] kB/s
+2026/12/16 09:05:45 m=10 rate=1 b_max=16 t_batch=1s                              added_delta                  838.8 [700.8, 1001] ms
+2026/12/16 09:05:45 control plane on 127.0.0.1:35717, admin on 127.0.0.1:46467, next epoch 1
+2026/12/16 09:06:19 m=10 rate=1 b_max=64 t_batch=10ms                            epochs_and_signatures_per_s  0.9991 [0.999, 1.997] 1/s
+2026/12/16 09:06:19 m=10 rate=1 b_max=64 t_batch=10ms                            cp_cpu                       0.2333 [0.2134, 0.3922] % of a core
+2026/12/16 09:06:19 m=10 rate=1 b_max=64 t_batch=10ms                            cp_bandwidth                 35.28 [35.08, 70.2] kB/s
+2026/12/16 09:06:19 m=10 rate=1 b_max=64 t_batch=10ms                            added_delta                  11.29 [11.21, 11.48] ms
+2026/12/16 09:06:19 control plane on 127.0.0.1:41861, admin on 127.0.0.1:38359, next epoch 1
+2026/12/16 09:06:53 m=10 rate=1 b_max=64 t_batch=100ms                           epochs_and_signatures_per_s  0.999 [0.9985, 1.996] 1/s
+2026/12/16 09:06:53 m=10 rate=1 b_max=64 t_batch=100ms                           cp_cpu                       0.281 [0.2376, 0.4546] % of a core
+2026/12/16 09:06:53 m=10 rate=1 b_max=64 t_batch=100ms                           cp_bandwidth                 35.28 [34.95, 70.2] kB/s
+2026/12/16 09:06:53 m=10 rate=1 b_max=64 t_batch=100ms                           added_delta                  101.7 [101.5, 101.9] ms
+2026/12/16 09:06:53 control plane on 127.0.0.1:34909, admin on 127.0.0.1:38945, next epoch 1
+2026/12/16 09:07:30 m=10 rate=1 b_max=64 t_batch=1s                              epochs_and_signatures_per_s  0.9984 [0.9982, 0.9986] 1/s
+2026/12/16 09:07:30 m=10 rate=1 b_max=64 t_batch=1s                              cp_cpu                       0.2406 [0.1991, 0.276] % of a core
+2026/12/16 09:07:30 m=10 rate=1 b_max=64 t_batch=1s                              cp_bandwidth                 35.26 [34.93, 35.43] kB/s
+2026/12/16 09:07:31 m=10 rate=1 b_max=64 t_batch=1s                              added_delta                  1001 [787.6, 1002] ms
+2026/12/16 09:07:31 control plane on 127.0.0.1:35761, admin on 127.0.0.1:42917, next epoch 1
+2026/12/16 09:08:05 m=10 rate=1 b_max=256 t_batch=10ms                           epochs_and_signatures_per_s  0.9991 [0.9989, 1.997] 1/s
+2026/12/16 09:08:05 m=10 rate=1 b_max=256 t_batch=10ms                           cp_cpu                       0.2661 [0.2209, 0.4578] % of a core
+2026/12/16 09:08:05 m=10 rate=1 b_max=256 t_batch=10ms                           cp_bandwidth                 35.27 [34.95, 70.3] kB/s
+2026/12/16 09:08:05 m=10 rate=1 b_max=256 t_batch=10ms                           added_delta                  11.29 [11.12, 11.39] ms
+2026/12/16 09:08:05 control plane on 127.0.0.1:33771, admin on 127.0.0.1:35121, next epoch 1
+2026/12/16 09:08:39 m=10 rate=1 b_max=256 t_batch=100ms                          epochs_and_signatures_per_s  0.999 [0.9989, 1.498] 1/s
+2026/12/16 09:08:39 m=10 rate=1 b_max=256 t_batch=100ms                          cp_cpu                       0.3641 [0.3001, 0.4388] % of a core
+2026/12/16 09:08:39 m=10 rate=1 b_max=256 t_batch=100ms                          cp_bandwidth                 35.34 [35.26, 52.89] kB/s
+2026/12/16 09:08:39 m=10 rate=1 b_max=256 t_batch=100ms                          added_delta                  101.5 [101.3, 101.7] ms
+2026/12/16 09:08:39 control plane on 127.0.0.1:44457, admin on 127.0.0.1:34145, next epoch 1
+2026/12/16 09:09:14 m=10 rate=1 b_max=256 t_batch=1s                             epochs_and_signatures_per_s  0.9986 [0.9982, 0.9988] 1/s
+2026/12/16 09:09:14 m=10 rate=1 b_max=256 t_batch=1s                             cp_cpu                       0.2307 [0.2009, 0.2499] % of a core
+2026/12/16 09:09:14 m=10 rate=1 b_max=256 t_batch=1s                             cp_bandwidth                 35.26 [34.93, 35.52] kB/s
+2026/12/16 09:09:14 m=10 rate=1 b_max=256 t_batch=1s                             added_delta                  1001 [887.2, 1001] ms
+2026/12/16 09:09:14 control plane on 127.0.0.1:45995, admin on 127.0.0.1:41723, next epoch 1
+2026/12/16 09:09:48 m=10 rate=10 b_max=1 t_batch=100ms                           epochs_and_signatures_per_s  8.989 [7.993, 9.986] 1/s
+2026/12/16 09:09:48 m=10 rate=10 b_max=1 t_batch=100ms                           cp_cpu                       2.054 [1.858, 2.298] % of a core
+2026/12/16 09:09:48 m=10 rate=10 b_max=1 t_batch=100ms                           cp_bandwidth                 317.8 [282.6, 353] kB/s
+2026/12/16 09:09:48 m=10 rate=10 b_max=1 t_batch=100ms                           added_delta                  0.7851 [0.7385, 0.8231] ms
+2026/12/16 09:09:48 control plane on 127.0.0.1:35241, admin on 127.0.0.1:37541, next epoch 1
+2026/12/16 09:10:22 m=10 rate=10 b_max=16 t_batch=10ms                           epochs_and_signatures_per_s  9.982 [7.991, 10.49] 1/s
+2026/12/16 09:10:22 m=10 rate=10 b_max=16 t_batch=10ms                           cp_cpu                       2.217 [1.943, 2.397] % of a core
+2026/12/16 09:10:22 m=10 rate=10 b_max=16 t_batch=10ms                           cp_bandwidth                 352.9 [282.8, 371.1] kB/s
+2026/12/16 09:10:22 m=10 rate=10 b_max=16 t_batch=10ms                           added_delta                  11.28 [11.22, 11.35] ms
+2026/12/16 09:10:22 control plane on 127.0.0.1:36653, admin on 127.0.0.1:44691, next epoch 1
+2026/12/16 09:10:56 m=10 rate=10 b_max=16 t_batch=100ms                          epochs_and_signatures_per_s  4.992 [4.492, 4.995] 1/s
+2026/12/16 09:10:56 m=10 rate=10 b_max=16 t_batch=100ms                          cp_cpu                       1.497 [1.356, 1.605] % of a core
+2026/12/16 09:10:56 m=10 rate=10 b_max=16 t_batch=100ms                          cp_bandwidth                 178 [160.6, 178.9] kB/s
+2026/12/16 09:10:56 m=10 rate=10 b_max=16 t_batch=100ms                          added_delta                  97.33 [89.24, 101.1] ms
+2026/12/16 09:10:56 control plane on 127.0.0.1:40841, admin on 127.0.0.1:35363, next epoch 1
+2026/12/16 09:11:31 m=10 rate=10 b_max=16 t_batch=1s                             epochs_and_signatures_per_s  0.9985 [0.9984, 0.9986] 1/s
+2026/12/16 09:11:31 m=10 rate=10 b_max=16 t_batch=1s                             cp_cpu                       0.6539 [0.6169, 0.733] % of a core
+2026/12/16 09:11:31 m=10 rate=10 b_max=16 t_batch=1s                             cp_bandwidth                 38.21 [37.64, 39.01] kB/s
+2026/12/16 09:11:31 m=10 rate=10 b_max=16 t_batch=1s                             added_delta                  506.6 [461.9, 584.6] ms
+2026/12/16 09:11:31 control plane on 127.0.0.1:43333, admin on 127.0.0.1:42023, next epoch 1
+2026/12/16 09:12:04 m=10 rate=10 b_max=64 t_batch=10ms                           epochs_and_signatures_per_s  8.488 [6.99, 9.989] 1/s
+2026/12/16 09:12:04 m=10 rate=10 b_max=64 t_batch=10ms                           cp_cpu                       2.033 [1.583, 2.274] % of a core
+2026/12/16 09:12:04 m=10 rate=10 b_max=64 t_batch=10ms                           cp_bandwidth                 300.5 [247.2, 353.3] kB/s
+2026/12/16 09:12:04 m=10 rate=10 b_max=64 t_batch=10ms                           added_delta                  11.31 [11.25, 11.35] ms
+2026/12/16 09:12:04 control plane on 127.0.0.1:35109, admin on 127.0.0.1:45907, next epoch 1
+2026/12/16 09:12:38 m=10 rate=10 b_max=64 t_batch=100ms                          epochs_and_signatures_per_s  4.995 [4.992, 5.989] 1/s
+2026/12/16 09:12:38 m=10 rate=10 b_max=64 t_batch=100ms                          cp_cpu                       1.548 [1.432, 1.729] % of a core
+2026/12/16 09:12:38 m=10 rate=10 b_max=64 t_batch=100ms                          cp_bandwidth                 178.6 [177.9, 213.1] kB/s
+2026/12/16 09:12:38 m=10 rate=10 b_max=64 t_batch=100ms                          added_delta                  99.21 [88.45, 101] ms
+2026/12/16 09:12:38 control plane on 127.0.0.1:43469, admin on 127.0.0.1:40041, next epoch 1
+2026/12/16 09:13:13 m=10 rate=10 b_max=64 t_batch=1s                             epochs_and_signatures_per_s  0.9984 [0.9983, 0.9986] 1/s
+2026/12/16 09:13:13 m=10 rate=10 b_max=64 t_batch=1s                             cp_cpu                       0.7176 [0.6296, 0.7794] % of a core
+2026/12/16 09:13:13 m=10 rate=10 b_max=64 t_batch=1s                             cp_bandwidth                 38.65 [38.22, 39.09] kB/s
+2026/12/16 09:13:13 m=10 rate=10 b_max=64 t_batch=1s                             added_delta                  557.6 [500.5, 607] ms
+2026/12/16 09:13:13 control plane on 127.0.0.1:33257, admin on 127.0.0.1:39741, next epoch 1
+2026/12/16 09:13:47 m=10 rate=10 b_max=256 t_batch=10ms                          epochs_and_signatures_per_s  8.986 [7.992, 10.49] 1/s
+2026/12/16 09:13:47 m=10 rate=10 b_max=256 t_batch=10ms                          cp_cpu                       2.029 [1.89, 2.462] % of a core
+2026/12/16 09:13:47 m=10 rate=10 b_max=256 t_batch=10ms                          cp_bandwidth                 318.1 [283.1, 371.2] kB/s
+2026/12/16 09:13:47 m=10 rate=10 b_max=256 t_batch=10ms                          added_delta                  11.27 [11.22, 11.33] ms
+2026/12/16 09:13:47 control plane on 127.0.0.1:46335, admin on 127.0.0.1:33317, next epoch 1
+2026/12/16 09:14:21 m=10 rate=10 b_max=256 t_batch=100ms                         epochs_and_signatures_per_s  4.994 [4.992, 5.493] 1/s
+2026/12/16 09:14:21 m=10 rate=10 b_max=256 t_batch=100ms                         cp_cpu                       1.531 [1.349, 1.714] % of a core
+2026/12/16 09:14:21 m=10 rate=10 b_max=256 t_batch=100ms                         cp_bandwidth                 177.9 [177.1, 196.2] kB/s
+2026/12/16 09:14:21 m=10 rate=10 b_max=256 t_batch=100ms                         added_delta                  101 [89.43, 101.2] ms
+2026/12/16 09:14:21 control plane on 127.0.0.1:34131, admin on 127.0.0.1:33545, next epoch 1
+2026/12/16 09:14:55 m=10 rate=10 b_max=256 t_batch=1s                            epochs_and_signatures_per_s  0.9987 [0.9983, 0.9988] 1/s
+2026/12/16 09:14:55 m=10 rate=10 b_max=256 t_batch=1s                            cp_cpu                       0.706 [0.6628, 0.7839] % of a core
+2026/12/16 09:14:55 m=10 rate=10 b_max=256 t_batch=1s                            cp_bandwidth                 38.83 [38.07, 39.41] kB/s
+2026/12/16 09:14:55 m=10 rate=10 b_max=256 t_batch=1s                            added_delta                  519.1 [484.7, 569.8] ms
+2026/12/16 09:14:55 control plane on 127.0.0.1:33527, admin on 127.0.0.1:46293, next epoch 1
+2026/12/16 09:15:29 m=10 rate=100 b_max=1 t_batch=100ms                          epochs_and_signatures_per_s  101.8 [94.82, 105.9] 1/s
+2026/12/16 09:15:29 m=10 rate=100 b_max=1 t_batch=100ms                          cp_cpu                       16.61 [16.14, 17.72] % of a core
+2026/12/16 09:15:29 m=10 rate=100 b_max=1 t_batch=100ms                          cp_bandwidth                 3599 [3352, 3743] kB/s
+2026/12/16 09:15:30 m=10 rate=100 b_max=1 t_batch=100ms                          added_delta                  0.6951 [0.6789, 0.7088] ms
+2026/12/16 09:15:30 control plane on 127.0.0.1:43853, admin on 127.0.0.1:34097, next epoch 1
+2026/12/16 09:16:03 m=10 rate=100 b_max=16 t_batch=10ms                          epochs_and_signatures_per_s  49.95 [49.92, 51.47] 1/s
+2026/12/16 09:16:03 m=10 rate=100 b_max=16 t_batch=10ms                          cp_cpu                       10.68 [10.43, 10.94] % of a core
+2026/12/16 09:16:03 m=10 rate=100 b_max=16 t_batch=10ms                          cp_bandwidth                 1786 [1783, 1839] kB/s
+2026/12/16 09:16:04 m=10 rate=100 b_max=16 t_batch=10ms                          added_delta                  10.72 [10.62, 10.77] ms
+2026/12/16 09:16:04 control plane on 127.0.0.1:35429, admin on 127.0.0.1:37633, next epoch 1
+2026/12/16 09:16:38 m=10 rate=100 b_max=16 t_batch=100ms                         epochs_and_signatures_per_s  8.989 [8.988, 8.992] 1/s
+2026/12/16 09:16:38 m=10 rate=100 b_max=16 t_batch=100ms                         cp_cpu                       4.674 [4.523, 4.913] % of a core
+2026/12/16 09:16:38 m=10 rate=100 b_max=16 t_batch=100ms                         cp_bandwidth                 348.7 [346.7, 351.6] kB/s
+2026/12/16 09:16:39 m=10 rate=100 b_max=16 t_batch=100ms                         added_delta                  54.79 [52.63, 56.77] ms
+2026/12/16 09:16:39 control plane on 127.0.0.1:40321, admin on 127.0.0.1:37491, next epoch 1
+2026/12/16 09:17:13 m=10 rate=100 b_max=16 t_batch=1s                            epochs_and_signatures_per_s  5.994 [5.991, 6.989] 1/s
+2026/12/16 09:17:13 m=10 rate=100 b_max=16 t_batch=1s                            cp_cpu                       4.214 [4.073, 4.423] % of a core
+2026/12/16 09:17:13 m=10 rate=100 b_max=16 t_batch=1s                            cp_bandwidth                 242.5 [242.3, 282.7] kB/s
+2026/12/16 09:17:14 m=10 rate=100 b_max=16 t_batch=1s                            added_delta                  68.54 [65.9, 71.61] ms
+2026/12/16 09:17:14 control plane on 127.0.0.1:35233, admin on 127.0.0.1:33835, next epoch 1
+2026/12/16 09:17:47 m=10 rate=100 b_max=64 t_batch=10ms                          epochs_and_signatures_per_s  50.94 [49.44, 52.93] 1/s
+2026/12/16 09:17:47 m=10 rate=100 b_max=64 t_batch=10ms                          cp_cpu                       10.66 [10.33, 11.15] % of a core
+2026/12/16 09:17:47 m=10 rate=100 b_max=64 t_batch=10ms                          cp_bandwidth                 1828 [1766, 1890] kB/s
+2026/12/16 09:17:48 m=10 rate=100 b_max=64 t_batch=10ms                          added_delta                  10.8 [10.74, 10.85] ms
+2026/12/16 09:17:48 control plane on 127.0.0.1:33761, admin on 127.0.0.1:33131, next epoch 1
+2026/12/16 09:18:22 m=10 rate=100 b_max=64 t_batch=100ms                         epochs_and_signatures_per_s  8.988 [8.986, 8.99] 1/s
+2026/12/16 09:18:22 m=10 rate=100 b_max=64 t_batch=100ms                         cp_cpu                       4.707 [4.597, 4.803] % of a core
+2026/12/16 09:18:22 m=10 rate=100 b_max=64 t_batch=100ms                         cp_bandwidth                 346.9 [345.4, 351.1] kB/s
+2026/12/16 09:18:23 m=10 rate=100 b_max=64 t_batch=100ms                         added_delta                  57.98 [55.93, 59.65] ms
+2026/12/16 09:18:23 control plane on 127.0.0.1:42699, admin on 127.0.0.1:40937, next epoch 1
+2026/12/16 09:18:57 m=10 rate=100 b_max=64 t_batch=1s                            epochs_and_signatures_per_s  1.497 [0.9989, 1.997] 1/s
+2026/12/16 09:18:57 m=10 rate=100 b_max=64 t_batch=1s                            cp_cpu                       3.459 [3.333, 3.544] % of a core
+2026/12/16 09:18:57 m=10 rate=100 b_max=64 t_batch=1s                            cp_bandwidth                 85.04 [56.77, 113.3] kB/s
+2026/12/16 09:18:58 m=10 rate=100 b_max=64 t_batch=1s                            added_delta                  322.2 [310.6, 334.1] ms
+2026/12/16 09:18:58 control plane on 127.0.0.1:36569, admin on 127.0.0.1:46457, next epoch 1
+2026/12/16 09:19:31 m=10 rate=100 b_max=256 t_batch=10ms                         epochs_and_signatures_per_s  49.95 [47.95, 51.94] 1/s
+2026/12/16 09:19:31 m=10 rate=100 b_max=256 t_batch=10ms                         cp_cpu                       10.36 [10.17, 10.91] % of a core
+2026/12/16 09:19:31 m=10 rate=100 b_max=256 t_batch=10ms                         cp_bandwidth                 1784 [1712, 1853] kB/s
+2026/12/16 09:19:32 m=10 rate=100 b_max=256 t_batch=10ms                         added_delta                  10.82 [10.77, 10.86] ms
+2026/12/16 09:19:32 control plane on 127.0.0.1:36613, admin on 127.0.0.1:34807, next epoch 1
+2026/12/16 09:20:06 m=10 rate=100 b_max=256 t_batch=100ms                        epochs_and_signatures_per_s  8.988 [8.987, 8.99] 1/s
+2026/12/16 09:20:06 m=10 rate=100 b_max=256 t_batch=100ms                        cp_cpu                       4.716 [4.638, 4.798] % of a core
+2026/12/16 09:20:06 m=10 rate=100 b_max=256 t_batch=100ms                        cp_bandwidth                 348.1 [346.9, 349.6] kB/s
+2026/12/16 09:20:07 m=10 rate=100 b_max=256 t_batch=100ms                        added_delta                  55.7 [54.02, 57.81] ms
+2026/12/16 09:20:07 control plane on 127.0.0.1:42437, admin on 127.0.0.1:33021, next epoch 1
+2026/12/16 09:20:41 m=10 rate=100 b_max=256 t_batch=1s                           epochs_and_signatures_per_s  0.9986 [0.9985, 0.9989] 1/s
+2026/12/16 09:20:41 m=10 rate=100 b_max=256 t_batch=1s                           cp_cpu                       3.486 [3.351, 3.614] % of a core
+2026/12/16 09:20:41 m=10 rate=100 b_max=256 t_batch=1s                           cp_bandwidth                 69.55 [67.6, 70.82] kB/s
+2026/12/16 09:20:42 m=10 rate=100 b_max=256 t_batch=1s                           added_delta                  520.1 [504.3, 536.3] ms
+2026/12/16 09:20:42 control plane on 127.0.0.1:39447, admin on 127.0.0.1:45715, next epoch 1
+2026/12/16 09:21:16 FATAL: rpc error: code = ResourceExhausted desc = grpc: received message larger than max (109181886 vs. 67108864)

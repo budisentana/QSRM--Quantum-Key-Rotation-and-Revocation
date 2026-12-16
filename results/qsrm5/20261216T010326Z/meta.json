@@ -1,0 +1,26 @@
+{
+  "experiment": "qsrm5",
+  "timestamp_utc": "20261216T010326Z",
+  "status": "dev",
+  "not_valid_because": [
+    "experiment failed (1)"
+  ],
+  "args": "-exp qsrm5 -reps 30 -bin /home/budi/projects/qsrm/bin -out /home/budi/projects/qsrm/results/qsrm5/20261216T010326Z",
+  "qsrm_commit": "9c8ab97e2a21c935926649fa618c7c3177d1f355",
+  "qtim_commit": "af95e0eaf9e00b9c64b71c3356c6c85dce6f812e",
+  "qsam_commit": "3ce92127255e2533327ff81000103caa1785ab2e",
+  "go_version": "go version go1.27.4 linux/amd64",
+  "circl": "v1.6.4",
+  "cpu_model": "12th Gen Intel(R) Core(TM) i3-12100",
+  "cpu_governor": "performance",
+  "cpu_freq_khz_min_max": "2000000/2000000",
+  "temp_pkg_c_before": 38.0,
+  "temp_pkg_c_after": 35.0,
+  "throttle_before": "27572 8386",
+  "throttle_after": "27572 8386",
+  "load_before": 0.41,
+  "other_containers_running": 0,
+  "duration_s": 1070,
+  "kernel": "7.0.0-44-generic",
+  "network": "host loopback"
+}
