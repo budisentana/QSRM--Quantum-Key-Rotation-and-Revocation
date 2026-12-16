@@ -1,0 +1,271 @@
+cell,metric,unit,n,median,ci95_lo,ci95_hi,p99,min,max
+strategy=V2 p=1s rtt=0s cred=token rpc=unary,delta_server,ms,30,660.5054,453.3804,828.9199,1040.383,231.4526,1051.061
+strategy=V2 p=1s rtt=0s cred=token rpc=unary,delta_client,ms,30,660.5576,453.4391,828.9906,1040.443,231.5051,1051.121
+strategy=V2 p=1s rtt=0s cred=token rpc=stream,delta_server,ms,30,656.9271,450.3358,826.2284,1039.581,227.8154,1050.936
+strategy=V2 p=1s rtt=0s cred=token rpc=stream,delta_client,ms,30,656.9801,450.4239,826.2887,1039.636,227.8946,1050.995
+strategy=V2 p=1s rtt=0s cred=qsam rpc=unary,delta_server,ms,30,658.1429,451.0875,829.2719,1040.726,231.175,1051.04
+strategy=V2 p=1s rtt=0s cred=qsam rpc=unary,delta_client,ms,30,658.2088,451.1411,829.3383,1040.786,231.2188,1051.106
+strategy=V2 p=1s rtt=0s cred=qsam rpc=stream,delta_server,ms,30,656.9277,450.3338,826.2293,1039.583,227.8183,1050.939
+strategy=V2 p=1s rtt=0s cred=qsam rpc=stream,delta_client,ms,30,656.985,450.4181,826.2907,1039.64,227.8949,1050.994
+strategy=V2 p=1s rtt=0s,applied,ms,30,656.9199,450.3237,826.221,1039.575,227.8076,1050.93
+strategy=V2 p=1s rtt=0s,applied_over_bound,ms,30,-443.0801,-649.6763,-273.779,-60.42497,-872.1924,-49.0696
+strategy=V2 p=5s rtt=0s cred=token rpc=unary,delta_server,ms,30,2318.088,1649.918,3175.937,4792.173,146.9459,4852.086
+strategy=V2 p=5s rtt=0s cred=token rpc=unary,delta_client,ms,30,2318.14,1649.998,3175.99,4792.223,146.999,4852.136
+strategy=V2 p=5s rtt=0s cred=token rpc=stream,delta_server,ms,30,2313.515,1644.623,3171.11,4788.098,145.3789,4850.288
+strategy=V2 p=5s rtt=0s cred=token rpc=stream,delta_client,ms,30,2313.766,1644.82,3171.399,4788.53,145.4479,4850.727
+strategy=V2 p=5s rtt=0s cred=qsam rpc=unary,delta_server,ms,30,2320.255,1649.946,3177.54,4795.56,153.7011,4858.022
+strategy=V2 p=5s rtt=0s cred=qsam rpc=unary,delta_client,ms,30,2320.303,1650,3177.583,4795.602,153.7514,4858.063
+strategy=V2 p=5s rtt=0s cred=qsam rpc=stream,delta_server,ms,30,2313.588,1644.689,3171.152,4788.163,145.3675,4850.353
+strategy=V2 p=5s rtt=0s cred=qsam rpc=stream,delta_client,ms,30,2313.743,1644.812,3171.385,4788.52,145.4391,4850.716
+strategy=V2 p=5s rtt=0s,applied,ms,30,2313.491,1644.596,3171.094,4788.09,145.3607,4850.28
+strategy=V2 p=5s rtt=0s,applied_over_bound,ms,30,-2786.509,-3455.404,-1928.906,-311.9098,-4954.639,-249.7204
+strategy=V2 p=30s rtt=0s cred=token rpc=unary,delta_server,ms,30,16201.31,13292.95,18571.21,28393.29,720.6481,28905.82
+strategy=V2 p=30s rtt=0s cred=token rpc=unary,delta_client,ms,30,16201.38,13292.99,18571.27,28393.35,720.7138,28905.88
+strategy=V2 p=30s rtt=0s cred=token rpc=stream,delta_server,ms,30,16176.43,13279.73,18526.1,28361.5,677.0888,28874.52
+strategy=V2 p=30s rtt=0s cred=token rpc=stream,delta_client,ms,30,16177.75,13280.87,18526.9,28362.79,677.1376,28875.86
+strategy=V2 p=30s rtt=0s cred=qsam rpc=unary,delta_server,ms,30,16210.95,13305.34,18531.9,28403.05,679.6102,28915.75
+strategy=V2 p=30s rtt=0s cred=qsam rpc=unary,delta_client,ms,30,16211.02,13305.39,18531.95,28403.1,679.6651,28915.8
+strategy=V2 p=30s rtt=0s cred=qsam rpc=stream,delta_server,ms,30,16176.5,13279.8,18526.17,28361.56,677.0854,28874.58
+strategy=V2 p=30s rtt=0s cred=qsam rpc=stream,delta_client,ms,30,16177.34,13280.81,18526.59,28362.5,677.1326,28875.45
+strategy=V2 p=30s rtt=0s,applied,ms,30,16176.43,13279.72,18526.07,28361.48,677.0797,28874.51
+strategy=V2 p=30s rtt=0s,applied_over_bound,ms,30,-13923.57,-16820.28,-11573.93,-1738.515,-29422.92,-1225.489
+strategy=V3 t_batch=10ms rtt=0s cred=token rpc=unary,delta_server,ms,30,11.63943,11.20974,12.26423,13.53814,10.74515,13.92152
+strategy=V3 t_batch=10ms rtt=0s cred=token rpc=unary,delta_client,ms,30,11.69509,11.26542,12.31973,13.58964,10.79655,13.96843
+strategy=V3 t_batch=10ms rtt=0s cred=token rpc=stream,delta_server,ms,30,10.95722,10.84938,11.02487,11.89649,10.6572,12.06435
+strategy=V3 t_batch=10ms rtt=0s cred=token rpc=stream,delta_client,ms,30,11.01291,10.89995,11.08924,11.93752,10.71519,12.10114
+strategy=V3 t_batch=10ms rtt=0s cred=qsam rpc=unary,delta_server,ms,30,12.00903,11.20735,12.3258,13.9703,10.68599,14.06364
+strategy=V3 t_batch=10ms rtt=0s cred=qsam rpc=unary,delta_client,ms,30,12.06151,11.26813,12.4199,14.02104,10.77178,14.11539
+strategy=V3 t_batch=10ms rtt=0s cred=qsam rpc=stream,delta_server,ms,30,10.95379,10.84849,11.01729,11.89775,10.65719,12.06551
+strategy=V3 t_batch=10ms rtt=0s cred=qsam rpc=stream,delta_client,ms,30,11.01353,10.90015,11.09206,11.95358,10.71192,12.1186
+strategy=V3 t_batch=10ms rtt=0s,applied,ms,30,10.94467,10.84223,11.00863,11.88999,10.65107,12.05759
+strategy=V3 t_batch=10ms rtt=0s,applied_over_bound,ms,30,0.944668,0.842231,1.008635,1.889994,0.651072,2.05759
+strategy=V3 t_batch=100ms rtt=0s cred=token rpc=unary,delta_server,ms,30,102.4325,102.2341,102.6015,103.8978,100.9739,104.0252
+strategy=V3 t_batch=100ms rtt=0s cred=token rpc=unary,delta_client,ms,30,102.4857,102.2983,102.6544,103.9524,101.0294,104.0823
+strategy=V3 t_batch=100ms rtt=0s cred=token rpc=stream,delta_server,ms,30,101.0197,100.9334,101.0908,101.7994,100.6385,101.811
+strategy=V3 t_batch=100ms rtt=0s cred=token rpc=stream,delta_client,ms,30,101.0679,100.9886,101.1441,101.8554,100.6896,101.8707
+strategy=V3 t_batch=100ms rtt=0s cred=qsam rpc=unary,delta_server,ms,30,102.1101,101.3615,102.2247,103.1419,100.7415,103.2048
+strategy=V3 t_batch=100ms rtt=0s cred=qsam rpc=unary,delta_client,ms,30,102.1846,101.4116,102.288,103.1822,100.8003,103.2432
+strategy=V3 t_batch=100ms rtt=0s cred=qsam rpc=stream,delta_server,ms,30,101.0207,100.9298,101.0854,101.7847,100.6423,101.7913
+strategy=V3 t_batch=100ms rtt=0s cred=qsam rpc=stream,delta_client,ms,30,101.0731,101.0001,101.1358,101.8597,100.6937,101.8715
+strategy=V3 t_batch=100ms rtt=0s,applied,ms,30,101.0135,100.9229,101.0787,101.7761,100.6348,101.7816
+strategy=V3 t_batch=100ms rtt=0s,applied_over_bound,ms,30,1.013505,0.922924,1.078705,1.776146,0.634849,1.781604
+strategy=V3 t_batch=1s rtt=0s cred=token rpc=unary,delta_server,ms,30,1003.622,1003.063,1004.005,1005.725,1000.967,1005.754
+strategy=V3 t_batch=1s rtt=0s cred=token rpc=unary,delta_client,ms,30,1003.666,1003.106,1004.054,1005.779,1001.027,1005.812
+strategy=V3 t_batch=1s rtt=0s cred=token rpc=stream,delta_server,ms,30,1001.187,1001,1001.315,1002.42,1000.672,1002.669
+strategy=V3 t_batch=1s rtt=0s cred=token rpc=stream,delta_client,ms,30,1001.24,1001.059,1001.368,1002.466,1000.727,1002.714
+strategy=V3 t_batch=1s rtt=0s cred=qsam rpc=unary,delta_server,ms,30,1003.12,1002.424,1003.72,1005.626,1000.764,1005.649
+strategy=V3 t_batch=1s rtt=0s cred=qsam rpc=unary,delta_client,ms,30,1003.169,1002.475,1003.792,1005.676,1000.841,1005.699
+strategy=V3 t_batch=1s rtt=0s cred=qsam rpc=stream,delta_server,ms,30,1001.188,1001,1001.31,1002.42,1000.671,1002.669
+strategy=V3 t_batch=1s rtt=0s cred=qsam rpc=stream,delta_client,ms,30,1001.259,1001.075,1001.367,1002.491,1000.724,1002.732
+strategy=V3 t_batch=1s rtt=0s,applied,ms,30,1001.18,1000.993,1001.302,1002.413,1000.664,1002.661
+strategy=V3 t_batch=1s rtt=0s,applied_over_bound,ms,30,1.180414,0.992631,1.302046,2.412684,0.663824,2.661286
+strategy=V4 cache=0 rtt=0s cred=token rpc=unary,delta_server,ms,30,0.4574385,0.3811155,0.623841,1.738781,0.08705,1.740141
+strategy=V4 cache=0 rtt=0s cred=token rpc=unary,delta_client,ms,30,0.5137855,0.4322715,0.668213,1.78529,0.146507,1.788027
+strategy=V4 cache=0 rtt=0s cred=token rpc=stream,delta_server,ms,30,+Inf,+Inf,+Inf,+Inf,+Inf,+Inf
+strategy=V4 cache=0 rtt=0s cred=token rpc=stream,delta_client,ms,30,+Inf,+Inf,+Inf,+Inf,+Inf,+Inf
+strategy=V4 cache=0 rtt=0s cred=qsam rpc=unary,delta_server,ms,30,0.368272,0.198653,0.598802,1.807335,0.094404,1.825804
+strategy=V4 cache=0 rtt=0s cred=qsam rpc=unary,delta_client,ms,30,0.4404945,0.286285,0.657434,1.852464,0.167989,1.866737
+strategy=V4 cache=0 rtt=0s cred=qsam rpc=stream,delta_server,ms,30,+Inf,+Inf,+Inf,+Inf,+Inf,+Inf
+strategy=V4 cache=0 rtt=0s cred=qsam rpc=stream,delta_client,ms,30,+Inf,+Inf,+Inf,+Inf,+Inf,+Inf
+strategy=V4 cache=1s rtt=0s cred=token rpc=unary,delta_server,ms,30,469.1762,366.7975,685.5516,947.9336,4.142403,952.4185
+strategy=V4 cache=1s rtt=0s cred=token rpc=unary,delta_client,ms,30,469.2278,366.8562,685.6115,947.9954,4.192277,952.4843
+strategy=V4 cache=1s rtt=0s cred=token rpc=stream,delta_server,ms,30,+Inf,+Inf,+Inf,+Inf,+Inf,+Inf
+strategy=V4 cache=1s rtt=0s cred=token rpc=stream,delta_client,ms,30,+Inf,+Inf,+Inf,+Inf,+Inf,+Inf
+strategy=V4 cache=1s rtt=0s cred=qsam rpc=unary,delta_server,ms,30,475.5423,371.6577,690.3967,954.3831,11.51211,959.6442
+strategy=V4 cache=1s rtt=0s cred=qsam rpc=unary,delta_client,ms,30,475.6064,371.711,690.4506,954.4436,11.57885,959.703
+strategy=V4 cache=1s rtt=0s cred=qsam rpc=stream,delta_server,ms,30,+Inf,+Inf,+Inf,+Inf,+Inf,+Inf
+strategy=V4 cache=1s rtt=0s cred=qsam rpc=stream,delta_client,ms,30,+Inf,+Inf,+Inf,+Inf,+Inf,+Inf
+strategy=V5 t_batch=100ms rtt=0s cred=token rpc=unary,delta_server,ms,30,101.9761,101.6412,102.4294,104.0362,101.0497,104.3237
+strategy=V5 t_batch=100ms rtt=0s cred=token rpc=unary,delta_client,ms,30,102.1311,101.7399,102.4947,104.0992,101.105,104.391
+strategy=V5 t_batch=100ms rtt=0s cred=token rpc=stream,delta_server,ms,30,100.9365,100.8856,101.1512,102.4865,100.7179,102.776
+strategy=V5 t_batch=100ms rtt=0s cred=token rpc=stream,delta_client,ms,30,101.015,100.963,101.2051,102.5421,100.7626,102.8333
+strategy=V5 t_batch=100ms rtt=0s cred=qsam rpc=unary,delta_server,ms,30,105.9002,101.5734,106.4407,108.7204,100.8039,108.858
+strategy=V5 t_batch=100ms rtt=0s cred=qsam rpc=unary,delta_client,ms,30,105.9851,101.8319,106.5516,108.8123,100.8873,108.9449
+strategy=V5 t_batch=100ms rtt=0s cred=qsam rpc=stream,delta_server,ms,30,100.95,100.8918,101.1637,102.4964,100.7289,102.7863
+strategy=V5 t_batch=100ms rtt=0s cred=qsam rpc=stream,delta_client,ms,30,101.0858,100.9809,101.2434,102.666,100.8005,102.9993
+strategy=V5 t_batch=100ms rtt=0s,applied,ms,30,100.9422,100.8895,101.1566,102.4896,100.7218,102.7795
+strategy=V5 t_batch=100ms rtt=0s,applied_over_bound,ms,30,0.942242,0.889531,1.156556,2.489577,0.721763,2.779482
+strategy=V2 p=1s rtt=10ms cred=token rpc=unary,delta_server,ms,30,668.7383,331.6756,932.0135,1098.584,106.6882,1103.979
+strategy=V2 p=1s rtt=10ms cred=token rpc=unary,delta_client,ms,30,673.8159,336.728,937.0608,1103.631,111.7543,1109.028
+strategy=V2 p=1s rtt=10ms cred=token rpc=stream,delta_server,ms,30,666.8704,328.1132,928.9651,1095.598,106.701,1100.026
+strategy=V2 p=1s rtt=10ms cred=token rpc=stream,delta_client,ms,30,671.9283,333.1685,934.0226,1100.708,111.7488,1105.156
+strategy=V2 p=1s rtt=10ms cred=qsam rpc=unary,delta_server,ms,30,668.703,331.3106,929.6235,1098.437,111.4767,1103.84
+strategy=V2 p=1s rtt=10ms cred=qsam rpc=unary,delta_client,ms,30,673.7758,336.3742,934.677,1103.514,116.5179,1108.906
+strategy=V2 p=1s rtt=10ms cred=qsam rpc=stream,delta_server,ms,30,666.8726,328.1128,928.9671,1095.596,106.6832,1100.026
+strategy=V2 p=1s rtt=10ms cred=qsam rpc=stream,delta_client,ms,30,671.9415,333.1777,934.0389,1100.808,111.7647,1105.302
+strategy=V2 p=1s rtt=10ms,applied,ms,30,666.8636,328.1044,928.9575,1095.586,106.6756,1100.017
+strategy=V2 p=1s rtt=10ms,applied_over_bound,ms,30,-443.1364,-781.8956,-181.0425,-14.41421,-1003.324,-9.983371
+strategy=V2 p=5s rtt=10ms cred=token rpc=unary,delta_server,ms,30,2118.282,1301.489,2732.452,4549.816,165.0747,4691.884
+strategy=V2 p=5s rtt=10ms cred=token rpc=unary,delta_client,ms,30,2123.338,1306.554,2737.504,4554.862,170.1151,4696.929
+strategy=V2 p=5s rtt=10ms cred=token rpc=stream,delta_server,ms,30,2108.483,1297.795,2724.095,4544.457,159.5104,4684.957
+strategy=V2 p=5s rtt=10ms cred=token rpc=stream,delta_client,ms,30,2113.641,1302.942,2729.308,4549.879,164.5806,4690.41
+strategy=V2 p=5s rtt=10ms cred=qsam rpc=unary,delta_server,ms,30,2112.983,1302.601,2727.846,4548.483,159.5426,4688.39
+strategy=V2 p=5s rtt=10ms cred=qsam rpc=unary,delta_client,ms,30,2118.045,1307.651,2732.904,4553.531,164.6465,4693.437
+strategy=V2 p=5s rtt=10ms cred=qsam rpc=stream,delta_server,ms,30,2108.55,1297.863,2724.144,4544.527,159.5134,4685.029
+strategy=V2 p=5s rtt=10ms cred=qsam rpc=stream,delta_client,ms,30,2113.638,1302.961,2729.263,4549.876,164.6506,4690.405
+strategy=V2 p=5s rtt=10ms,applied,ms,30,2108.473,1297.777,2724.087,4544.449,159.5066,4684.951
+strategy=V2 p=5s rtt=10ms,applied_over_bound,ms,30,-3001.527,-3812.223,-2385.913,-565.5514,-4950.493,-425.0494
+strategy=V2 p=30s rtt=10ms cred=token rpc=unary,delta_server,ms,30,16516.94,12749.86,20594.2,29371.34,1421.52,30036.63
+strategy=V2 p=30s rtt=10ms cred=token rpc=unary,delta_client,ms,30,16522,12754.91,20599.27,29376.4,1426.565,30041.7
+strategy=V2 p=30s rtt=10ms cred=token rpc=stream,delta_server,ms,30,16497.88,12715.02,20571.67,29337.01,1378.97,29997.77
+strategy=V2 p=30s rtt=10ms cred=token rpc=stream,delta_client,ms,30,16503.89,12721.14,20576.72,29342.95,1384.108,30003.53
+strategy=V2 p=30s rtt=10ms cred=qsam rpc=unary,delta_server,ms,30,16545.96,12725.41,20619.58,29346.68,1396.439,30010.91
+strategy=V2 p=30s rtt=10ms cred=qsam rpc=unary,delta_client,ms,30,16551.01,12730.45,20624.64,29351.8,1401.489,30016.03
+strategy=V2 p=30s rtt=10ms cred=qsam rpc=stream,delta_server,ms,30,16497.94,12715.09,20571.67,29337.08,1379.029,29997.83
+strategy=V2 p=30s rtt=10ms cred=qsam rpc=stream,delta_client,ms,30,16503.74,12720.67,20576.88,29342.96,1384.07,30003.55
+strategy=V2 p=30s rtt=10ms,applied,ms,30,16497.87,12715.01,20571.67,29337,1378.953,29997.76
+strategy=V2 p=30s rtt=10ms,applied_over_bound,ms,30,-13612.13,-17394.99,-9538.334,-773,-28731.05,-112.2366
+strategy=V3 t_batch=10ms rtt=10ms cred=token rpc=unary,delta_server,ms,30,16.62655,16.51267,17.0876,18.34786,15.45725,18.42717
+strategy=V3 t_batch=10ms rtt=10ms cred=token rpc=unary,delta_client,ms,30,21.74176,21.5531,22.14088,23.52497,20.52029,23.64589
+strategy=V3 t_batch=10ms rtt=10ms cred=token rpc=stream,delta_server,ms,30,15.81814,15.71207,15.91397,16.85354,15.46022,16.92502
+strategy=V3 t_batch=10ms rtt=10ms cred=token rpc=stream,delta_client,ms,30,20.88741,20.76167,20.96855,21.92675,20.52172,21.99405
+strategy=V3 t_batch=10ms rtt=10ms cred=qsam rpc=unary,delta_server,ms,30,16.74041,16.5678,17.34562,18.61977,15.99379,18.85375
+strategy=V3 t_batch=10ms rtt=10ms cred=qsam rpc=unary,delta_client,ms,30,21.82072,21.62554,22.4391,23.7015,21.04043,23.94144
+strategy=V3 t_batch=10ms rtt=10ms cred=qsam rpc=stream,delta_server,ms,30,15.81908,15.71281,15.91407,16.85328,15.45607,16.92466
+strategy=V3 t_batch=10ms rtt=10ms cred=qsam rpc=stream,delta_client,ms,30,20.90334,20.78081,20.97615,21.92573,20.52401,21.99096
+strategy=V3 t_batch=10ms rtt=10ms,applied,ms,30,15.81072,15.70571,15.90729,16.84692,15.45001,16.91815
+strategy=V3 t_batch=10ms rtt=10ms,applied_over_bound,ms,30,0.8107155,0.705707,0.9072925,1.846923,0.45001,1.918151
+strategy=V3 t_batch=100ms rtt=10ms cred=token rpc=unary,delta_server,ms,30,107.0948,106.7491,107.521,108.2888,105.894,108.3362
+strategy=V3 t_batch=100ms rtt=10ms cred=token rpc=unary,delta_client,ms,30,112.1426,111.7982,112.5721,113.3362,110.9597,113.3849
+strategy=V3 t_batch=100ms rtt=10ms cred=token rpc=stream,delta_server,ms,30,106.0529,105.9264,106.2477,106.616,105.7452,106.6309
+strategy=V3 t_batch=100ms rtt=10ms cred=token rpc=stream,delta_client,ms,30,111.109,110.9912,111.2989,111.6661,110.7833,111.6827
+strategy=V3 t_batch=100ms rtt=10ms cred=qsam rpc=unary,delta_server,ms,30,106.9286,106.5908,107.3735,107.9091,105.7648,107.925
+strategy=V3 t_batch=100ms rtt=10ms cred=qsam rpc=unary,delta_client,ms,30,111.9911,111.6912,112.4477,112.9867,110.8377,112.9997
+strategy=V3 t_batch=100ms rtt=10ms cred=qsam rpc=stream,delta_server,ms,30,106.0515,105.9261,106.2465,106.6163,105.7452,106.6314
+strategy=V3 t_batch=100ms rtt=10ms cred=qsam rpc=stream,delta_client,ms,30,111.1199,111.0068,111.3165,111.6855,110.8142,111.6996
+strategy=V3 t_batch=100ms rtt=10ms,applied,ms,30,106.045,105.9196,106.2389,106.6095,105.7384,106.6246
+strategy=V3 t_batch=100ms rtt=10ms,applied_over_bound,ms,30,1.045025,0.919572,1.2389,1.609504,0.738431,1.624575
+strategy=V3 t_batch=1s rtt=10ms cred=token rpc=unary,delta_server,ms,30,1008.763,1008.312,1009.646,1011.362,1005.929,1011.61
+strategy=V3 t_batch=1s rtt=10ms cred=token rpc=unary,delta_client,ms,30,1013.819,1013.363,1014.705,1016.422,1010.978,1016.678
+strategy=V3 t_batch=1s rtt=10ms cred=token rpc=stream,delta_server,ms,30,1005.975,1005.834,1006.237,1007.139,1005.564,1007.201
+strategy=V3 t_batch=1s rtt=10ms cred=token rpc=stream,delta_client,ms,30,1011.039,1010.887,1011.293,1012.198,1010.615,1012.261
+strategy=V3 t_batch=1s rtt=10ms cred=qsam rpc=unary,delta_server,ms,30,1008.703,1007.81,1009.609,1010.452,1006.038,1010.538
+strategy=V3 t_batch=1s rtt=10ms cred=qsam rpc=unary,delta_client,ms,30,1013.758,1012.873,1014.664,1015.503,1011.087,1015.588
+strategy=V3 t_batch=1s rtt=10ms cred=qsam rpc=stream,delta_server,ms,30,1005.965,1005.833,1006.237,1007.139,1005.564,1007.201
+strategy=V3 t_batch=1s rtt=10ms cred=qsam rpc=stream,delta_client,ms,30,1011.028,1010.904,1011.3,1012.205,1010.639,1012.265
+strategy=V3 t_batch=1s rtt=10ms,applied,ms,30,1005.958,1005.826,1006.231,1007.131,1005.557,1007.193
+strategy=V3 t_batch=1s rtt=10ms,applied_over_bound,ms,30,0.9581595,0.8262905,1.230562,2.131376,0.557007,2.193157
+strategy=V4 cache=0 rtt=10ms cred=token rpc=unary,delta_server,ms,30,5.64242,5.321679,6.282476,7.535381,5.111199,7.557083
+strategy=V4 cache=0 rtt=10ms cred=token rpc=unary,delta_client,ms,30,10.74245,10.38995,11.35285,12.59093,10.18943,12.60875
+strategy=V4 cache=0 rtt=10ms cred=token rpc=stream,delta_server,ms,30,+Inf,+Inf,+Inf,+Inf,+Inf,+Inf
+strategy=V4 cache=0 rtt=10ms cred=token rpc=stream,delta_client,ms,30,+Inf,+Inf,+Inf,+Inf,+Inf,+Inf
+strategy=V4 cache=0 rtt=10ms cred=qsam rpc=unary,delta_server,ms,30,5.935255,5.212712,6.235788,7.373266,5.086308,7.42612
+strategy=V4 cache=0 rtt=10ms cred=qsam rpc=unary,delta_client,ms,30,11.02751,10.27429,11.30234,12.43523,10.17833,12.48752
+strategy=V4 cache=0 rtt=10ms cred=qsam rpc=stream,delta_server,ms,30,+Inf,+Inf,+Inf,+Inf,+Inf,+Inf
+strategy=V4 cache=0 rtt=10ms cred=qsam rpc=stream,delta_client,ms,30,+Inf,+Inf,+Inf,+Inf,+Inf,+Inf
+strategy=V4 cache=1s rtt=10ms cred=token rpc=unary,delta_server,ms,30,528.8782,407.815,708.0224,1001.498,5.171111,1004.782
+strategy=V4 cache=1s rtt=10ms cred=token rpc=unary,delta_client,ms,30,533.9728,412.885,713.0741,1006.555,10.22546,1009.835
+strategy=V4 cache=1s rtt=10ms cred=token rpc=stream,delta_server,ms,30,+Inf,+Inf,+Inf,+Inf,+Inf,+Inf
+strategy=V4 cache=1s rtt=10ms cred=token rpc=stream,delta_client,ms,30,+Inf,+Inf,+Inf,+Inf,+Inf,+Inf
+strategy=V4 cache=1s rtt=10ms cred=qsam rpc=unary,delta_server,ms,30,544.8494,424.7924,667.3804,929.3113,30.76367,931.2976
+strategy=V4 cache=1s rtt=10ms cred=qsam rpc=unary,delta_client,ms,30,549.9284,429.8684,672.4917,934.3691,35.82412,936.3534
+strategy=V4 cache=1s rtt=10ms cred=qsam rpc=stream,delta_server,ms,30,+Inf,+Inf,+Inf,+Inf,+Inf,+Inf
+strategy=V4 cache=1s rtt=10ms cred=qsam rpc=stream,delta_client,ms,30,+Inf,+Inf,+Inf,+Inf,+Inf,+Inf
+strategy=V5 t_batch=100ms rtt=10ms cred=token rpc=unary,delta_server,ms,30,106.7956,106.4728,107.1954,108.0727,105.8042,108.0947
+strategy=V5 t_batch=100ms rtt=10ms cred=token rpc=unary,delta_client,ms,30,111.8513,111.5851,112.2484,113.1276,110.8521,113.156
+strategy=V5 t_batch=100ms rtt=10ms cred=token rpc=stream,delta_server,ms,30,106.111,105.8352,106.2254,106.9351,105.6912,106.9554
+strategy=V5 t_batch=100ms rtt=10ms cred=token rpc=stream,delta_client,ms,30,111.1782,110.8802,111.3119,112.0067,110.7388,112.0329
+strategy=V5 t_batch=100ms rtt=10ms cred=qsam rpc=unary,delta_server,ms,30,107.0846,106.745,107.4351,108.6155,105.763,108.6221
+strategy=V5 t_batch=100ms rtt=10ms cred=qsam rpc=unary,delta_client,ms,30,112.148,111.8045,112.5083,113.6896,110.8511,113.7094
+strategy=V5 t_batch=100ms rtt=10ms cred=qsam rpc=stream,delta_server,ms,30,106.1169,105.8397,106.2309,106.9475,105.6968,106.9674
+strategy=V5 t_batch=100ms rtt=10ms cred=qsam rpc=stream,delta_client,ms,30,111.191,110.9041,111.3165,112.0418,110.761,112.0738
+strategy=V5 t_batch=100ms rtt=10ms,applied,ms,30,106.1119,105.8335,106.2226,106.94,105.6918,106.9601
+strategy=V5 t_batch=100ms rtt=10ms,applied_over_bound,ms,30,1.111863,0.8335015,1.222575,1.939997,0.691834,1.960112
+strategy=V2 p=1s rtt=50ms cred=token rpc=unary,delta_server,ms,30,696.6726,413.2908,907.2552,1114.883,149.1957,1116.116
+strategy=V2 p=1s rtt=50ms cred=token rpc=unary,delta_client,ms,30,721.7257,438.4095,932.3264,1139.954,174.2738,1141.193
+strategy=V2 p=1s rtt=50ms cred=token rpc=stream,delta_server,ms,30,695.2259,411.1997,904.5541,1111.888,145.0568,1114.122
+strategy=V2 p=1s rtt=50ms cred=token rpc=stream,delta_client,ms,30,720.2844,436.2561,929.6316,1136.954,170.1037,1139.189
+strategy=V2 p=1s rtt=50ms cred=qsam rpc=unary,delta_server,ms,30,697.076,413.4836,908.0158,1115.405,149.235,1118.661
+strategy=V2 p=1s rtt=50ms cred=qsam rpc=unary,delta_client,ms,30,722.1733,438.5351,933.1054,1140.46,174.2918,1143.713
+strategy=V2 p=1s rtt=50ms cred=qsam rpc=stream,delta_server,ms,30,695.2171,411.2048,904.5401,1111.89,145.0567,1114.125
+strategy=V2 p=1s rtt=50ms cred=qsam rpc=stream,delta_client,ms,30,720.2785,436.2762,929.624,1136.95,170.1289,1139.184
+strategy=V2 p=1s rtt=50ms,applied,ms,30,695.2089,411.193,904.5285,1111.88,145.0484,1114.115
+strategy=V2 p=1s rtt=50ms,applied_over_bound,ms,30,-454.7911,-738.807,-245.4715,-38.1198,-1004.952,-35.88483
+strategy=V2 p=5s rtt=50ms cred=token rpc=unary,delta_server,ms,30,2629.73,1536.37,3607.68,4848.258,188.9195,4871.475
+strategy=V2 p=5s rtt=50ms cred=token rpc=unary,delta_client,ms,30,2654.809,1561.421,3632.73,4873.312,213.9627,4896.534
+strategy=V2 p=5s rtt=50ms cred=token rpc=stream,delta_server,ms,30,2623.827,1530.563,3606.925,4844.625,179.5032,4869.505
+strategy=V2 p=5s rtt=50ms cred=token rpc=stream,delta_client,ms,30,2649.031,1555.71,3632.301,4870.109,204.5782,4895.001
+strategy=V2 p=5s rtt=50ms cred=qsam rpc=unary,delta_server,ms,30,2630.389,1531.987,3614.406,4850.266,184.0692,4876.608
+strategy=V2 p=5s rtt=50ms cred=qsam rpc=unary,delta_client,ms,30,2655.461,1557.033,3639.454,4875.34,209.1459,4901.688
+strategy=V2 p=5s rtt=50ms cred=qsam rpc=stream,delta_server,ms,30,2623.89,1530.627,3606.981,4844.684,179.4963,4869.549
+strategy=V2 p=5s rtt=50ms cred=qsam rpc=stream,delta_client,ms,30,2649.018,1555.733,3632.301,4869.769,204.6048,4894.631
+strategy=V2 p=5s rtt=50ms,applied,ms,30,2623.812,1530.551,3606.917,4844.609,179.4932,4869.498
+strategy=V2 p=5s rtt=50ms,applied_over_bound,ms,30,-2526.188,-3619.449,-1543.083,-305.3909,-4970.507,-280.5024
+strategy=V2 p=30s rtt=50ms cred=token rpc=unary,delta_server,ms,30,15283.49,12326.3,18075.79,29505.17,6188.079,29889.1
+strategy=V2 p=30s rtt=50ms cred=token rpc=unary,delta_client,ms,30,15308.54,12351.39,18100.83,29530.24,6213.155,29914.18
+strategy=V2 p=30s rtt=50ms cred=token rpc=stream,delta_server,ms,30,15264.17,12304.13,18055.52,29498.06,6188.014,29879.52
+strategy=V2 p=30s rtt=50ms cred=token rpc=stream,delta_client,ms,30,15289.88,12329.9,18081.52,29524.32,6213.536,29905.77
+strategy=V2 p=30s rtt=50ms cred=qsam rpc=unary,delta_server,ms,30,15290.21,12332.71,18082.55,29510.03,6192.319,29893.28
+strategy=V2 p=30s rtt=50ms cred=qsam rpc=unary,delta_client,ms,30,15315.33,12357.76,18107.6,29535.11,6217.383,29918.36
+strategy=V2 p=30s rtt=50ms cred=qsam rpc=stream,delta_server,ms,30,15264.2,12304.19,18055.57,29498.13,6188.074,29879.59
+strategy=V2 p=30s rtt=50ms cred=qsam rpc=stream,delta_client,ms,30,15289.6,12329.79,18080.85,29523.57,6213.528,29905.03
+strategy=V2 p=30s rtt=50ms,applied,ms,30,15264.15,12304.12,18055.5,29498.05,6187.999,29879.51
+strategy=V2 p=30s rtt=50ms,applied_over_bound,ms,30,-14885.85,-17845.88,-12094.5,-651.9542,-23962,-270.4897
+strategy=V3 t_batch=10ms rtt=50ms cred=token rpc=unary,delta_server,ms,30,36.79941,36.51728,37.27693,38.11511,35.79297,38.20849
+strategy=V3 t_batch=10ms rtt=50ms cred=token rpc=unary,delta_client,ms,30,61.87098,61.5763,62.31983,63.16011,60.84705,63.25217
+strategy=V3 t_batch=10ms rtt=50ms cred=token rpc=stream,delta_server,ms,30,35.99585,35.87733,36.16573,36.80565,35.54479,36.97122
+strategy=V3 t_batch=10ms rtt=50ms cred=token rpc=stream,delta_client,ms,30,61.10184,60.96327,61.23955,61.85143,60.59415,62.01633
+strategy=V3 t_batch=10ms rtt=50ms cred=qsam rpc=unary,delta_server,ms,30,37.1229,36.57785,37.29611,38.36312,35.69095,38.54331
+strategy=V3 t_batch=10ms rtt=50ms cred=qsam rpc=unary,delta_client,ms,30,62.1746,61.64488,62.36322,63.4292,60.73664,63.60936
+strategy=V3 t_batch=10ms rtt=50ms cred=qsam rpc=stream,delta_server,ms,30,35.9957,35.87171,36.15802,36.80328,35.54442,36.96685
+strategy=V3 t_batch=10ms rtt=50ms cred=qsam rpc=stream,delta_client,ms,30,61.09968,60.96809,61.22344,61.85733,60.61685,62.01714
+strategy=V3 t_batch=10ms rtt=50ms,applied,ms,30,35.98759,35.86228,36.1508,36.79602,35.53789,36.95998
+strategy=V3 t_batch=10ms rtt=50ms,applied_over_bound,ms,30,0.9875875,0.86228,1.150799,1.79602,0.537889,1.959979
+strategy=V3 t_batch=100ms rtt=50ms cred=token rpc=unary,delta_server,ms,30,126.9129,126.6386,127.4231,128.6894,125.7412,128.9202
+strategy=V3 t_batch=100ms rtt=50ms cred=token rpc=unary,delta_client,ms,30,151.96,151.686,152.4992,153.7431,150.8134,153.9755
+strategy=V3 t_batch=100ms rtt=50ms cred=token rpc=stream,delta_server,ms,30,126.0825,125.8336,126.2347,127.2594,125.6284,127.5188
+strategy=V3 t_batch=100ms rtt=50ms cred=token rpc=stream,delta_client,ms,30,151.1635,150.8792,151.2953,152.3699,150.7058,152.6445
+strategy=V3 t_batch=100ms rtt=50ms cred=qsam rpc=unary,delta_server,ms,30,126.7622,126.5153,127.3323,128.6212,125.7846,128.7024
+strategy=V3 t_batch=100ms rtt=50ms cred=qsam rpc=unary,delta_client,ms,30,151.8368,151.5978,152.3813,153.6813,150.8244,153.7611
+strategy=V3 t_batch=100ms rtt=50ms cred=qsam rpc=stream,delta_server,ms,30,126.0652,125.8308,126.235,127.2562,125.6284,127.5196
+strategy=V3 t_batch=100ms rtt=50ms cred=qsam rpc=stream,delta_client,ms,30,151.1461,150.8866,151.3114,152.3643,150.7174,152.6425
+strategy=V3 t_batch=100ms rtt=50ms,applied,ms,30,126.0569,125.8242,126.2278,127.2498,125.621,127.5136
+strategy=V3 t_batch=100ms rtt=50ms,applied_over_bound,ms,30,1.056888,0.824197,1.227816,2.249845,0.621023,2.513637
+strategy=V3 t_batch=1s rtt=50ms cred=token rpc=unary,delta_server,ms,30,1029.124,1028.17,1029.668,1031.012,1025.819,1031.042
+strategy=V3 t_batch=1s rtt=50ms cred=token rpc=unary,delta_client,ms,30,1054.231,1053.224,1054.726,1056.055,1050.856,1056.084
+strategy=V3 t_batch=1s rtt=50ms cred=token rpc=stream,delta_server,ms,30,1026.177,1025.875,1026.457,1027.288,1025.554,1027.308
+strategy=V3 t_batch=1s rtt=50ms cred=token rpc=stream,delta_client,ms,30,1051.232,1050.932,1051.519,1052.382,1050.616,1052.39
+strategy=V3 t_batch=1s rtt=50ms cred=qsam rpc=unary,delta_server,ms,30,1029.222,1028.728,1029.781,1031.642,1025.681,1031.814
+strategy=V3 t_batch=1s rtt=50ms cred=qsam rpc=unary,delta_client,ms,30,1054.277,1053.815,1054.823,1056.688,1050.787,1056.851
+strategy=V3 t_batch=1s rtt=50ms cred=qsam rpc=stream,delta_server,ms,30,1026.177,1025.876,1026.454,1027.288,1025.554,1027.307
+strategy=V3 t_batch=1s rtt=50ms cred=qsam rpc=stream,delta_client,ms,30,1051.257,1050.949,1051.521,1052.389,1050.633,1052.394
+strategy=V3 t_batch=1s rtt=50ms,applied,ms,30,1026.17,1025.869,1026.447,1027.281,1025.547,1027.301
+strategy=V3 t_batch=1s rtt=50ms,applied_over_bound,ms,30,1.17003,0.8686205,1.447289,2.281096,0.547078,2.300511
+strategy=V4 cache=0 rtt=50ms cred=token rpc=unary,delta_server,ms,30,25.64544,25.37069,26.22542,27.43839,25.1242,27.59664
+strategy=V4 cache=0 rtt=50ms cred=token rpc=unary,delta_client,ms,30,50.72065,50.4334,51.27893,52.49889,50.19274,52.64862
+strategy=V4 cache=0 rtt=50ms cred=token rpc=stream,delta_server,ms,30,+Inf,+Inf,+Inf,+Inf,+Inf,+Inf
+strategy=V4 cache=0 rtt=50ms cred=token rpc=stream,delta_client,ms,30,+Inf,+Inf,+Inf,+Inf,+Inf,+Inf
+strategy=V4 cache=0 rtt=50ms cred=qsam rpc=unary,delta_server,ms,30,26.1906,25.96879,26.36818,33.37496,25.08751,34.45232
+strategy=V4 cache=0 rtt=50ms cred=qsam rpc=unary,delta_client,ms,30,51.29029,51.05422,51.46122,58.44819,50.16879,59.51649
+strategy=V4 cache=0 rtt=50ms cred=qsam rpc=stream,delta_server,ms,30,+Inf,+Inf,+Inf,+Inf,+Inf,+Inf
+strategy=V4 cache=0 rtt=50ms cred=qsam rpc=stream,delta_client,ms,30,+Inf,+Inf,+Inf,+Inf,+Inf,+Inf
+strategy=V4 cache=1s rtt=50ms cred=token rpc=unary,delta_server,ms,30,453.2571,330.1041,739.8124,968.8738,88.57254,971.2028
+strategy=V4 cache=1s rtt=50ms cred=token rpc=unary,delta_client,ms,30,478.3191,355.1615,764.8785,993.9621,113.6223,996.2881
+strategy=V4 cache=1s rtt=50ms cred=token rpc=stream,delta_server,ms,30,+Inf,+Inf,+Inf,+Inf,+Inf,+Inf
+strategy=V4 cache=1s rtt=50ms cred=token rpc=stream,delta_client,ms,30,+Inf,+Inf,+Inf,+Inf,+Inf,+Inf
+strategy=V4 cache=1s rtt=50ms cred=qsam rpc=unary,delta_server,ms,30,517.7898,295.7919,668.9203,934.1482,28.93623,959.9789
+strategy=V4 cache=1s rtt=50ms cred=qsam rpc=unary,delta_client,ms,30,542.8445,320.8544,693.9899,959.227,53.99167,985.0325
+strategy=V4 cache=1s rtt=50ms cred=qsam rpc=stream,delta_server,ms,30,+Inf,+Inf,+Inf,+Inf,+Inf,+Inf
+strategy=V4 cache=1s rtt=50ms cred=qsam rpc=stream,delta_client,ms,30,+Inf,+Inf,+Inf,+Inf,+Inf,+Inf
+strategy=V5 t_batch=100ms rtt=50ms cred=token rpc=unary,delta_server,ms,30,126.7483,126.6227,127.3173,128.8447,126.3405,128.99
+strategy=V5 t_batch=100ms rtt=50ms cred=token rpc=unary,delta_client,ms,30,151.8062,151.7023,152.4005,153.8846,151.4126,154.0283
+strategy=V5 t_batch=100ms rtt=50ms cred=token rpc=stream,delta_server,ms,30,125.9083,125.847,126.043,127.0226,125.6439,127.0429
+strategy=V5 t_batch=100ms rtt=50ms cred=token rpc=stream,delta_client,ms,30,150.9656,150.9328,151.108,152.0994,150.6942,152.1235
+strategy=V5 t_batch=100ms rtt=50ms cred=qsam rpc=unary,delta_server,ms,30,126.7466,126.5054,127.2869,128.6,126.0768,128.7267
+strategy=V5 t_batch=100ms rtt=50ms cred=qsam rpc=unary,delta_client,ms,30,151.7964,151.5486,152.3725,153.6551,151.1489,153.7755
+strategy=V5 t_batch=100ms rtt=50ms cred=qsam rpc=stream,delta_server,ms,30,125.9147,125.8516,126.0503,127.0296,125.6486,127.0489
+strategy=V5 t_batch=100ms rtt=50ms cred=qsam rpc=stream,delta_client,ms,30,150.9884,150.9474,151.1475,152.1253,150.7111,152.1576
+strategy=V5 t_batch=100ms rtt=50ms,applied,ms,30,125.9068,125.8474,126.0432,127.024,125.6432,127.0437
+strategy=V5 t_batch=100ms rtt=50ms,applied_over_bound,ms,30,0.9068065,0.8474315,1.043196,2.023959,0.64323,2.04369
+strategy=V1 ttl=30s cred=token rpc=unary,delta_server,ms,30,16552.36,10473.03,25373.64,31979.62,2979.086,32297.91
+strategy=V1 ttl=30s cred=token rpc=stream,delta_server,ms,30,+Inf,+Inf,+Inf,+Inf,+Inf,+Inf
+strategy=V1 ttl=30s cred=qsam rpc=unary,delta_server,ms,30,+Inf,+Inf,+Inf,+Inf,+Inf,+Inf
+strategy=V1 ttl=30s cred=qsam rpc=stream,delta_server,ms,30,+Inf,+Inf,+Inf,+Inf,+Inf,+Inf
+strategy=V1 ttl=1m0s cred=token rpc=unary,delta_server,ms,30,32645.27,15191.73,40303.11,60211.02,3899.956,61622.59
+strategy=V1 ttl=1m0s cred=token rpc=stream,delta_server,ms,30,+Inf,+Inf,+Inf,+Inf,+Inf,+Inf
+strategy=V1 ttl=1m0s cred=qsam rpc=unary,delta_server,ms,30,+Inf,+Inf,+Inf,+Inf,+Inf,+Inf
+strategy=V1 ttl=1m0s cred=qsam rpc=stream,delta_server,ms,30,+Inf,+Inf,+Inf,+Inf,+Inf,+Inf
+strategy=V1 ttl=5m0s cred=token rpc=unary,delta_server,ms,30,164706.3,119363.3,210980.6,280057.3,5756.759,280284.3
+strategy=V1 ttl=5m0s cred=token rpc=stream,delta_server,ms,30,+Inf,+Inf,+Inf,+Inf,+Inf,+Inf
+strategy=V1 ttl=5m0s cred=qsam rpc=unary,delta_server,ms,30,+Inf,+Inf,+Inf,+Inf,+Inf,+Inf
+strategy=V1 ttl=5m0s cred=qsam rpc=stream,delta_server,ms,30,+Inf,+Inf,+Inf,+Inf,+Inf,+Inf

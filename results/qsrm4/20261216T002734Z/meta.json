@@ -1,7 +1,7 @@
 {
   "experiment": "qsrm4",
   "timestamp_utc": "20261216T002734Z",
-  "status": "valid",
+  "status": "superseded",
   "not_valid_because": [],
   "args": "-exp qsrm4 -reps 30 -bin /home/budi/projects/qsrm/bin -out /home/budi/projects/qsrm/results/qsrm4/20261216T002734Z",
   "qsrm_commit": "158b3a0709f57e85c6997650aa4f04137b6da059",
@@ -20,5 +20,8 @@
   "other_containers_running": 0,
   "duration_s": 1974,
   "kernel": "7.0.0-44-generic",
-  "network": "container loopback with tc"
+  "network": "container loopback with tc",
+  "original_status": "valid",
+  "superseded_by": "results/qsrm4/20261216T094345Z",
+  "superseded_because": "two measurement flaws, fixed in 9c8ab97: V4 with a 1 s cache did not revoke at a random point of the cache period, and refused QSAM handshakes under V5 were not counted on the server side"
 }

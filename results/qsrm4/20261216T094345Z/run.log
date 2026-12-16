@@ -1,0 +1,298 @@
+2026/12/16 09:43:45 control plane on 127.0.0.1:37261, admin on 127.0.0.1:35397, next epoch 1
+2026/12/16 09:44:20 strategy=V2 p=1s rtt=0s cred=token rpc=unary                 delta_server                 660.5 [453.4, 828.9] ms
+2026/12/16 09:44:20 strategy=V2 p=1s rtt=0s cred=token rpc=unary                 delta_client                 660.6 [453.4, 829] ms
+2026/12/16 09:44:20 strategy=V2 p=1s rtt=0s cred=token rpc=stream                delta_server                 656.9 [450.3, 826.2] ms
+2026/12/16 09:44:20 strategy=V2 p=1s rtt=0s cred=token rpc=stream                delta_client                 657 [450.4, 826.3] ms
+2026/12/16 09:44:20 strategy=V2 p=1s rtt=0s cred=qsam rpc=unary                  delta_server                 658.1 [451.1, 829.3] ms
+2026/12/16 09:44:20 strategy=V2 p=1s rtt=0s cred=qsam rpc=unary                  delta_client                 658.2 [451.1, 829.3] ms
+2026/12/16 09:44:20 strategy=V2 p=1s rtt=0s cred=qsam rpc=stream                 delta_server                 656.9 [450.3, 826.2] ms
+2026/12/16 09:44:20 strategy=V2 p=1s rtt=0s cred=qsam rpc=stream                 delta_client                 657 [450.4, 826.3] ms
+2026/12/16 09:44:20 strategy=V2 p=1s rtt=0s                                      applied                      656.9 [450.3, 826.2] ms
+2026/12/16 09:44:20 strategy=V2 p=1s rtt=0s                                      applied_over_bound           -443.1 [-649.7, -273.8] ms
+2026/12/16 09:44:20 control plane on 127.0.0.1:43071, admin on 127.0.0.1:41449, next epoch 1
+2026/12/16 09:45:15 strategy=V2 p=5s rtt=0s cred=token rpc=unary                 delta_server                 2318 [1650, 3176] ms
+2026/12/16 09:45:15 strategy=V2 p=5s rtt=0s cred=token rpc=unary                 delta_client                 2318 [1650, 3176] ms
+2026/12/16 09:45:15 strategy=V2 p=5s rtt=0s cred=token rpc=stream                delta_server                 2314 [1645, 3171] ms
+2026/12/16 09:45:15 strategy=V2 p=5s rtt=0s cred=token rpc=stream                delta_client                 2314 [1645, 3171] ms
+2026/12/16 09:45:15 strategy=V2 p=5s rtt=0s cred=qsam rpc=unary                  delta_server                 2320 [1650, 3178] ms
+2026/12/16 09:45:15 strategy=V2 p=5s rtt=0s cred=qsam rpc=unary                  delta_client                 2320 [1650, 3178] ms
+2026/12/16 09:45:15 strategy=V2 p=5s rtt=0s cred=qsam rpc=stream                 delta_server                 2314 [1645, 3171] ms
+2026/12/16 09:45:15 strategy=V2 p=5s rtt=0s cred=qsam rpc=stream                 delta_client                 2314 [1645, 3171] ms
+2026/12/16 09:45:15 strategy=V2 p=5s rtt=0s                                      applied                      2313 [1645, 3171] ms
+2026/12/16 09:45:15 strategy=V2 p=5s rtt=0s                                      applied_over_bound           -2787 [-3455, -1929] ms
+2026/12/16 09:45:15 control plane on 127.0.0.1:39617, admin on 127.0.0.1:43435, next epoch 1
+2026/12/16 09:47:16 strategy=V2 p=30s rtt=0s cred=token rpc=unary                delta_server                 1.62e+04 [1.329e+04, 1.857e+04] ms
+2026/12/16 09:47:16 strategy=V2 p=30s rtt=0s cred=token rpc=unary                delta_client                 1.62e+04 [1.329e+04, 1.857e+04] ms
+2026/12/16 09:47:16 strategy=V2 p=30s rtt=0s cred=token rpc=stream               delta_server                 1.618e+04 [1.328e+04, 1.853e+04] ms
+2026/12/16 09:47:16 strategy=V2 p=30s rtt=0s cred=token rpc=stream               delta_client                 1.618e+04 [1.328e+04, 1.853e+04] ms
+2026/12/16 09:47:16 strategy=V2 p=30s rtt=0s cred=qsam rpc=unary                 delta_server                 1.621e+04 [1.331e+04, 1.853e+04] ms
+2026/12/16 09:47:16 strategy=V2 p=30s rtt=0s cred=qsam rpc=unary                 delta_client                 1.621e+04 [1.331e+04, 1.853e+04] ms
+2026/12/16 09:47:16 strategy=V2 p=30s rtt=0s cred=qsam rpc=stream                delta_server                 1.618e+04 [1.328e+04, 1.853e+04] ms
+2026/12/16 09:47:16 strategy=V2 p=30s rtt=0s cred=qsam rpc=stream                delta_client                 1.618e+04 [1.328e+04, 1.853e+04] ms
+2026/12/16 09:47:16 strategy=V2 p=30s rtt=0s                                     applied                      1.618e+04 [1.328e+04, 1.853e+04] ms
+2026/12/16 09:47:16 strategy=V2 p=30s rtt=0s                                     applied_over_bound           -1.392e+04 [-1.682e+04, -1.157e+04] ms
+2026/12/16 09:47:16 control plane on 127.0.0.1:35139, admin on 127.0.0.1:33605, next epoch 1
+2026/12/16 09:47:22 strategy=V3 t_batch=10ms rtt=0s cred=token rpc=unary         delta_server                 11.64 [11.21, 12.26] ms
+2026/12/16 09:47:22 strategy=V3 t_batch=10ms rtt=0s cred=token rpc=unary         delta_client                 11.7 [11.27, 12.32] ms
+2026/12/16 09:47:22 strategy=V3 t_batch=10ms rtt=0s cred=token rpc=stream        delta_server                 10.96 [10.85, 11.02] ms
+2026/12/16 09:47:22 strategy=V3 t_batch=10ms rtt=0s cred=token rpc=stream        delta_client                 11.01 [10.9, 11.09] ms
+2026/12/16 09:47:22 strategy=V3 t_batch=10ms rtt=0s cred=qsam rpc=unary          delta_server                 12.01 [11.21, 12.33] ms
+2026/12/16 09:47:22 strategy=V3 t_batch=10ms rtt=0s cred=qsam rpc=unary          delta_client                 12.06 [11.27, 12.42] ms
+2026/12/16 09:47:22 strategy=V3 t_batch=10ms rtt=0s cred=qsam rpc=stream         delta_server                 10.95 [10.85, 11.02] ms
+2026/12/16 09:47:22 strategy=V3 t_batch=10ms rtt=0s cred=qsam rpc=stream         delta_client                 11.01 [10.9, 11.09] ms
+2026/12/16 09:47:22 strategy=V3 t_batch=10ms rtt=0s                              applied                      10.94 [10.84, 11.01] ms
+2026/12/16 09:47:22 strategy=V3 t_batch=10ms rtt=0s                              applied_over_bound           0.9447 [0.8422, 1.009] ms
+2026/12/16 09:47:22 control plane on 127.0.0.1:41207, admin on 127.0.0.1:46025, next epoch 1
+2026/12/16 09:47:31 strategy=V3 t_batch=100ms rtt=0s cred=token rpc=unary        delta_server                 102.4 [102.2, 102.6] ms
+2026/12/16 09:47:31 strategy=V3 t_batch=100ms rtt=0s cred=token rpc=unary        delta_client                 102.5 [102.3, 102.7] ms
+2026/12/16 09:47:31 strategy=V3 t_batch=100ms rtt=0s cred=token rpc=stream       delta_server                 101 [100.9, 101.1] ms
+2026/12/16 09:47:31 strategy=V3 t_batch=100ms rtt=0s cred=token rpc=stream       delta_client                 101.1 [101, 101.1] ms
+2026/12/16 09:47:31 strategy=V3 t_batch=100ms rtt=0s cred=qsam rpc=unary         delta_server                 102.1 [101.4, 102.2] ms
+2026/12/16 09:47:31 strategy=V3 t_batch=100ms rtt=0s cred=qsam rpc=unary         delta_client                 102.2 [101.4, 102.3] ms
+2026/12/16 09:47:31 strategy=V3 t_batch=100ms rtt=0s cred=qsam rpc=stream        delta_server                 101 [100.9, 101.1] ms
+2026/12/16 09:47:31 strategy=V3 t_batch=100ms rtt=0s cred=qsam rpc=stream        delta_client                 101.1 [101, 101.1] ms
+2026/12/16 09:47:31 strategy=V3 t_batch=100ms rtt=0s                             applied                      101 [100.9, 101.1] ms
+2026/12/16 09:47:31 strategy=V3 t_batch=100ms rtt=0s                             applied_over_bound           1.014 [0.9229, 1.079] ms
+2026/12/16 09:47:31 control plane on 127.0.0.1:45401, admin on 127.0.0.1:39739, next epoch 1
+2026/12/16 09:48:07 strategy=V3 t_batch=1s rtt=0s cred=token rpc=unary           delta_server                 1004 [1003, 1004] ms
+2026/12/16 09:48:07 strategy=V3 t_batch=1s rtt=0s cred=token rpc=unary           delta_client                 1004 [1003, 1004] ms
+2026/12/16 09:48:07 strategy=V3 t_batch=1s rtt=0s cred=token rpc=stream          delta_server                 1001 [1001, 1001] ms
+2026/12/16 09:48:07 strategy=V3 t_batch=1s rtt=0s cred=token rpc=stream          delta_client                 1001 [1001, 1001] ms
+2026/12/16 09:48:07 strategy=V3 t_batch=1s rtt=0s cred=qsam rpc=unary            delta_server                 1003 [1002, 1004] ms
+2026/12/16 09:48:07 strategy=V3 t_batch=1s rtt=0s cred=qsam rpc=unary            delta_client                 1003 [1002, 1004] ms
+2026/12/16 09:48:07 strategy=V3 t_batch=1s rtt=0s cred=qsam rpc=stream           delta_server                 1001 [1001, 1001] ms
+2026/12/16 09:48:07 strategy=V3 t_batch=1s rtt=0s cred=qsam rpc=stream           delta_client                 1001 [1001, 1001] ms
+2026/12/16 09:48:07 strategy=V3 t_batch=1s rtt=0s                                applied                      1001 [1001, 1001] ms
+2026/12/16 09:48:07 strategy=V3 t_batch=1s rtt=0s                                applied_over_bound           1.18 [0.9926, 1.302] ms
+2026/12/16 09:48:07 control plane on 127.0.0.1:37235, admin on 127.0.0.1:36195, next epoch 1
+2026/12/16 09:49:42 strategy=V4 cache=0 rtt=0s cred=token rpc=unary              delta_server                 0.4574 [0.3811, 0.6238] ms
+2026/12/16 09:49:42 strategy=V4 cache=0 rtt=0s cred=token rpc=unary              delta_client                 0.5138 [0.4323, 0.6682] ms
+2026/12/16 09:49:42 strategy=V4 cache=0 rtt=0s cred=token rpc=stream             delta_server                 +Inf [+Inf, +Inf] ms
+2026/12/16 09:49:42 strategy=V4 cache=0 rtt=0s cred=token rpc=stream             delta_client                 +Inf [+Inf, +Inf] ms
+2026/12/16 09:49:42 strategy=V4 cache=0 rtt=0s cred=qsam rpc=unary               delta_server                 0.3683 [0.1987, 0.5988] ms
+2026/12/16 09:49:42 strategy=V4 cache=0 rtt=0s cred=qsam rpc=unary               delta_client                 0.4405 [0.2863, 0.6574] ms
+2026/12/16 09:49:42 strategy=V4 cache=0 rtt=0s cred=qsam rpc=stream              delta_server                 +Inf [+Inf, +Inf] ms
+2026/12/16 09:49:42 strategy=V4 cache=0 rtt=0s cred=qsam rpc=stream              delta_client                 +Inf [+Inf, +Inf] ms
+2026/12/16 09:49:42 control plane on 127.0.0.1:42005, admin on 127.0.0.1:45631, next epoch 1
+2026/12/16 09:51:27 strategy=V4 cache=1s rtt=0s cred=token rpc=unary             delta_server                 469.2 [366.8, 685.6] ms
+2026/12/16 09:51:27 strategy=V4 cache=1s rtt=0s cred=token rpc=unary             delta_client                 469.2 [366.9, 685.6] ms
+2026/12/16 09:51:27 strategy=V4 cache=1s rtt=0s cred=token rpc=stream            delta_server                 +Inf [+Inf, +Inf] ms
+2026/12/16 09:51:27 strategy=V4 cache=1s rtt=0s cred=token rpc=stream            delta_client                 +Inf [+Inf, +Inf] ms
+2026/12/16 09:51:27 strategy=V4 cache=1s rtt=0s cred=qsam rpc=unary              delta_server                 475.5 [371.7, 690.4] ms
+2026/12/16 09:51:27 strategy=V4 cache=1s rtt=0s cred=qsam rpc=unary              delta_client                 475.6 [371.7, 690.5] ms
+2026/12/16 09:51:27 strategy=V4 cache=1s rtt=0s cred=qsam rpc=stream             delta_server                 +Inf [+Inf, +Inf] ms
+2026/12/16 09:51:27 strategy=V4 cache=1s rtt=0s cred=qsam rpc=stream             delta_client                 +Inf [+Inf, +Inf] ms
+2026/12/16 09:51:27 control plane on 127.0.0.1:37031, admin on 127.0.0.1:45803, next epoch 1
+2026/12/16 09:51:37 strategy=V5 t_batch=100ms rtt=0s cred=token rpc=unary        delta_server                 102 [101.6, 102.4] ms
+2026/12/16 09:51:37 strategy=V5 t_batch=100ms rtt=0s cred=token rpc=unary        delta_client                 102.1 [101.7, 102.5] ms
+2026/12/16 09:51:37 strategy=V5 t_batch=100ms rtt=0s cred=token rpc=stream       delta_server                 100.9 [100.9, 101.2] ms
+2026/12/16 09:51:37 strategy=V5 t_batch=100ms rtt=0s cred=token rpc=stream       delta_client                 101 [101, 101.2] ms
+2026/12/16 09:51:37 strategy=V5 t_batch=100ms rtt=0s cred=qsam rpc=unary         delta_server                 105.9 [101.6, 106.4] ms
+2026/12/16 09:51:37 strategy=V5 t_batch=100ms rtt=0s cred=qsam rpc=unary         delta_client                 106 [101.8, 106.6] ms
+2026/12/16 09:51:37 strategy=V5 t_batch=100ms rtt=0s cred=qsam rpc=stream        delta_server                 101 [100.9, 101.2] ms
+2026/12/16 09:51:37 strategy=V5 t_batch=100ms rtt=0s cred=qsam rpc=stream        delta_client                 101.1 [101, 101.2] ms
+2026/12/16 09:51:37 strategy=V5 t_batch=100ms rtt=0s                             applied                      100.9 [100.9, 101.2] ms
+2026/12/16 09:51:37 strategy=V5 t_batch=100ms rtt=0s                             applied_over_bound           0.9422 [0.8895, 1.157] ms
+2026/12/16 09:51:37 control plane on 127.0.0.1:38059, admin on 127.0.0.1:42625, next epoch 1
+2026/12/16 09:52:21 strategy=V2 p=1s rtt=10ms cred=token rpc=unary               delta_server                 668.7 [331.7, 932] ms
+2026/12/16 09:52:21 strategy=V2 p=1s rtt=10ms cred=token rpc=unary               delta_client                 673.8 [336.7, 937.1] ms
+2026/12/16 09:52:21 strategy=V2 p=1s rtt=10ms cred=token rpc=stream              delta_server                 666.9 [328.1, 929] ms
+2026/12/16 09:52:21 strategy=V2 p=1s rtt=10ms cred=token rpc=stream              delta_client                 671.9 [333.2, 934] ms
+2026/12/16 09:52:21 strategy=V2 p=1s rtt=10ms cred=qsam rpc=unary                delta_server                 668.7 [331.3, 929.6] ms
+2026/12/16 09:52:21 strategy=V2 p=1s rtt=10ms cred=qsam rpc=unary                delta_client                 673.8 [336.4, 934.7] ms
+2026/12/16 09:52:21 strategy=V2 p=1s rtt=10ms cred=qsam rpc=stream               delta_server                 666.9 [328.1, 929] ms
+2026/12/16 09:52:21 strategy=V2 p=1s rtt=10ms cred=qsam rpc=stream               delta_client                 671.9 [333.2, 934] ms
+2026/12/16 09:52:21 strategy=V2 p=1s rtt=10ms                                    applied                      666.9 [328.1, 929] ms
+2026/12/16 09:52:21 strategy=V2 p=1s rtt=10ms                                    applied_over_bound           -443.1 [-781.9, -181] ms
+2026/12/16 09:52:21 control plane on 127.0.0.1:34507, admin on 127.0.0.1:39711, next epoch 1
+2026/12/16 09:53:16 strategy=V2 p=5s rtt=10ms cred=token rpc=unary               delta_server                 2118 [1301, 2732] ms
+2026/12/16 09:53:16 strategy=V2 p=5s rtt=10ms cred=token rpc=unary               delta_client                 2123 [1307, 2738] ms
+2026/12/16 09:53:16 strategy=V2 p=5s rtt=10ms cred=token rpc=stream              delta_server                 2108 [1298, 2724] ms
+2026/12/16 09:53:16 strategy=V2 p=5s rtt=10ms cred=token rpc=stream              delta_client                 2114 [1303, 2729] ms
+2026/12/16 09:53:16 strategy=V2 p=5s rtt=10ms cred=qsam rpc=unary                delta_server                 2113 [1303, 2728] ms
+2026/12/16 09:53:16 strategy=V2 p=5s rtt=10ms cred=qsam rpc=unary                delta_client                 2118 [1308, 2733] ms
+2026/12/16 09:53:16 strategy=V2 p=5s rtt=10ms cred=qsam rpc=stream               delta_server                 2109 [1298, 2724] ms
+2026/12/16 09:53:16 strategy=V2 p=5s rtt=10ms cred=qsam rpc=stream               delta_client                 2114 [1303, 2729] ms
+2026/12/16 09:53:16 strategy=V2 p=5s rtt=10ms                                    applied                      2108 [1298, 2724] ms
+2026/12/16 09:53:16 strategy=V2 p=5s rtt=10ms                                    applied_over_bound           -3002 [-3812, -2386] ms
+2026/12/16 09:53:16 control plane on 127.0.0.1:39189, admin on 127.0.0.1:33407, next epoch 1
+2026/12/16 09:55:46 strategy=V2 p=30s rtt=10ms cred=token rpc=unary              delta_server                 1.652e+04 [1.275e+04, 2.059e+04] ms
+2026/12/16 09:55:46 strategy=V2 p=30s rtt=10ms cred=token rpc=unary              delta_client                 1.652e+04 [1.275e+04, 2.06e+04] ms
+2026/12/16 09:55:46 strategy=V2 p=30s rtt=10ms cred=token rpc=stream             delta_server                 1.65e+04 [1.272e+04, 2.057e+04] ms
+2026/12/16 09:55:46 strategy=V2 p=30s rtt=10ms cred=token rpc=stream             delta_client                 1.65e+04 [1.272e+04, 2.058e+04] ms
+2026/12/16 09:55:46 strategy=V2 p=30s rtt=10ms cred=qsam rpc=unary               delta_server                 1.655e+04 [1.273e+04, 2.062e+04] ms
+2026/12/16 09:55:46 strategy=V2 p=30s rtt=10ms cred=qsam rpc=unary               delta_client                 1.655e+04 [1.273e+04, 2.062e+04] ms
+2026/12/16 09:55:46 strategy=V2 p=30s rtt=10ms cred=qsam rpc=stream              delta_server                 1.65e+04 [1.272e+04, 2.057e+04] ms
+2026/12/16 09:55:46 strategy=V2 p=30s rtt=10ms cred=qsam rpc=stream              delta_client                 1.65e+04 [1.272e+04, 2.058e+04] ms
+2026/12/16 09:55:46 strategy=V2 p=30s rtt=10ms                                   applied                      1.65e+04 [1.272e+04, 2.057e+04] ms
+2026/12/16 09:55:46 strategy=V2 p=30s rtt=10ms                                   applied_over_bound           -1.361e+04 [-1.739e+04, -9538] ms
+2026/12/16 09:55:46 control plane on 127.0.0.1:39055, admin on 127.0.0.1:38273, next epoch 1
+2026/12/16 09:55:56 strategy=V3 t_batch=10ms rtt=10ms cred=token rpc=unary       delta_server                 16.63 [16.51, 17.09] ms
+2026/12/16 09:55:56 strategy=V3 t_batch=10ms rtt=10ms cred=token rpc=unary       delta_client                 21.74 [21.55, 22.14] ms
+2026/12/16 09:55:56 strategy=V3 t_batch=10ms rtt=10ms cred=token rpc=stream      delta_server                 15.82 [15.71, 15.91] ms
+2026/12/16 09:55:56 strategy=V3 t_batch=10ms rtt=10ms cred=token rpc=stream      delta_client                 20.89 [20.76, 20.97] ms
+2026/12/16 09:55:56 strategy=V3 t_batch=10ms rtt=10ms cred=qsam rpc=unary        delta_server                 16.74 [16.57, 17.35] ms
+2026/12/16 09:55:56 strategy=V3 t_batch=10ms rtt=10ms cred=qsam rpc=unary        delta_client                 21.82 [21.63, 22.44] ms
+2026/12/16 09:55:56 strategy=V3 t_batch=10ms rtt=10ms cred=qsam rpc=stream       delta_server                 15.82 [15.71, 15.91] ms
+2026/12/16 09:55:56 strategy=V3 t_batch=10ms rtt=10ms cred=qsam rpc=stream       delta_client                 20.9 [20.78, 20.98] ms
+2026/12/16 09:55:56 strategy=V3 t_batch=10ms rtt=10ms                            applied                      15.81 [15.71, 15.91] ms
+2026/12/16 09:55:56 strategy=V3 t_batch=10ms rtt=10ms                            applied_over_bound           0.8107 [0.7057, 0.9073] ms
+2026/12/16 09:55:56 control plane on 127.0.0.1:41999, admin on 127.0.0.1:36991, next epoch 1
+2026/12/16 09:56:08 strategy=V3 t_batch=100ms rtt=10ms cred=token rpc=unary      delta_server                 107.1 [106.7, 107.5] ms
+2026/12/16 09:56:08 strategy=V3 t_batch=100ms rtt=10ms cred=token rpc=unary      delta_client                 112.1 [111.8, 112.6] ms
+2026/12/16 09:56:08 strategy=V3 t_batch=100ms rtt=10ms cred=token rpc=stream     delta_server                 106.1 [105.9, 106.2] ms
+2026/12/16 09:56:08 strategy=V3 t_batch=100ms rtt=10ms cred=token rpc=stream     delta_client                 111.1 [111, 111.3] ms
+2026/12/16 09:56:08 strategy=V3 t_batch=100ms rtt=10ms cred=qsam rpc=unary       delta_server                 106.9 [106.6, 107.4] ms
+2026/12/16 09:56:08 strategy=V3 t_batch=100ms rtt=10ms cred=qsam rpc=unary       delta_client                 112 [111.7, 112.4] ms
+2026/12/16 09:56:08 strategy=V3 t_batch=100ms rtt=10ms cred=qsam rpc=stream      delta_server                 106.1 [105.9, 106.2] ms
+2026/12/16 09:56:08 strategy=V3 t_batch=100ms rtt=10ms cred=qsam rpc=stream      delta_client                 111.1 [111, 111.3] ms
+2026/12/16 09:56:08 strategy=V3 t_batch=100ms rtt=10ms                           applied                      106 [105.9, 106.2] ms
+2026/12/16 09:56:08 strategy=V3 t_batch=100ms rtt=10ms                           applied_over_bound           1.045 [0.9196, 1.239] ms
+2026/12/16 09:56:08 control plane on 127.0.0.1:41829, admin on 127.0.0.1:34069, next epoch 1
+2026/12/16 09:56:47 strategy=V3 t_batch=1s rtt=10ms cred=token rpc=unary         delta_server                 1009 [1008, 1010] ms
+2026/12/16 09:56:47 strategy=V3 t_batch=1s rtt=10ms cred=token rpc=unary         delta_client                 1014 [1013, 1015] ms
+2026/12/16 09:56:47 strategy=V3 t_batch=1s rtt=10ms cred=token rpc=stream        delta_server                 1006 [1006, 1006] ms
+2026/12/16 09:56:47 strategy=V3 t_batch=1s rtt=10ms cred=token rpc=stream        delta_client                 1011 [1011, 1011] ms
+2026/12/16 09:56:47 strategy=V3 t_batch=1s rtt=10ms cred=qsam rpc=unary          delta_server                 1009 [1008, 1010] ms
+2026/12/16 09:56:47 strategy=V3 t_batch=1s rtt=10ms cred=qsam rpc=unary          delta_client                 1014 [1013, 1015] ms
+2026/12/16 09:56:47 strategy=V3 t_batch=1s rtt=10ms cred=qsam rpc=stream         delta_server                 1006 [1006, 1006] ms
+2026/12/16 09:56:47 strategy=V3 t_batch=1s rtt=10ms cred=qsam rpc=stream         delta_client                 1011 [1011, 1011] ms
+2026/12/16 09:56:47 strategy=V3 t_batch=1s rtt=10ms                              applied                      1006 [1006, 1006] ms
+2026/12/16 09:56:47 strategy=V3 t_batch=1s rtt=10ms                              applied_over_bound           0.9582 [0.8263, 1.231] ms
+2026/12/16 09:56:47 control plane on 127.0.0.1:37099, admin on 127.0.0.1:38983, next epoch 1
+2026/12/16 09:58:27 strategy=V4 cache=0 rtt=10ms cred=token rpc=unary            delta_server                 5.642 [5.322, 6.282] ms
+2026/12/16 09:58:27 strategy=V4 cache=0 rtt=10ms cred=token rpc=unary            delta_client                 10.74 [10.39, 11.35] ms
+2026/12/16 09:58:27 strategy=V4 cache=0 rtt=10ms cred=token rpc=stream           delta_server                 +Inf [+Inf, +Inf] ms
+2026/12/16 09:58:27 strategy=V4 cache=0 rtt=10ms cred=token rpc=stream           delta_client                 +Inf [+Inf, +Inf] ms
+2026/12/16 09:58:27 strategy=V4 cache=0 rtt=10ms cred=qsam rpc=unary             delta_server                 5.935 [5.213, 6.236] ms
+2026/12/16 09:58:27 strategy=V4 cache=0 rtt=10ms cred=qsam rpc=unary             delta_client                 11.03 [10.27, 11.3] ms
+2026/12/16 09:58:27 strategy=V4 cache=0 rtt=10ms cred=qsam rpc=stream            delta_server                 +Inf [+Inf, +Inf] ms
+2026/12/16 09:58:27 strategy=V4 cache=0 rtt=10ms cred=qsam rpc=stream            delta_client                 +Inf [+Inf, +Inf] ms
+2026/12/16 09:58:27 control plane on 127.0.0.1:38377, admin on 127.0.0.1:45921, next epoch 1
+2026/12/16 10:00:15 strategy=V4 cache=1s rtt=10ms cred=token rpc=unary           delta_server                 528.9 [407.8, 708] ms
+2026/12/16 10:00:15 strategy=V4 cache=1s rtt=10ms cred=token rpc=unary           delta_client                 534 [412.9, 713.1] ms
+2026/12/16 10:00:15 strategy=V4 cache=1s rtt=10ms cred=token rpc=stream          delta_server                 +Inf [+Inf, +Inf] ms
+2026/12/16 10:00:15 strategy=V4 cache=1s rtt=10ms cred=token rpc=stream          delta_client                 +Inf [+Inf, +Inf] ms
+2026/12/16 10:00:15 strategy=V4 cache=1s rtt=10ms cred=qsam rpc=unary            delta_server                 544.8 [424.8, 667.4] ms
+2026/12/16 10:00:15 strategy=V4 cache=1s rtt=10ms cred=qsam rpc=unary            delta_client                 549.9 [429.9, 672.5] ms
+2026/12/16 10:00:15 strategy=V4 cache=1s rtt=10ms cred=qsam rpc=stream           delta_server                 +Inf [+Inf, +Inf] ms
+2026/12/16 10:00:15 strategy=V4 cache=1s rtt=10ms cred=qsam rpc=stream           delta_client                 +Inf [+Inf, +Inf] ms
+2026/12/16 10:00:15 control plane on 127.0.0.1:36021, admin on 127.0.0.1:42559, next epoch 1
+2026/12/16 10:00:27 strategy=V5 t_batch=100ms rtt=10ms cred=token rpc=unary      delta_server                 106.8 [106.5, 107.2] ms
+2026/12/16 10:00:27 strategy=V5 t_batch=100ms rtt=10ms cred=token rpc=unary      delta_client                 111.9 [111.6, 112.2] ms
+2026/12/16 10:00:27 strategy=V5 t_batch=100ms rtt=10ms cred=token rpc=stream     delta_server                 106.1 [105.8, 106.2] ms
+2026/12/16 10:00:27 strategy=V5 t_batch=100ms rtt=10ms cred=token rpc=stream     delta_client                 111.2 [110.9, 111.3] ms
+2026/12/16 10:00:27 strategy=V5 t_batch=100ms rtt=10ms cred=qsam rpc=unary       delta_server                 107.1 [106.7, 107.4] ms
+2026/12/16 10:00:27 strategy=V5 t_batch=100ms rtt=10ms cred=qsam rpc=unary       delta_client                 112.1 [111.8, 112.5] ms
+2026/12/16 10:00:27 strategy=V5 t_batch=100ms rtt=10ms cred=qsam rpc=stream      delta_server                 106.1 [105.8, 106.2] ms
+2026/12/16 10:00:27 strategy=V5 t_batch=100ms rtt=10ms cred=qsam rpc=stream      delta_client                 111.2 [110.9, 111.3] ms
+2026/12/16 10:00:27 strategy=V5 t_batch=100ms rtt=10ms                           applied                      106.1 [105.8, 106.2] ms
+2026/12/16 10:00:27 strategy=V5 t_batch=100ms rtt=10ms                           applied_over_bound           1.112 [0.8335, 1.223] ms
+2026/12/16 10:00:27 control plane on 127.0.0.1:44193, admin on 127.0.0.1:35271, next epoch 1
+2026/12/16 10:01:16 strategy=V2 p=1s rtt=50ms cred=token rpc=unary               delta_server                 696.7 [413.3, 907.3] ms
+2026/12/16 10:01:16 strategy=V2 p=1s rtt=50ms cred=token rpc=unary               delta_client                 721.7 [438.4, 932.3] ms
+2026/12/16 10:01:16 strategy=V2 p=1s rtt=50ms cred=token rpc=stream              delta_server                 695.2 [411.2, 904.6] ms
+2026/12/16 10:01:16 strategy=V2 p=1s rtt=50ms cred=token rpc=stream              delta_client                 720.3 [436.3, 929.6] ms
+2026/12/16 10:01:16 strategy=V2 p=1s rtt=50ms cred=qsam rpc=unary                delta_server                 697.1 [413.5, 908] ms
+2026/12/16 10:01:16 strategy=V2 p=1s rtt=50ms cred=qsam rpc=unary                delta_client                 722.2 [438.5, 933.1] ms
+2026/12/16 10:01:16 strategy=V2 p=1s rtt=50ms cred=qsam rpc=stream               delta_server                 695.2 [411.2, 904.5] ms
+2026/12/16 10:01:16 strategy=V2 p=1s rtt=50ms cred=qsam rpc=stream               delta_client                 720.3 [436.3, 929.6] ms
+2026/12/16 10:01:16 strategy=V2 p=1s rtt=50ms                                    applied                      695.2 [411.2, 904.5] ms
+2026/12/16 10:01:16 strategy=V2 p=1s rtt=50ms                                    applied_over_bound           -454.8 [-738.8, -245.5] ms
+2026/12/16 10:01:16 control plane on 127.0.0.1:36127, admin on 127.0.0.1:38617, next epoch 1
+2026/12/16 10:02:22 strategy=V2 p=5s rtt=50ms cred=token rpc=unary               delta_server                 2630 [1536, 3608] ms
+2026/12/16 10:02:22 strategy=V2 p=5s rtt=50ms cred=token rpc=unary               delta_client                 2655 [1561, 3633] ms
+2026/12/16 10:02:22 strategy=V2 p=5s rtt=50ms cred=token rpc=stream              delta_server                 2624 [1531, 3607] ms
+2026/12/16 10:02:22 strategy=V2 p=5s rtt=50ms cred=token rpc=stream              delta_client                 2649 [1556, 3632] ms
+2026/12/16 10:02:22 strategy=V2 p=5s rtt=50ms cred=qsam rpc=unary                delta_server                 2630 [1532, 3614] ms
+2026/12/16 10:02:22 strategy=V2 p=5s rtt=50ms cred=qsam rpc=unary                delta_client                 2655 [1557, 3639] ms
+2026/12/16 10:02:22 strategy=V2 p=5s rtt=50ms cred=qsam rpc=stream               delta_server                 2624 [1531, 3607] ms
+2026/12/16 10:02:22 strategy=V2 p=5s rtt=50ms cred=qsam rpc=stream               delta_client                 2649 [1556, 3632] ms
+2026/12/16 10:02:22 strategy=V2 p=5s rtt=50ms                                    applied                      2624 [1531, 3607] ms
+2026/12/16 10:02:22 strategy=V2 p=5s rtt=50ms                                    applied_over_bound           -2526 [-3619, -1543] ms
+2026/12/16 10:02:22 control plane on 127.0.0.1:36787, admin on 127.0.0.1:44743, next epoch 1
+2026/12/16 10:04:52 strategy=V2 p=30s rtt=50ms cred=token rpc=unary              delta_server                 1.528e+04 [1.233e+04, 1.808e+04] ms
+2026/12/16 10:04:52 strategy=V2 p=30s rtt=50ms cred=token rpc=unary              delta_client                 1.531e+04 [1.235e+04, 1.81e+04] ms
+2026/12/16 10:04:52 strategy=V2 p=30s rtt=50ms cred=token rpc=stream             delta_server                 1.526e+04 [1.23e+04, 1.806e+04] ms
+2026/12/16 10:04:52 strategy=V2 p=30s rtt=50ms cred=token rpc=stream             delta_client                 1.529e+04 [1.233e+04, 1.808e+04] ms
+2026/12/16 10:04:52 strategy=V2 p=30s rtt=50ms cred=qsam rpc=unary               delta_server                 1.529e+04 [1.233e+04, 1.808e+04] ms
+2026/12/16 10:04:52 strategy=V2 p=30s rtt=50ms cred=qsam rpc=unary               delta_client                 1.532e+04 [1.236e+04, 1.811e+04] ms
+2026/12/16 10:04:52 strategy=V2 p=30s rtt=50ms cred=qsam rpc=stream              delta_server                 1.526e+04 [1.23e+04, 1.806e+04] ms
+2026/12/16 10:04:52 strategy=V2 p=30s rtt=50ms cred=qsam rpc=stream              delta_client                 1.529e+04 [1.233e+04, 1.808e+04] ms
+2026/12/16 10:04:52 strategy=V2 p=30s rtt=50ms                                   applied                      1.526e+04 [1.23e+04, 1.806e+04] ms
+2026/12/16 10:04:52 strategy=V2 p=30s rtt=50ms                                   applied_over_bound           -1.489e+04 [-1.785e+04, -1.209e+04] ms
+2026/12/16 10:04:52 control plane on 127.0.0.1:34759, admin on 127.0.0.1:43759, next epoch 1
+2026/12/16 10:05:15 strategy=V3 t_batch=10ms rtt=50ms cred=token rpc=unary       delta_server                 36.8 [36.52, 37.28] ms
+2026/12/16 10:05:15 strategy=V3 t_batch=10ms rtt=50ms cred=token rpc=unary       delta_client                 61.87 [61.58, 62.32] ms
+2026/12/16 10:05:15 strategy=V3 t_batch=10ms rtt=50ms cred=token rpc=stream      delta_server                 36 [35.88, 36.17] ms
+2026/12/16 10:05:15 strategy=V3 t_batch=10ms rtt=50ms cred=token rpc=stream      delta_client                 61.1 [60.96, 61.24] ms
+2026/12/16 10:05:15 strategy=V3 t_batch=10ms rtt=50ms cred=qsam rpc=unary        delta_server                 37.12 [36.58, 37.3] ms
+2026/12/16 10:05:15 strategy=V3 t_batch=10ms rtt=50ms cred=qsam rpc=unary        delta_client                 62.17 [61.64, 62.36] ms
+2026/12/16 10:05:15 strategy=V3 t_batch=10ms rtt=50ms cred=qsam rpc=stream       delta_server                 36 [35.87, 36.16] ms
+2026/12/16 10:05:15 strategy=V3 t_batch=10ms rtt=50ms cred=qsam rpc=stream       delta_client                 61.1 [60.97, 61.22] ms
+2026/12/16 10:05:15 strategy=V3 t_batch=10ms rtt=50ms                            applied                      35.99 [35.86, 36.15] ms
+2026/12/16 10:05:15 strategy=V3 t_batch=10ms rtt=50ms                            applied_over_bound           0.9876 [0.8623, 1.151] ms
+2026/12/16 10:05:15 control plane on 127.0.0.1:38423, admin on 127.0.0.1:34225, next epoch 1
+2026/12/16 10:05:39 strategy=V3 t_batch=100ms rtt=50ms cred=token rpc=unary      delta_server                 126.9 [126.6, 127.4] ms
+2026/12/16 10:05:39 strategy=V3 t_batch=100ms rtt=50ms cred=token rpc=unary      delta_client                 152 [151.7, 152.5] ms
+2026/12/16 10:05:39 strategy=V3 t_batch=100ms rtt=50ms cred=token rpc=stream     delta_server                 126.1 [125.8, 126.2] ms
+2026/12/16 10:05:39 strategy=V3 t_batch=100ms rtt=50ms cred=token rpc=stream     delta_client                 151.2 [150.9, 151.3] ms
+2026/12/16 10:05:39 strategy=V3 t_batch=100ms rtt=50ms cred=qsam rpc=unary       delta_server                 126.8 [126.5, 127.3] ms
+2026/12/16 10:05:39 strategy=V3 t_batch=100ms rtt=50ms cred=qsam rpc=unary       delta_client                 151.8 [151.6, 152.4] ms
+2026/12/16 10:05:39 strategy=V3 t_batch=100ms rtt=50ms cred=qsam rpc=stream      delta_server                 126.1 [125.8, 126.2] ms
+2026/12/16 10:05:39 strategy=V3 t_batch=100ms rtt=50ms cred=qsam rpc=stream      delta_client                 151.1 [150.9, 151.3] ms
+2026/12/16 10:05:39 strategy=V3 t_batch=100ms rtt=50ms                           applied                      126.1 [125.8, 126.2] ms
+2026/12/16 10:05:39 strategy=V3 t_batch=100ms rtt=50ms                           applied_over_bound           1.057 [0.8242, 1.228] ms
+2026/12/16 10:05:39 control plane on 127.0.0.1:33971, admin on 127.0.0.1:44459, next epoch 1
+2026/12/16 10:06:32 strategy=V3 t_batch=1s rtt=50ms cred=token rpc=unary         delta_server                 1029 [1028, 1030] ms
+2026/12/16 10:06:32 strategy=V3 t_batch=1s rtt=50ms cred=token rpc=unary         delta_client                 1054 [1053, 1055] ms
+2026/12/16 10:06:32 strategy=V3 t_batch=1s rtt=50ms cred=token rpc=stream        delta_server                 1026 [1026, 1026] ms
+2026/12/16 10:06:32 strategy=V3 t_batch=1s rtt=50ms cred=token rpc=stream        delta_client                 1051 [1051, 1052] ms
+2026/12/16 10:06:32 strategy=V3 t_batch=1s rtt=50ms cred=qsam rpc=unary          delta_server                 1029 [1029, 1030] ms
+2026/12/16 10:06:32 strategy=V3 t_batch=1s rtt=50ms cred=qsam rpc=unary          delta_client                 1054 [1054, 1055] ms
+2026/12/16 10:06:32 strategy=V3 t_batch=1s rtt=50ms cred=qsam rpc=stream         delta_server                 1026 [1026, 1026] ms
+2026/12/16 10:06:32 strategy=V3 t_batch=1s rtt=50ms cred=qsam rpc=stream         delta_client                 1051 [1051, 1052] ms
+2026/12/16 10:06:32 strategy=V3 t_batch=1s rtt=50ms                              applied                      1026 [1026, 1026] ms
+2026/12/16 10:06:32 strategy=V3 t_batch=1s rtt=50ms                              applied_over_bound           1.17 [0.8686, 1.447] ms
+2026/12/16 10:06:32 control plane on 127.0.0.1:38673, admin on 127.0.0.1:42145, next epoch 1
+2026/12/16 10:08:29 strategy=V4 cache=0 rtt=50ms cred=token rpc=unary            delta_server                 25.65 [25.37, 26.23] ms
+2026/12/16 10:08:29 strategy=V4 cache=0 rtt=50ms cred=token rpc=unary            delta_client                 50.72 [50.43, 51.28] ms
+2026/12/16 10:08:29 strategy=V4 cache=0 rtt=50ms cred=token rpc=stream           delta_server                 +Inf [+Inf, +Inf] ms
+2026/12/16 10:08:29 strategy=V4 cache=0 rtt=50ms cred=token rpc=stream           delta_client                 +Inf [+Inf, +Inf] ms
+2026/12/16 10:08:29 strategy=V4 cache=0 rtt=50ms cred=qsam rpc=unary             delta_server                 26.19 [25.97, 26.37] ms
+2026/12/16 10:08:29 strategy=V4 cache=0 rtt=50ms cred=qsam rpc=unary             delta_client                 51.29 [51.05, 51.46] ms
+2026/12/16 10:08:29 strategy=V4 cache=0 rtt=50ms cred=qsam rpc=stream            delta_server                 +Inf [+Inf, +Inf] ms
+2026/12/16 10:08:29 strategy=V4 cache=0 rtt=50ms cred=qsam rpc=stream            delta_client                 +Inf [+Inf, +Inf] ms
+2026/12/16 10:08:29 control plane on 127.0.0.1:46113, admin on 127.0.0.1:42249, next epoch 1
+2026/12/16 10:10:31 strategy=V4 cache=1s rtt=50ms cred=token rpc=unary           delta_server                 453.3 [330.1, 739.8] ms
+2026/12/16 10:10:31 strategy=V4 cache=1s rtt=50ms cred=token rpc=unary           delta_client                 478.3 [355.2, 764.9] ms
+2026/12/16 10:10:31 strategy=V4 cache=1s rtt=50ms cred=token rpc=stream          delta_server                 +Inf [+Inf, +Inf] ms
+2026/12/16 10:10:31 strategy=V4 cache=1s rtt=50ms cred=token rpc=stream          delta_client                 +Inf [+Inf, +Inf] ms
+2026/12/16 10:10:31 strategy=V4 cache=1s rtt=50ms cred=qsam rpc=unary            delta_server                 517.8 [295.8, 668.9] ms
+2026/12/16 10:10:31 strategy=V4 cache=1s rtt=50ms cred=qsam rpc=unary            delta_client                 542.8 [320.9, 694] ms
+2026/12/16 10:10:31 strategy=V4 cache=1s rtt=50ms cred=qsam rpc=stream           delta_server                 +Inf [+Inf, +Inf] ms
+2026/12/16 10:10:31 strategy=V4 cache=1s rtt=50ms cred=qsam rpc=stream           delta_client                 +Inf [+Inf, +Inf] ms
+2026/12/16 10:10:31 control plane on 127.0.0.1:35665, admin on 127.0.0.1:41597, next epoch 1
+2026/12/16 10:10:57 strategy=V5 t_batch=100ms rtt=50ms cred=token rpc=unary      delta_server                 126.7 [126.6, 127.3] ms
+2026/12/16 10:10:57 strategy=V5 t_batch=100ms rtt=50ms cred=token rpc=unary      delta_client                 151.8 [151.7, 152.4] ms
+2026/12/16 10:10:57 strategy=V5 t_batch=100ms rtt=50ms cred=token rpc=stream     delta_server                 125.9 [125.8, 126] ms
+2026/12/16 10:10:57 strategy=V5 t_batch=100ms rtt=50ms cred=token rpc=stream     delta_client                 151 [150.9, 151.1] ms
+2026/12/16 10:10:57 strategy=V5 t_batch=100ms rtt=50ms cred=qsam rpc=unary       delta_server                 126.7 [126.5, 127.3] ms
+2026/12/16 10:10:57 strategy=V5 t_batch=100ms rtt=50ms cred=qsam rpc=unary       delta_client                 151.8 [151.5, 152.4] ms
+2026/12/16 10:10:57 strategy=V5 t_batch=100ms rtt=50ms cred=qsam rpc=stream      delta_server                 125.9 [125.9, 126.1] ms
+2026/12/16 10:10:57 strategy=V5 t_batch=100ms rtt=50ms cred=qsam rpc=stream      delta_client                 151 [150.9, 151.1] ms
+2026/12/16 10:10:57 strategy=V5 t_batch=100ms rtt=50ms                           applied                      125.9 [125.8, 126] ms
+2026/12/16 10:10:57 strategy=V5 t_batch=100ms rtt=50ms                           applied_over_bound           0.9068 [0.8474, 1.043] ms
+2026/12/16 10:16:03 strategy=V1 ttl=30s cred=token rpc=unary                     delta_server                 1.655e+04 [1.047e+04, 2.537e+04] ms
+2026/12/16 10:16:03 strategy=V1 ttl=30s cred=token rpc=stream                    delta_server                 +Inf [+Inf, +Inf] ms
+2026/12/16 10:16:03 strategy=V1 ttl=30s cred=qsam rpc=unary                      delta_server                 +Inf [+Inf, +Inf] ms
+2026/12/16 10:16:03 strategy=V1 ttl=30s cred=qsam rpc=stream                     delta_server                 +Inf [+Inf, +Inf] ms
+2026/12/16 10:16:03 strategy=V1 ttl=1m0s cred=token rpc=unary                    delta_server                 3.265e+04 [1.519e+04, 4.03e+04] ms
+2026/12/16 10:16:03 strategy=V1 ttl=1m0s cred=token rpc=stream                   delta_server                 +Inf [+Inf, +Inf] ms
+2026/12/16 10:16:03 strategy=V1 ttl=1m0s cred=qsam rpc=unary                     delta_server                 +Inf [+Inf, +Inf] ms
+2026/12/16 10:16:03 strategy=V1 ttl=1m0s cred=qsam rpc=stream                    delta_server                 +Inf [+Inf, +Inf] ms
+2026/12/16 10:16:03 strategy=V1 ttl=5m0s cred=token rpc=unary                    delta_server                 1.647e+05 [1.194e+05, 2.11e+05] ms
+2026/12/16 10:16:03 strategy=V1 ttl=5m0s cred=token rpc=stream                   delta_server                 +Inf [+Inf, +Inf] ms
+2026/12/16 10:16:03 strategy=V1 ttl=5m0s cred=qsam rpc=unary                     delta_server                 +Inf [+Inf, +Inf] ms
+2026/12/16 10:16:03 strategy=V1 ttl=5m0s cred=qsam rpc=stream                    delta_server                 +Inf [+Inf, +Inf] ms
+2026/12/16 10:16:03 done
