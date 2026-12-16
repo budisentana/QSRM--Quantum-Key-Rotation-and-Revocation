@@ -1,0 +1,137 @@
+cell,metric,unit,n,median,ci95_lo,ci95_hi,p99,min,max
+alg=ML-DSA-44 mode=push m=5 rate=0,bytes_per_service_hour,MB,30,9.387548,9.386082,9.388896,9.416286,9.383498,9.418217
+alg=ML-DSA-44 mode=push m=5 rate=0,cp_cpu,% of a core,30,0.1444399,0.1391554,0.149883,0.1790694,0.1163803,0.1827533
+alg=ML-DSA-44 mode=push m=5 rate=10,bytes_per_service_hour,MB,30,43.59874,43.14652,48.18012,58.17737,28.68368,58.27536
+alg=ML-DSA-44 mode=push m=5 rate=10,cp_cpu,% of a core,30,1.103343,0.9751508,1.186237,1.401139,0.5844929,1.430912
+alg=ML-DSA-44 mode=push m=5 rate=10,revocation_held_by_all,ms,612,98.32886,91.49033,100.9021,102.5781,1.583114,103.9664
+alg=ML-DSA-44 mode=pull m=5 rate=0,bytes_per_service_hour,MB,30,9.910644,9.888211,9.929263,10.81252,9.001643,10.82393
+alg=ML-DSA-44 mode=pull m=5 rate=0,cp_cpu,% of a core,30,0.2228739,0.2099137,0.238385,0.3783275,0.1867759,0.4049203
+alg=ML-DSA-44 mode=pull m=5 rate=10,bytes_per_service_hour,MB,30,46.95893,46.25267,51.27568,59.47295,37.6467,60.7945
+alg=ML-DSA-44 mode=pull m=5 rate=10,cp_cpu,% of a core,30,0.9270957,0.903632,0.9519584,1.204199,0.6953018,1.232312
+alg=ML-DSA-44 mode=pull m=5 rate=10,revocation_held_by_all,ms,605,554.7817,517.1142,607.0708,1095.092,59.05027,1101.506
+alg=ML-DSA-65 mode=push m=5 rate=0,bytes_per_service_hour,MB,30,12.58557,12.5835,12.60526,12.61447,12.58142,12.61586
+alg=ML-DSA-65 mode=push m=5 rate=0,cp_cpu,% of a core,30,0.1574253,0.146384,0.1690507,0.2244423,0.1253025,0.2305356
+alg=ML-DSA-65 mode=push m=5 rate=10,bytes_per_service_hour,MB,30,57.82765,54.63463,64.26561,70.8173,44.7496,70.825
+alg=ML-DSA-65 mode=push m=5 rate=10,cp_cpu,% of a core,30,1.149298,1.007684,1.239841,1.451256,0.7983084,1.457925
+alg=ML-DSA-65 mode=push m=5 rate=10,revocation_held_by_all,ms,584,100.6852,92.69499,100.9463,102.7028,0.799047,103.5164
+alg=ML-DSA-65 mode=pull m=5 rate=0,bytes_per_service_hour,MB,30,13.13055,13.10878,13.14162,13.18787,11.88804,13.19024
+alg=ML-DSA-65 mode=pull m=5 rate=0,cp_cpu,% of a core,30,0.2272384,0.2138851,0.2377999,0.4018681,0.2032118,0.4485066
+alg=ML-DSA-65 mode=pull m=5 rate=10,bytes_per_service_hour,MB,30,66.84468,62.96259,69.2825,75.82078,50.43959,75.85148
+alg=ML-DSA-65 mode=pull m=5 rate=10,cp_cpu,% of a core,30,1.035013,0.9768559,1.082001,1.348674,0.7708741,1.390179
+alg=ML-DSA-65 mode=pull m=5 rate=10,revocation_held_by_all,ms,657,591.7211,567.4115,626.8681,1099.338,75.67325,1102.062
+alg=Ed25519 mode=push m=5 rate=0,bytes_per_service_hour,MB,30,0.8994118,0.8992811,0.899467,0.8996358,0.8990172,0.8996423
+alg=Ed25519 mode=push m=5 rate=0,cp_cpu,% of a core,30,0.1082347,0.1034411,0.1116349,0.2568447,0.08766947,0.3050112
+alg=Ed25519 mode=push m=5 rate=10,bytes_per_service_hour,MB,30,5.891745,5.677011,6.128977,7.151876,4.454561,7.169409
+alg=Ed25519 mode=push m=5 rate=10,cp_cpu,% of a core,30,0.9857406,0.9350914,1.025354,1.249491,0.754982,1.264759
+alg=Ed25519 mode=push m=5 rate=10,revocation_held_by_all,ms,648,100.4412,91.77515,100.6087,101.6154,0.60696,104.3015
+alg=Ed25519 mode=pull m=5 rate=0,bytes_per_service_hour,MB,30,1.391732,1.381306,1.413298,1.523155,1.339049,1.547637
+alg=Ed25519 mode=pull m=5 rate=0,cp_cpu,% of a core,30,0.20228,0.1934725,0.2098019,0.3178794,0.1703452,0.3515623
+alg=Ed25519 mode=pull m=5 rate=10,bytes_per_service_hour,MB,30,4.318262,4.062872,4.574707,5.490945,3.482465,5.500616
+alg=Ed25519 mode=pull m=5 rate=10,cp_cpu,% of a core,30,0.7684549,0.738681,0.8576622,0.9896618,0.5567019,0.9955899
+alg=Ed25519 mode=pull m=5 rate=10,revocation_held_by_all,ms,616,591.3973,552.536,628.7302,1088.229,33.9787,1101.57
+mode=push m=5,keyset_held_by_all,ms,30,1.403145,1.338777,1.581688,2.227542,1.120758,2.252981
+mode=push m=5,keyset_idle_bytes_per_service_hour,MB,1,0,0,0,0,0,0
+mode=pull m=5,keyset_held_by_all,ms,30,854.8614,836.6849,870.3377,973.2655,805.3389,1002.641
+mode=pull m=5,keyset_idle_bytes_per_service_hour,MB,1,20.29304,20.29304,20.29304,20.29304,20.29304,20.29304
+alg=ML-DSA-44 mode=push m=10 rate=0,bytes_per_service_hour,MB,30,9.387219,9.385859,9.388607,9.416615,9.383458,9.418516
+alg=ML-DSA-44 mode=push m=10 rate=0,cp_cpu,% of a core,30,0.1854537,0.1827711,0.1942806,0.325976,0.1613689,0.3616543
+alg=ML-DSA-44 mode=push m=10 rate=10,bytes_per_service_hour,MB,30,50.59209,48.00446,55.45058,62.85409,29.08052,62.89137
+alg=ML-DSA-44 mode=push m=10 rate=10,cp_cpu,% of a core,30,1.473665,1.304733,1.605332,1.886816,0.9041038,1.891106
+alg=ML-DSA-44 mode=push m=10 rate=10,revocation_held_by_all,ms,664,100.6841,94.66136,101.2034,102.8317,0.738162,103.5124
+alg=ML-DSA-44 mode=pull m=10 rate=0,bytes_per_service_hour,MB,30,9.9123,9.897081,9.925222,10.22938,9.452393,10.32913
+alg=ML-DSA-44 mode=pull m=10 rate=0,cp_cpu,% of a core,30,0.3703664,0.3579144,0.3955382,0.5179641,0.3138976,0.5307075
+alg=ML-DSA-44 mode=pull m=10 rate=10,bytes_per_service_hour,MB,30,46.77642,42.72828,48.76245,56.36549,32.89634,56.36758
+alg=ML-DSA-44 mode=pull m=10 rate=10,cp_cpu,% of a core,30,1.088105,1.027286,1.188789,1.478183,0.8750421,1.496962
+alg=ML-DSA-44 mode=pull m=10 rate=10,revocation_held_by_all,ms,608,624.3314,591.3689,676.6176,1099.616,94.47089,1102.806
+alg=ML-DSA-65 mode=push m=10 rate=0,bytes_per_service_hour,MB,30,12.58648,12.58471,12.60505,12.61363,12.57868,12.61461
+alg=ML-DSA-65 mode=push m=10 rate=0,cp_cpu,% of a core,30,0.1940581,0.1834506,0.2060415,0.3174127,0.1647817,0.3467724
+alg=ML-DSA-65 mode=push m=10 rate=10,bytes_per_service_hour,MB,30,64.00979,57.76973,64.19729,77.14032,51.12355,77.1582
+alg=ML-DSA-65 mode=push m=10 rate=10,cp_cpu,% of a core,30,1.422569,1.345033,1.510923,1.847083,1.152289,1.884928
+alg=ML-DSA-65 mode=push m=10 rate=10,revocation_held_by_all,ms,600,101.191,97.62866,101.3286,103.0567,0.753814,105.1159
+alg=ML-DSA-65 mode=pull m=10 rate=0,bytes_per_service_hour,MB,30,13.1102,13.08774,13.1152,13.72616,12.47058,13.727
+alg=ML-DSA-65 mode=pull m=10 rate=0,cp_cpu,% of a core,30,0.3898004,0.3607937,0.4044804,0.5594516,0.3014485,0.5762588
+alg=ML-DSA-65 mode=pull m=10 rate=10,bytes_per_service_hour,MB,30,63.26776,58.06662,66.90754,75.22137,37.97322,75.65855
+alg=ML-DSA-65 mode=pull m=10 rate=10,cp_cpu,% of a core,30,1.186566,1.146531,1.263628,1.531231,0.8048049,1.54759
+alg=ML-DSA-65 mode=pull m=10 rate=10,revocation_held_by_all,ms,605,636.5059,593.5981,665.8926,1098.631,70.35734,1102.391
+alg=Ed25519 mode=push m=10 rate=0,bytes_per_service_hour,MB,30,0.8992918,0.8992673,0.8993183,0.899535,0.8990601,0.8995409
+alg=Ed25519 mode=push m=10 rate=0,cp_cpu,% of a core,30,0.1566837,0.1507376,0.1613756,0.1722567,0.1411318,0.1738428
+alg=Ed25519 mode=push m=10 rate=10,bytes_per_service_hour,MB,30,5.648943,5.225441,6.43291,7.363733,3.771188,7.399691
+alg=Ed25519 mode=push m=10 rate=10,cp_cpu,% of a core,30,1.224583,1.109073,1.352418,1.563021,0.8086742,1.584513
+alg=Ed25519 mode=push m=10 rate=10,revocation_held_by_all,ms,635,99.2772,90.30134,100.896,101.8105,0.640252,102.4705
+alg=Ed25519 mode=pull m=10 rate=0,bytes_per_service_hour,MB,30,1.417372,1.395916,1.424053,1.503844,1.36601,1.51306
+alg=Ed25519 mode=pull m=10 rate=0,cp_cpu,% of a core,30,0.3325918,0.3182835,0.3506035,0.463941,0.2622841,0.489417
+alg=Ed25519 mode=pull m=10 rate=10,bytes_per_service_hour,MB,30,4.381448,4.244482,4.626049,5.707824,3.663182,5.841913
+alg=Ed25519 mode=pull m=10 rate=10,cp_cpu,% of a core,30,0.9336146,0.8910231,0.9917488,1.344394,0.7911974,1.371749
+alg=Ed25519 mode=pull m=10 rate=10,revocation_held_by_all,ms,624,628.944,586.4865,671.2469,1099.256,68.10521,1101.942
+mode=push m=10,keyset_held_by_all,ms,30,2.106136,1.963093,2.224681,3.048294,1.861269,3.051907
+mode=push m=10,keyset_idle_bytes_per_service_hour,MB,1,0,0,0,0,0,0
+mode=pull m=10,keyset_held_by_all,ms,30,957.2585,936.0236,971.6886,999.6002,901.4868,999.9941
+mode=pull m=10,keyset_idle_bytes_per_service_hour,MB,1,20.26199,20.26199,20.26199,20.26199,20.26199,20.26199
+alg=ML-DSA-44 mode=push m=20 rate=0,bytes_per_service_hour,MB,30,9.386936,9.385291,9.388362,9.411575,9.383244,9.411656
+alg=ML-DSA-44 mode=push m=20 rate=0,cp_cpu,% of a core,30,0.2528631,0.2443926,0.2617812,0.3127099,0.2252277,0.3177455
+alg=ML-DSA-44 mode=push m=20 rate=10,bytes_per_service_hour,MB,30,48.28966,43.69686,50.7154,66.2814,33.72945,67.52737
+alg=ML-DSA-44 mode=push m=20 rate=10,cp_cpu,% of a core,30,1.733587,1.589285,1.857435,2.369182,1.210136,2.404861
+alg=ML-DSA-44 mode=push m=20 rate=10,revocation_held_by_all,ms,685,95.43229,89.4251,100.7466,103.8482,1.485305,105.6242
+alg=ML-DSA-44 mode=pull m=20 rate=0,bytes_per_service_hour,MB,30,9.922887,9.90911,9.937905,9.978207,9.687116,9.981334
+alg=ML-DSA-44 mode=pull m=20 rate=0,cp_cpu,% of a core,30,0.6254698,0.6148103,0.651392,0.7907385,0.5570108,0.7909735
+alg=ML-DSA-44 mode=pull m=20 rate=10,bytes_per_service_hour,MB,30,45.04255,42.0629,47.79865,61.57004,31.2759,62.47431
+alg=ML-DSA-44 mode=pull m=20 rate=10,cp_cpu,% of a core,30,1.407214,1.327153,1.467847,1.777578,1.092234,1.782253
+alg=ML-DSA-44 mode=pull m=20 rate=10,revocation_held_by_all,ms,625,693.8619,653.5254,723.3468,1100.677,126.2729,1102.356
+alg=ML-DSA-65 mode=push m=20 rate=0,bytes_per_service_hour,MB,30,12.58685,12.5857,12.60644,12.61235,12.58058,12.61244
+alg=ML-DSA-65 mode=push m=20 rate=0,cp_cpu,% of a core,30,0.2602451,0.2551118,0.273126,0.3309092,0.2290611,0.3354968
+alg=ML-DSA-65 mode=push m=20 rate=10,bytes_per_service_hour,MB,30,64.0371,57.60325,64.27625,86.22089,45.2763,90.05498
+alg=ML-DSA-65 mode=push m=20 rate=10,cp_cpu,% of a core,30,1.723484,1.598709,1.811735,2.337292,1.288325,2.396884
+alg=ML-DSA-65 mode=push m=20 rate=10,revocation_held_by_all,ms,608,101.3819,94.41421,101.5935,103.164,2.684245,103.7645
+alg=ML-DSA-65 mode=pull m=20 rate=0,bytes_per_service_hour,MB,30,13.10175,13.0888,13.12258,13.15562,12.8135,13.15707
+alg=ML-DSA-65 mode=pull m=20 rate=0,cp_cpu,% of a core,30,0.6426263,0.6116481,0.669292,0.7892548,0.499223,0.7944593
+alg=ML-DSA-65 mode=pull m=20 rate=10,bytes_per_service_hour,MB,30,64.01773,61.47117,68.23674,83.63326,41.57782,86.57991
+alg=ML-DSA-65 mode=pull m=20 rate=10,cp_cpu,% of a core,30,1.521233,1.499334,1.620426,1.845305,1.164542,1.85257
+alg=ML-DSA-65 mode=pull m=20 rate=10,revocation_held_by_all,ms,650,679.6325,638.021,714.3049,1100.747,135.596,1102.806
+alg=Ed25519 mode=push m=20 rate=0,bytes_per_service_hour,MB,30,0.899362,0.8993085,0.8993945,0.8996203,0.8991521,0.8996251
+alg=Ed25519 mode=push m=20 rate=0,cp_cpu,% of a core,30,0.2078516,0.2015391,0.2159259,0.228978,0.1828491,0.2302682
+alg=Ed25519 mode=push m=20 rate=10,bytes_per_service_hour,MB,30,5.859099,5.368604,6.2406,7.227276,3.616189,7.257388
+alg=Ed25519 mode=push m=20 rate=10,cp_cpu,% of a core,30,1.495801,1.449649,1.621322,1.9964,0.9717738,2.021734
+alg=Ed25519 mode=push m=20 rate=10,revocation_held_by_all,ms,661,97.38562,91.3418,101.1105,102.1659,0.886162,102.7267
+alg=Ed25519 mode=pull m=20 rate=0,bytes_per_service_hour,MB,30,1.427208,1.413179,1.434879,1.478426,1.350929,1.478774
+alg=Ed25519 mode=pull m=20 rate=0,cp_cpu,% of a core,30,0.6068773,0.5717042,0.6400182,0.7597837,0.4692441,0.7689341
+alg=Ed25519 mode=pull m=20 rate=10,bytes_per_service_hour,MB,30,4.479377,4.223992,4.864339,5.540429,3.50841,5.617178
+alg=Ed25519 mode=pull m=20 rate=10,cp_cpu,% of a core,30,1.225189,1.156789,1.270166,1.426778,1.068975,1.430685
+alg=Ed25519 mode=pull m=20 rate=10,revocation_held_by_all,ms,634,721.9446,682.0164,746.1281,1100.266,137.7326,1101.309
+mode=push m=20,keyset_held_by_all,ms,30,3.159247,3.03789,3.531273,4.776293,2.921428,4.8513
+mode=push m=20,keyset_idle_bytes_per_service_hour,MB,1,0,0,0,0,0,0
+mode=pull m=20,keyset_held_by_all,ms,30,977.5821,971.398,983.8889,1000.001,951.7378,1000.602
+mode=pull m=20,keyset_idle_bytes_per_service_hour,MB,1,20.25339,20.25339,20.25339,20.25339,20.25339,20.25339
+alg=ML-DSA-44 mode=push m=50 rate=0,bytes_per_service_hour,MB,30,9.387416,9.385909,9.388295,9.413649,9.383323,9.414367
+alg=ML-DSA-44 mode=push m=50 rate=0,cp_cpu,% of a core,30,0.4081064,0.40237,0.4167482,0.6135383,0.3706486,0.6754079
+alg=ML-DSA-44 mode=push m=50 rate=10,bytes_per_service_hour,MB,30,49.38441,45.72493,53.02101,66.02071,36.33117,67.25857
+alg=ML-DSA-44 mode=push m=50 rate=10,cp_cpu,% of a core,30,2.589889,2.394196,2.692339,3.333158,1.996152,3.356018
+alg=ML-DSA-44 mode=push m=50 rate=10,revocation_held_by_all,ms,657,101.401,94.17158,101.9804,106.084,1.612524,106.9397
+alg=ML-DSA-44 mode=pull m=50 rate=0,bytes_per_service_hour,MB,30,9.916865,9.905415,9.925741,9.989483,9.811173,10.00239
+alg=ML-DSA-44 mode=pull m=50 rate=0,cp_cpu,% of a core,30,1.375243,1.317458,1.448625,1.606256,1.149914,1.615746
+alg=ML-DSA-44 mode=pull m=50 rate=10,bytes_per_service_hour,MB,30,48.28317,45.78298,52.29443,68.89323,39.27386,70.98784
+alg=ML-DSA-44 mode=pull m=50 rate=10,cp_cpu,% of a core,30,2.208471,2.103155,2.281107,2.543109,1.855029,2.573897
+alg=ML-DSA-44 mode=pull m=50 rate=10,revocation_held_by_all,ms,641,866.3593,830.9264,908.2417,1101.085,320.7224,1102.637
+alg=ML-DSA-65 mode=push m=50 rate=0,bytes_per_service_hour,MB,30,12.58662,12.58474,12.60636,12.61152,12.57614,12.61208
+alg=ML-DSA-65 mode=push m=50 rate=0,cp_cpu,% of a core,30,0.4276744,0.4177569,0.4401876,0.5102986,0.3808748,0.5209794
+alg=ML-DSA-65 mode=push m=50 rate=10,bytes_per_service_hour,MB,30,64.0751,57.91057,70.67808,83.40463,44.74061,83.43944
+alg=ML-DSA-65 mode=push m=50 rate=10,cp_cpu,% of a core,30,2.511948,2.420212,2.821834,3.526989,1.878601,3.540945
+alg=ML-DSA-65 mode=push m=50 rate=10,revocation_held_by_all,ms,633,101.6547,92.34738,102.1615,104.6005,1.671851,105.668
+alg=ML-DSA-65 mode=pull m=50 rate=0,bytes_per_service_hour,MB,30,13.122,13.11057,13.12799,13.23229,12.88429,13.25346
+alg=ML-DSA-65 mode=pull m=50 rate=0,cp_cpu,% of a core,30,1.400001,1.342953,1.45552,1.633029,1.215047,1.636087
+alg=ML-DSA-65 mode=pull m=50 rate=10,bytes_per_service_hour,MB,30,63.83315,57.85405,67.39716,80.2966,43.81008,80.70425
+alg=ML-DSA-65 mode=pull m=50 rate=10,cp_cpu,% of a core,30,2.313041,2.257053,2.344052,2.632455,1.787006,2.660665
+alg=ML-DSA-65 mode=pull m=50 rate=10,revocation_held_by_all,ms,620,856.8123,816.4344,887.0842,1101.399,312.9097,1102.233
+alg=Ed25519 mode=push m=50 rate=0,bytes_per_service_hour,MB,30,0.8994995,0.8994434,0.8995196,0.8996225,0.899153,0.8996332
+alg=Ed25519 mode=push m=50 rate=0,cp_cpu,% of a core,30,0.3504007,0.3453636,0.3558751,0.3937214,0.3186122,0.3943477
+alg=Ed25519 mode=push m=50 rate=10,bytes_per_service_hour,MB,30,5.798427,5.505163,6.212001,7.736748,4.064665,7.825538
+alg=Ed25519 mode=push m=50 rate=10,cp_cpu,% of a core,30,2.244926,2.158119,2.437,3.074727,1.573381,3.18077
+alg=Ed25519 mode=push m=50 rate=10,revocation_held_by_all,ms,636,100.1434,91.52718,102.1186,103.6177,2.06844,104.3728
+alg=Ed25519 mode=pull m=50 rate=0,bytes_per_service_hour,MB,30,1.435688,1.429177,1.446011,1.481099,1.399179,1.481702
+alg=Ed25519 mode=pull m=50 rate=0,cp_cpu,% of a core,30,1.278216,1.260533,1.349755,1.569751,1.145518,1.582682
+alg=Ed25519 mode=pull m=50 rate=10,bytes_per_service_hour,MB,30,4.535232,4.214809,4.659031,5.77801,2.983626,5.911804
+alg=Ed25519 mode=pull m=50 rate=10,cp_cpu,% of a core,30,1.900018,1.846939,1.963428,2.178477,1.505288,2.190056
+alg=Ed25519 mode=pull m=50 rate=10,revocation_held_by_all,ms,626,825.1683,790.3515,850.983,1100.268,300.8888,1101.03
+mode=push m=50,keyset_held_by_all,ms,30,6.633388,6.325677,7.643306,9.118926,6.097242,9.18824
+mode=push m=50,keyset_idle_bytes_per_service_hour,MB,1,0,0,0,0,0,0
+mode=pull m=50,keyset_held_by_all,ms,30,990.1596,988.7427,994.5787,1001.694,980.512,1001.702
+mode=pull m=50,keyset_idle_bytes_per_service_hour,MB,1,20.2578,20.2578,20.2578,20.2578,20.2578,20.2578
