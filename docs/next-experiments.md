@@ -2,6 +2,7 @@
 
 Run these only after the QSAM experiments on this machine have finished.
 Do one task at a time, in the order given unless told otherwise.
+Only tasks 1 and 2 are planned; task 3 is skipped for now.
 
 Keep the usual rules: clean tree, CPU at
 2.0 GHz, 30 repetitions, no other containers, results under results/,
@@ -30,6 +31,7 @@ commit and push after each task.
    single-key. Expected: QTIM recovery close to the single-key ~0.1 s.
 
 3. QSRM8: control-plane fan-out at larger fleets.
+   SKIPPED for this submission; do not run. Kept here for a later revision.
    Push subscribers M = 50, 100, 200, 500 (lightweight subscribers that
    verify and apply epochs, not full services), idle and at 10 and 100
    revocations/s, ML-DSA-65. Measure: time until all M hold a revocation
