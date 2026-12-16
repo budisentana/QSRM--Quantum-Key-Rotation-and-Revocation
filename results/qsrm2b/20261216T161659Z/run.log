@@ -1,0 +1,70 @@
+2026/12/17 00:17:09   calibration: 21991 rps: p99 83.3 ms, no failures: true
+2026/12/17 00:17:12   calibration: 18692 rps: p99 13.9 ms, no failures: true
+2026/12/17 00:17:12 qtim-3of5: load 25% = 4673 rps
+2026/12/17 00:19:37 issuer=qtim-3of5 load=0.25                                   prepare                      9.279 [9.036, 9.542] ms
+2026/12/17 00:19:37 issuer=qtim-3of5 load=0.25                                   recover_all                  107.3 [107.2, 107.4] ms
+2026/12/17 00:19:37 issuer=qtim-3of5 load=0.25                                   recover_first                101.5 [101.5, 101.7] ms
+2026/12/17 00:19:37 issuer=qtim-3of5 load=0.25                                   rejected_revoked             30 [30, 30] rpc
+2026/12/17 00:19:37 issuer=qtim-3of5 load=0.25                                   rejected_stale               0 [0, 0] rpc
+2026/12/17 00:19:37 issuer=qtim-3of5 load=0.25                                   rejected_unknown_key         0 [0, 0] rpc
+2026/12/17 00:19:37 issuer=qtim-3of5 load=0.25                                   failed                       0 [0, 0] rpc
+2026/12/17 00:19:37 issuer=qtim-3of5 load=0.25                                   issued                       0 [0, 0] credentials
+2026/12/17 00:19:37 issuer=qtim-3of5 load=0.25                                   issue_window                 106.9 [106.9, 107.1] ms
+2026/12/17 00:19:37 issuer=qtim-3of5 load=0.25                                   p99_before                   1.087 [1.05, 1.144] ms
+2026/12/17 00:19:37 issuer=qtim-3of5 load=0.25                                   p99_after                    1.089 [1.037, 1.132] ms
+2026/12/17 00:19:37 issuer=qtim-3of5 load=0.25                                   max_after                    2.592 [2.472, 2.711] ms
+2026/12/17 00:19:37 issuer=qtim-3of5 load=0.25                                   preissue                     1466 [1400, 1563] ms
+2026/12/17 00:19:37 issuer=qtim-3of5 load=0.25                                   switched                     30 [30, 30] pairs
+2026/12/17 00:19:48   calibration: 22130 rps: p99 81.1 ms, no failures: true
+2026/12/17 00:19:51   calibration: 18810 rps: p99 36.1 ms, no failures: true
+2026/12/17 00:19:54   calibration: 15989 rps: p99 6.0 ms, no failures: true
+2026/12/17 00:19:54 qtim-3of5: load 75% = 11992 rps
+2026/12/17 00:22:17 issuer=qtim-3of5 load=0.75                                   prepare                      12.78 [11.64, 13.63] ms
+2026/12/17 00:22:17 issuer=qtim-3of5 load=0.75                                   recover_all                  106.8 [105.8, 110.3] ms
+2026/12/17 00:22:17 issuer=qtim-3of5 load=0.75                                   recover_first                102.2 [102.1, 102.9] ms
+2026/12/17 00:22:17 issuer=qtim-3of5 load=0.75                                   rejected_revoked             32 [30, 34] rpc
+2026/12/17 00:22:17 issuer=qtim-3of5 load=0.75                                   rejected_stale               0 [0, 0] rpc
+2026/12/17 00:22:17 issuer=qtim-3of5 load=0.75                                   rejected_unknown_key         0 [0, 0] rpc
+2026/12/17 00:22:17 issuer=qtim-3of5 load=0.75                                   failed                       0 [0, 0] rpc
+2026/12/17 00:22:17 issuer=qtim-3of5 load=0.75                                   issued                       0 [0, 0] credentials
+2026/12/17 00:22:17 issuer=qtim-3of5 load=0.75                                   issue_window                 105.7 [104.8, 107.2] ms
+2026/12/17 00:22:17 issuer=qtim-3of5 load=0.75                                   p99_before                   3.838 [3.799, 3.9] ms
+2026/12/17 00:22:17 issuer=qtim-3of5 load=0.75                                   p99_after                    3.957 [3.903, 4.048] ms
+2026/12/17 00:22:17 issuer=qtim-3of5 load=0.75                                   max_after                    9.214 [8.417, 10.25] ms
+2026/12/17 00:22:17 issuer=qtim-3of5 load=0.75                                   preissue                     1398 [1339, 1461] ms
+2026/12/17 00:22:17 issuer=qtim-3of5 load=0.75                                   switched                     30 [30, 30] pairs
+2026/12/17 00:22:24   calibration: 22108 rps: p99 90.5 ms, no failures: true
+2026/12/17 00:22:27   calibration: 18792 rps: p99 13.9 ms, no failures: true
+2026/12/17 00:22:27 single-key: load 25% = 4698 rps
+2026/12/17 00:24:05 issuer=single-key load=0.25                                  prepare                      9.388 [9.104, 9.516] ms
+2026/12/17 00:24:05 issuer=single-key load=0.25                                  recover_all                  107.4 [107.1, 107.7] ms
+2026/12/17 00:24:05 issuer=single-key load=0.25                                  recover_first                101.5 [101.4, 101.7] ms
+2026/12/17 00:24:05 issuer=single-key load=0.25                                  rejected_revoked             30 [30, 30] rpc
+2026/12/17 00:24:05 issuer=single-key load=0.25                                  rejected_stale               0 [0, 0] rpc
+2026/12/17 00:24:05 issuer=single-key load=0.25                                  rejected_unknown_key         0 [0, 0] rpc
+2026/12/17 00:24:05 issuer=single-key load=0.25                                  failed                       0 [0, 0] rpc
+2026/12/17 00:24:05 issuer=single-key load=0.25                                  issued                       0 [0, 0] credentials
+2026/12/17 00:24:05 issuer=single-key load=0.25                                  issue_window                 107 [106.8, 107.4] ms
+2026/12/17 00:24:05 issuer=single-key load=0.25                                  p99_before                   1.017 [0.9737, 1.115] ms
+2026/12/17 00:24:05 issuer=single-key load=0.25                                  p99_after                    1.103 [1.056, 1.164] ms
+2026/12/17 00:24:05 issuer=single-key load=0.25                                  max_after                    2.999 [2.888, 3.25] ms
+2026/12/17 00:24:05 issuer=single-key load=0.25                                  preissue                     5.149 [4.844, 5.511] ms
+2026/12/17 00:24:05 issuer=single-key load=0.25                                  switched                     30 [30, 30] pairs
+2026/12/17 00:24:12   calibration: 22235 rps: p99 98.0 ms, no failures: true
+2026/12/17 00:24:16   calibration: 18900 rps: p99 16.8 ms, no failures: true
+2026/12/17 00:24:16 single-key: load 75% = 14175 rps
+2026/12/17 00:25:54 issuer=single-key load=0.75                                  prepare                      14.26 [13.47, 15.56] ms
+2026/12/17 00:25:54 issuer=single-key load=0.75                                  recover_all                  109.7 [107.1, 110.6] ms
+2026/12/17 00:25:54 issuer=single-key load=0.75                                  recover_first                102.4 [102, 102.8] ms
+2026/12/17 00:25:54 issuer=single-key load=0.75                                  rejected_revoked             35 [33, 40] rpc
+2026/12/17 00:25:54 issuer=single-key load=0.75                                  rejected_stale               0 [0, 0] rpc
+2026/12/17 00:25:54 issuer=single-key load=0.75                                  rejected_unknown_key         0 [0, 0] rpc
+2026/12/17 00:25:54 issuer=single-key load=0.75                                  failed                       0 [0, 0] rpc
+2026/12/17 00:25:54 issuer=single-key load=0.75                                  issued                       0 [0, 0] credentials
+2026/12/17 00:25:54 issuer=single-key load=0.75                                  issue_window                 105.8 [105.3, 107.4] ms
+2026/12/17 00:25:54 issuer=single-key load=0.75                                  p99_before                   5.688 [5.554, 5.801] ms
+2026/12/17 00:25:54 issuer=single-key load=0.75                                  p99_after                    5.927 [5.792, 6.143] ms
+2026/12/17 00:25:54 issuer=single-key load=0.75                                  max_after                    13.62 [12.88, 14.8] ms
+2026/12/17 00:25:54 issuer=single-key load=0.75                                  preissue                     5.521 [5.347, 5.709] ms
+2026/12/17 00:25:54 issuer=single-key load=0.75                                  switched                     30 [30, 30] pairs
+2026/12/17 00:25:54 done
