@@ -69,7 +69,8 @@ func cell(o *lab.Out, raw, deltas *lab.Table, p *pki.PKI, m int, rate float64, b
 	wg.Wait()
 	time.Sleep(tb + 500*time.Millisecond)
 	at := map[string]uint64{}
-	_, counts := lab.EpochsOf(cp, 1, at)
+	last, counts := lab.EpochsOf(cp, 1, at)
+	f.CaughtUp(last)
 
 	var eps, cpu, bw []float64
 	for w := 1; w < len(marks); w++ {

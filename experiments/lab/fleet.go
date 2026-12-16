@@ -169,15 +169,36 @@ func EpochsOf(cp *CP, from uint64, into map[string]uint64) (last uint64, counts 
 	cc := Must1(cp.Dial(nil)(context.Background()))
 	defer cc.Close()
 	counts = map[uint64]int{}
-	l := Must1(qsrmpb.NewRevocationClient(cc).Range(context.Background(), &qsrmpb.RangeRequest{FromEpoch: from}, grpc.MaxCallRecvMsgSize(wire.MaxMsg)))
-	for _, e := range l.Epochs {
-		counts[e.Epoch] = len(e.Entries)
-		for _, en := range e.Entries {
-			into[string(en.Id)] = e.Epoch
+	// In pages: 30 s at 1,000 epochs per second exceed one message.
+	const page = 1000
+	cl := qsrmpb.NewRevocationClient(cc)
+	for {
+		l := Must1(cl.Range(context.Background(), &qsrmpb.RangeRequest{FromEpoch: from, ToEpoch: from + page - 1}, grpc.MaxCallRecvMsgSize(wire.MaxMsg)))
+		for _, e := range l.Epochs {
+			counts[e.Epoch] = len(e.Entries)
+			for _, en := range e.Entries {
+				into[string(en.Id)] = e.Epoch
+			}
+			last = e.Epoch
 		}
-		last = e.Epoch
+		if len(l.Epochs) < page {
+			break
+		}
+		from += page
 	}
 	return last, counts
+}
+
+// CaughtUp waits until every full service has applied epoch n.
+func (f *Fleet) CaughtUp(n uint64) {
+	for end := time.Now().Add(60 * time.Second); ; time.Sleep(10 * time.Millisecond) {
+		if _, ok := f.AllApplied(n); ok {
+			return
+		}
+		if time.Now().After(end) {
+			Must(fmt.Errorf("the services did not reach epoch %d", n))
+		}
+	}
 }
 
 // Latest is the newest epoch that any full service applied.
