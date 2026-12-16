@@ -9,6 +9,9 @@
 //
 // T is when the control plane accepted the KEY entry. Key generation and
 // activation happen before it and are reported separately.
+//
+// QSRM2b (RunPreissued) repeats this for the two token issuers with tokens
+// issued in advance; see preissue.go.
 package qsrm2
 
 import (
@@ -48,11 +51,15 @@ const (
 // counts from the scheduled time, so waiting here is not hidden.
 const inflight = 512
 
+const tokenTTL = 10 * time.Minute
+
 type edge struct {
 	cc        *grpc.ClientConn
 	slots     chan struct{}
-	renewed   atomic.Int64 // when it got its new credential (Unix ns)
-	recovered atomic.Int64 // when its first RPC with that succeeded
+	renewed   atomic.Int64           // when it got its new credential (Unix ns)
+	recovered atomic.Int64           // when its first RPC with that succeeded
+	from, to  string                 // token meshes: caller and callee
+	held      atomic.Pointer[string] // QSRM2b: token under the next key
 }
 
 func newEdge() *edge { return &edge{slots: make(chan struct{}, inflight)} }
@@ -60,10 +67,14 @@ func newEdge() *edge { return &edge{slots: make(chan struct{}, inflight)} }
 type mesh struct {
 	edges   []*edge
 	renewal atomic.Int64 // credentials issued
-	rejects [3]atomic.Int64
-	rotate  func() (T time.Time, prepare time.Duration)
-	cleanup func()
-	stop    func()
+	// QSRM2b: run before the load of every repetition, returns how long the
+	// issuer took for all tokens. nil otherwise.
+	preissue func() time.Duration
+	switched atomic.Int64 // pairs that took their held token
+	rejects  [3]atomic.Int64
+	rotate   func() (T time.Time, prepare time.Duration)
+	cleanup  func()
+	stop     func()
 }
 
 var reasons = []interceptor.Reason{interceptor.Revoked, interceptor.Stale, interceptor.UnknownKey}
@@ -77,18 +88,25 @@ func (m *mesh) decision(d interceptor.Decision) {
 	}
 }
 
-func tokenMesh(p *pki.PKI, single bool) *mesh {
+func tokenMesh(p *pki.PKI, single, pre bool) *mesh {
 	ctx, cancel := context.WithCancel(context.Background())
 	q := startQTIM(single)
-	cp, core, stopCP := lab.InProcess(p, controlplane.Config{Rotator: q})
+	sb := &standby{cluster: q}
+	cfg := controlplane.Config{Rotator: q}
+	if pre {
+		cfg.Rotator = sb
+	}
+	cp, core, stopCP := lab.InProcess(p, cfg)
 	first := q.keys()[0]
 	first.Status = controlplane.StatusActive
 	core.Keys().Put(first)
 	m := &mesh{}
 	var addrs []string
+	var keysets []*qtim.KeySet
 	for i := range services {
 		st := cp.Follow(ctx, interceptor.Config{}, 0)
 		ks := qtim.NewKeySet()
+		keysets = append(keysets, ks)
 		cc := lab.Must1(cp.Dial(nil)(ctx))
 		ks.OnUnknown = ks.Fetch(cc)
 		go ks.Follow(ctx, cc, 0, nil)
@@ -101,12 +119,18 @@ func tokenMesh(p *pki.PKI, single bool) *mesh {
 	for i := range services {
 		for f := range fanout {
 			j, e := (i+f+1)%services, newEdge()
+			e.from, e.to = fmt.Sprint("svc-", i), fmt.Sprint("svc-", j)
 			src := &qtim.TokenCache{Issue: func(ctx context.Context) (string, error) {
+				if t := e.held.Swap(nil); t != nil {
+					m.switched.Add(1)
+					e.renewed.Store(time.Now().UnixNano())
+					return *t, nil
+				}
 				// Other RPCs wait for this token, so it must not die with
 				// the RPC that happened to ask first.
 				ctx, cancel := context.WithTimeout(context.WithoutCancel(ctx), give)
 				defer cancel()
-				tok, err := q.issue(ctx, fmt.Sprint("svc-", i), fmt.Sprint("svc-", j), 10*time.Minute)
+				tok, err := q.issue(ctx, e.from, e.to, tokenTTL)
 				if err == nil {
 					m.renewal.Add(1)
 					e.renewed.Store(time.Now().UnixNano())
@@ -119,6 +143,9 @@ func tokenMesh(p *pki.PKI, single bool) *mesh {
 	}
 	kid := first.Kid
 	old := ""
+	if pre {
+		m.preissue = func() time.Duration { return sb.prepare(ctx, m, core.Keys(), keysets, kid) }
+	}
 	m.rotate = func() (time.Time, time.Duration) {
 		t0 := time.Now()
 		r := lab.Must1(cp.Admin.RotateEmergency(ctx, &qsrmpb.RotateRequest{OldKid: kid}))
@@ -250,7 +277,15 @@ func Run(o *lab.Out, reps int, quick bool) {
 	p := lab.Must1(pki.New(false))
 	raw := o.Table("rotations.csv", "issuer", "load", "rate_rps", "rep", "prepare_ms", "recover_all_ms", "recover_first_ms",
 		"rejected_revoked", "rejected_stale", "rejected_unknown_key", "failed_rpcs", "credentials_issued", "issue_window_ms", "p99_before_ms", "p99_after_ms", "max_after_ms")
+	measure(o, raw, p, reps, quick, false, cols)
+}
+
+// measure runs every issuer and load; cs are the metrics of raw's columns.
+func measure(o *lab.Out, raw *lab.Table, p *pki.PKI, reps int, quick, pre bool, cs []col) {
 	issuers := []string{"qtim-3of5", "single-key", "qsam"}
+	if pre {
+		issuers = issuers[:2]
+	}
 	if only := os.Getenv("QSRM2_ISSUER"); only != "" { // debugging
 		issuers = []string{only}
 	}
@@ -261,7 +296,7 @@ func Run(o *lab.Out, reps int, quick bool) {
 			case "qsam":
 				m = qsamMesh(p, reps)
 			default:
-				m = tokenMesh(p, is == "single-key")
+				m = tokenMesh(p, is == "single-key", pre)
 			}
 			d := 3 * time.Second
 			if quick {
@@ -276,13 +311,13 @@ func Run(o *lab.Out, reps int, quick bool) {
 					continue
 				}
 				row := []any{is, load, rate, rep}
-				for _, c := range cols {
+				for _, c := range cs {
 					v[c.name] = append(v[c.name], r[c.name])
 					row = append(row, r[c.name])
 				}
 				raw.Row(row...)
 			}
-			for _, c := range cols {
+			for _, c := range cs {
 				o.Sum(fmt.Sprintf("issuer=%s load=%g", is, load), c.name, c.unit, v[c.name])
 			}
 			m.stop()
@@ -290,7 +325,9 @@ func Run(o *lab.Out, reps int, quick bool) {
 	}
 }
 
-var cols = []struct{ name, unit string }{{"prepare", "ms"}, {"recover_all", "ms"}, {"recover_first", "ms"},
+type col struct{ name, unit string }
+
+var cols = []col{{"prepare", "ms"}, {"recover_all", "ms"}, {"recover_first", "ms"},
 	{"rejected_revoked", "rpc"}, {"rejected_stale", "rpc"}, {"rejected_unknown_key", "rpc"}, {"failed", "rpc"},
 	{"issued", "credentials"}, {"issue_window", "ms"}, {"p99_before", "ms"}, {"p99_after", "ms"}, {"max_after", "ms"}}
 
@@ -360,13 +397,17 @@ func (m *mesh) capacity(d time.Duration) float64 {
 }
 
 func (m *mesh) once(rate float64) map[string]float64 {
+	var preissue time.Duration
+	if m.preissue != nil {
+		preissue = m.preissue()
+	}
 	start, finish := m.load(rate)
 	time.Sleep(before)
 	for _, e := range m.edges {
 		e.renewed.Store(0)
 		e.recovered.Store(0)
 	}
-	issued0 := m.renewal.Load()
+	issued0, switched0 := m.renewal.Load(), m.switched.Load()
 	var rej0 [3]int64
 	for i := range rej0 {
 		rej0[i] = m.rejects[i].Load()
@@ -387,7 +428,8 @@ func (m *mesh) once(rate float64) map[string]float64 {
 	time.Sleep(after)
 	ss := finish()
 	r := map[string]float64{"prepare": lab.Ms(prep), "recover_all": lab.Ms(last), "recover_first": lab.Ms(first),
-		"issued": float64(m.renewal.Load() - issued0), "issue_window": lab.Ms(lastIssue)}
+		"issued": float64(m.renewal.Load() - issued0), "issue_window": lab.Ms(lastIssue),
+		"preissue": lab.Ms(preissue), "switched": float64(m.switched.Load() - switched0)}
 	for i, n := range []string{"rejected_revoked", "rejected_stale", "rejected_unknown_key"} {
 		r[n] = float64(m.rejects[i].Load() - rej0[i])
 	}

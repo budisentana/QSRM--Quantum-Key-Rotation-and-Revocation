@@ -36,7 +36,7 @@ BIN=$ROOT/bin; mkdir -p "$BIN"
   go build -o "$BIN/qsrmbench" . && go build -o "$BIN/qsrm-cp" github.com/budisentana/qsrm/cmd/qsrm-cp)
 CIRCL=$(cd "$ROOT/experiments" && GOTOOLCHAIN=go1.27.4 go list -m -f '{{.Version}}{{if .Replace}} REPLACED{{end}}' github.com/cloudflare/circl)
 [[ $CIRCL != *REPLACED* ]] || { echo "tokens must be verified with upstream CIRCL, found: $CIRCL" >&2; exit 1; }
-if [[ $EXP == qsrm2 ]]; then
+if [[ $EXP == qsrm2 || $EXP == qsrm2b ]]; then
   (cd "$QTIM" && GOTOOLCHAIN=local && for c in dealer signer issuer keyctl; do go build -o "$BIN/$c" "./cmd/$c"; done)
 fi
 

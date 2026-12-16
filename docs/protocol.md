@@ -507,6 +507,7 @@ containers (needs the user's sudo for Docker setup only).
 | --- | --- | --- | --- |
 | QSRM1 | What does the revocation check add per RPC? | One client, one server. Revocation set size 0, 1k, 10k, 100k; hash set vs Bloom + hash set; QTIM token vs QSAM tag | Check time (ns), p50/p99 RPC latency, memory of the sets |
 | QSRM2 | What does emergency rotation (R2) cost under load? | 10 services, 25% and 75% of max load, QTIM 3-of-5 and single-key ML-DSA issuers; R1 numbers from QTIM T5 as reference | Rejected RPCs, time until every service is back on valid credentials, token reissue burst at the issuer |
+| QSRM2b | How much of R2's recovery time is token issuance? | QSRM2's mesh, loads and token issuers. Before the rotation the next key is published and every client holds one token under it, which it takes when its token is rejected as revoked | As QSRM2, plus the time to pre-issue all tokens |
 | QSRM3 | What does distributing epochs and key sets cost? | M = 5, 10, 20, 50; push (Subscribe/Watch) vs pull; ML-DSA-44, ML-DSA-65, Ed25519 epoch signatures | Bytes per service per hour (idle and at 10 revocations/s), time until all M services hold an update, CPU on the control plane |
 | QSRM4 | How long until a revoked credential is rejected on an open channel? | V1–V5; QTIM token and QSAM session; unary and long-lived server stream; netem RTT 0, 10, 50 ms | Δ from `Admin.Revoke` to first rejected RPC or cancelled stream (median, p99, max), compared with the bounds in Section 6.5 |
 | QSRM5 | How does revocation scale? | Revocation rate 1 to 1,000 per s; `B_max` and `T_batch` swept; M = 10 and 50 | Epochs per s, signatures per s, control-plane CPU and bandwidth, added Δ from batching |
@@ -597,6 +598,7 @@ containers (needs the user's sudo for Docker setup only).
   entries pending is stamped with the acceptance time of the oldest of them,
   not with the time it was closed (4.1, 4.3, 6.5, 12). Before, a request of
   more than `B_max` entries broke this.
+- New experiment QSRM2b, emergency rotation with pre-issued tokens (11).
 
 **0.3**
 

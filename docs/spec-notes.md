@@ -85,6 +85,12 @@ to be accepted or rejected for a later version. Numbers do not change.
     The store keeps no acceptance times; after a restart the `issued_at` of
     the last epoch stored before the entry stands in, which is never later
     (`TestCompletenessAfterRestart`).
+18. **Pre-issued tokens (QSRM2b) need an issuer that signs with a published
+    key.** QTIM's issuer signs with the active key only. The experiment uses
+    it unmodified and activates the next key for the duration of the
+    pre-issuance, before any load. A deployment needs a way to request a
+    token under a given key. Held tokens help only if the compromise did not
+    reach the next key, and they must be renewed before they expire.
 
 ## Open questions (Section 14)
 

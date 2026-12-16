@@ -33,6 +33,7 @@ scripts/run.sh qsrm4                   # measurement run, 30 repetitions
 | --- | --- |
 | `qsrm1` | Cost of the revocation check per RPC |
 | `qsrm2` | Emergency issuer-key rotation under load (QTIM, single key, QSAM) |
+| `qsrm2b` | The same with tokens pre-issued under the next key (QTIM, single key) |
 | `qsrm3` | Cost of distributing epochs and key sets |
 | `qsrm4` | Time to rejection on open channels, strategies V1 to V5 |
 | `qsrm5` | Revocation rate, batching and fleet size |
