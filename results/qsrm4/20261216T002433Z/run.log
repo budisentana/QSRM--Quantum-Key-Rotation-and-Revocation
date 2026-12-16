@@ -1,0 +1,24 @@
+2026/12/16 00:24:34 control plane on 127.0.0.1:33611, admin on 127.0.0.1:34977, next epoch 1
+2026/12/16 00:25:13 strategy=V2 p=1s rtt=0s cred=token rpc=unary                 delta_server                 438.8 [341.5, 928.1] ms
+2026/12/16 00:25:13 strategy=V2 p=1s rtt=0s cred=token rpc=unary                 delta_client                 438.9 [341.5, 928.2] ms
+2026/12/16 00:25:13 strategy=V2 p=1s rtt=0s cred=token rpc=stream                delta_server                 436.3 [337.9, 924.5] ms
+2026/12/16 00:25:13 strategy=V2 p=1s rtt=0s cred=token rpc=stream                delta_client                 436.4 [338, 924.6] ms
+2026/12/16 00:25:13 strategy=V2 p=1s rtt=0s cred=qsam rpc=unary                  delta_server                 440.5 [341.3, 928.1] ms
+2026/12/16 00:25:13 strategy=V2 p=1s rtt=0s cred=qsam rpc=unary                  delta_client                 440.5 [341.4, 928.1] ms
+2026/12/16 00:25:13 strategy=V2 p=1s rtt=0s cred=qsam rpc=stream                 delta_server                 436.3 [337.9, 924.5] ms
+2026/12/16 00:25:13 strategy=V2 p=1s rtt=0s cred=qsam rpc=stream                 delta_client                 436.4 [338, 924.6] ms
+2026/12/16 00:25:13 strategy=V2 p=1s rtt=0s                                      applied                      436.3 [337.9, 924.5] ms
+2026/12/16 00:25:13 strategy=V2 p=1s rtt=0s                                      applied_over_bound           -663.7 [-762.1, -175.5] ms
+2026/12/16 00:25:13 control plane on 127.0.0.1:40157, admin on 127.0.0.1:32931, next epoch 1
+2026/12/16 00:26:13 strategy=V2 p=5s rtt=0s cred=token rpc=unary                 delta_server                 3181 [2050, 3681] ms
+2026/12/16 00:26:13 strategy=V2 p=5s rtt=0s cred=token rpc=unary                 delta_client                 3181 [2050, 3681] ms
+2026/12/16 00:26:13 strategy=V2 p=5s rtt=0s cred=token rpc=stream                delta_server                 3175 [2046, 3677] ms
+2026/12/16 00:26:13 strategy=V2 p=5s rtt=0s cred=token rpc=stream                delta_client                 3176 [2046, 3677] ms
+2026/12/16 00:26:13 strategy=V2 p=5s rtt=0s cred=qsam rpc=unary                  delta_server                 3183 [2051, 3682] ms
+2026/12/16 00:26:13 strategy=V2 p=5s rtt=0s cred=qsam rpc=unary                  delta_client                 3183 [2051, 3682] ms
+2026/12/16 00:26:13 strategy=V2 p=5s rtt=0s cred=qsam rpc=stream                 delta_server                 3175 [2046, 3677] ms
+2026/12/16 00:26:13 strategy=V2 p=5s rtt=0s cred=qsam rpc=stream                 delta_client                 3176 [2046, 3677] ms
+2026/12/16 00:26:13 strategy=V2 p=5s rtt=0s                                      applied                      3175 [2046, 3677] ms
+2026/12/16 00:26:13 strategy=V2 p=5s rtt=0s                                      applied_over_bound           -1925 [-3054, -1423] ms
+2026/12/16 00:26:13 control plane on 127.0.0.1:39895, admin on 127.0.0.1:38203, next epoch 1
+2026/12/16 00:26:33 FATAL: service never became fresh

@@ -1,0 +1,21 @@
+cell,metric,unit,n,median,ci95_lo,ci95_hi,p99,min,max
+strategy=V2 p=1s rtt=0s cred=token rpc=unary,delta_server,ms,30,438.8328,341.4607,928.1233,1083.292,106.8794,1086.276
+strategy=V2 p=1s rtt=0s cred=token rpc=unary,delta_client,ms,30,438.8872,341.5167,928.1975,1083.356,106.9474,1086.345
+strategy=V2 p=1s rtt=0s cred=token rpc=stream,delta_server,ms,30,436.2836,337.8957,924.4957,1083.28,105.2883,1086.287
+strategy=V2 p=1s rtt=0s cred=token rpc=stream,delta_client,ms,30,436.3646,337.9579,924.5502,1083.331,105.4409,1086.338
+strategy=V2 p=1s rtt=0s cred=qsam rpc=unary,delta_server,ms,30,440.4532,341.3036,928.0521,1086.811,106.8844,1090.735
+strategy=V2 p=1s rtt=0s cred=qsam rpc=unary,delta_client,ms,30,440.5069,341.3698,928.1128,1086.858,106.9493,1090.775
+strategy=V2 p=1s rtt=0s cred=qsam rpc=stream,delta_server,ms,30,436.2784,337.9007,924.4981,1083.272,105.2386,1086.284
+strategy=V2 p=1s rtt=0s cred=qsam rpc=stream,delta_client,ms,30,436.4209,337.9646,924.565,1083.341,105.4492,1086.343
+strategy=V2 p=1s rtt=0s,applied,ms,30,436.2686,337.8887,924.4882,1083.261,105.2061,1086.273
+strategy=V2 p=1s rtt=0s,applied_over_bound,ms,30,-663.7314,-762.1113,-175.5118,-16.73891,-994.7939,-13.72696
+strategy=V2 p=5s rtt=0s cred=token rpc=unary,delta_server,ms,30,3180.905,2049.841,3680.972,4938.616,110.833,5034.712
+strategy=V2 p=5s rtt=0s cred=token rpc=unary,delta_client,ms,30,3180.965,2049.931,3681.03,4938.67,110.8946,5034.767
+strategy=V2 p=5s rtt=0s cred=token rpc=stream,delta_server,ms,30,3175.269,2045.763,3676.86,4934.523,108.2351,5031.503
+strategy=V2 p=5s rtt=0s cred=token rpc=stream,delta_client,ms,30,3175.563,2046.089,3677.206,4935.039,108.284,5032.012
+strategy=V2 p=5s rtt=0s cred=qsam rpc=unary,delta_server,ms,30,3182.565,2051.42,3682.329,4937.366,115.2402,5034.377
+strategy=V2 p=5s rtt=0s cred=qsam rpc=unary,delta_client,ms,30,3182.607,2051.496,3682.381,4937.416,115.2765,5034.426
+strategy=V2 p=5s rtt=0s cred=qsam rpc=stream,delta_server,ms,30,3175.335,2045.821,3676.929,4934.568,108.2068,5031.57
+strategy=V2 p=5s rtt=0s cred=qsam rpc=stream,delta_client,ms,30,3175.544,2046.36,3677.108,4934.895,108.2647,5031.846
+strategy=V2 p=5s rtt=0s,applied,ms,30,3175.246,2045.706,3676.852,4934.514,108.2001,5031.496
+strategy=V2 p=5s rtt=0s,applied_over_bound,ms,30,-1924.754,-3054.294,-1423.148,-165.4862,-4991.8,-68.50387
