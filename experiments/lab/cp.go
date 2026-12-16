@@ -183,8 +183,11 @@ func (c *CP) Follow(ctx context.Context, cfg interceptor.Config, pull time.Durat
 	return st
 }
 
+// WaitFresh waits for the first fresh view. A pulling service whose first
+// pull comes before epoch 1 is closed gets it one period later, and the
+// longest period is 30 s.
 func WaitFresh(st *interceptor.State) {
-	for end := time.Now().Add(20 * time.Second); st.Check(context.Background(), interceptor.Subject{}) != nil; time.Sleep(5 * time.Millisecond) {
+	for end := time.Now().Add(60 * time.Second); st.Check(context.Background(), interceptor.Subject{}) != nil; time.Sleep(5 * time.Millisecond) {
 		if time.Now().After(end) {
 			Must(fmt.Errorf("service never became fresh"))
 		}
