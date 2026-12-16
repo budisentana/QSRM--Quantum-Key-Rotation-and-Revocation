@@ -68,6 +68,10 @@ type Server struct {
 	Checker    interceptor.Checker
 	Conns      *interceptor.ConnRegistry // nil: a new one
 	OnDecision func(interceptor.Decision)
+	// OnRefused, if set, is called when a handshake is refused because its
+	// credential or issuer is revoked. No RPC was decided, so OnDecision is
+	// not called.
+	OnRefused func(interceptor.Decision)
 }
 
 // Options returns all server options, QSAM's included. Also call
@@ -118,6 +122,10 @@ func (s *Server) bind(ctx context.Context, req any, info *grpc.UnaryServerInfo, 
 	if err == nil {
 		err = s.State.AddSession(interceptor.Session{SID: string(er.GetSid()), Cred: string(ent.ID),
 			Issuer: a.GetIssuerId(), NotAfter: a.GetNotAfter(), Conn: p.Addr.String()})
+		if err != nil && s.OnRefused != nil {
+			s.OnRefused(interceptor.Decision{At: time.Now(), Err: err,
+				Subject: interceptor.Subject{KeyID: a.GetIssuerId(), Cred: string(ent.ID)}})
+		}
 	}
 	if err != nil {
 		if r := interceptor.ReasonOf(err); r != "" {

@@ -118,7 +118,10 @@ func newSvc(p *pki.PKI, st *interceptor.State, ck interceptor.Checker, teardown 
 	addr, s.stopToken = lab.TokenService(p, s.ti.Verifier(), ck, s.decision)
 	s.tokenCC = lab.Must1(grpc.NewClient(addr, grpc.WithTransportCredentials(credentials.NewTLS(p.Client()))))
 	s.qsamAddr, s.stopQSAM = lab.QSAMService(p, s.qi.Enrol(lab.ServiceID), s.qi.Trust,
-		&qsam.Server{State: st, Checker: ck, Conns: teardown, OnDecision: s.decision})
+		&qsam.Server{State: st, Checker: ck, Conns: teardown, OnDecision: s.decision,
+			// With V5 the client may already be on a new connection, where the
+			// handshake is refused instead of the RPC.
+			OnRefused: s.decision})
 	return s
 }
 
@@ -299,7 +302,8 @@ func run(o *lab.Out, raw *lab.Table, p *pki.PKI, c config, rtt time.Duration, re
 	if c.pull > 0 {
 		bound = c.tBatch + c.pull + rtt
 	}
-	phase := max(c.pull, 300*time.Millisecond)
+	// Revoke at a uniformly random point of the pull or cache period.
+	phase := max(c.pull, c.cache, 300*time.Millisecond)
 	limit := 2*c.pull + 5*time.Second
 	if c.remote {
 		limit = 3 * time.Second // its streams never end
