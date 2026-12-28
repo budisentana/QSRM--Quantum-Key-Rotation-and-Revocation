@@ -16,5 +16,5 @@ require (
 	google.golang.org/genproto/googleapis/rpc v0.0.0-20260120221211-b8f7ae30c516 // indirect
 )
 
-// Upstream CIRCL only. Never replace circl here (see ../qtim/CLAUDE.md).
+// Upstream CIRCL only. Never replace circl here.
 replace github.com/budisentana/qtim/verifier => ../qtim/verifier

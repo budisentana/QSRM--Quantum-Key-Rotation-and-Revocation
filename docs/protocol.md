@@ -490,7 +490,7 @@ of scope.
 
 ## 11. Experiments
 
-Common rules (as in QTIM and QSAM): no sudo from Claude Code (the user
+Common rules (as in QTIM and QSAM): no sudo from automated tooling (the user
 runs any sudo step); fixed CPU frequency of 2.0 GHz set by the user
 before timing runs; a clean git tree for every recorded run; warm-up,
 then 30 repetitions per configuration; report the median and a 95%
